@@ -11,9 +11,11 @@ import {
   Twitter,
   Send,
   Music,
-  FileCode,
+  FileText,
+  ShoppingCart,
+  ExternalLink,
 } from 'lucide-react';
-import { CREEM_CONFIG } from '../config/creem';
+import { CREEM_CONFIG, CREEM_PRODUCTS_LIST } from '../config/creem';
 
 interface HeroProps {
   searchQuery: string;
@@ -30,7 +32,7 @@ interface HeroProps {
   englishCount?: number;
   likedCount?: number;
   onOpenContact?: () => void;
-  onOpenLicenses?: () => void;
+  onOpenPdf?: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
@@ -47,18 +49,17 @@ export const Hero: React.FC<HeroProps> = ({
   englishCount = 59,
   likedCount = 0,
   onOpenContact,
-  onOpenLicenses,
+  onOpenPdf,
 }) => {
-  const { releasedMp3, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
+  const { releasedMp3, wavUnreleased } = CREEM_CONFIG.products;
 
   return (
-    <section className="relative overflow-hidden border-b border-neutral-800/60 bg-gradient-to-b from-[#0e1017] via-[#090a0f] to-[#090a0f] pt-10 pb-8 px-4 sm:px-6">
-      {/* Subtle background glow effect */}
+    <section className="relative overflow-hidden border-b border-neutral-800/60 bg-gradient-to-b from-[#0e1017] via-[#090a0f] to-[#090a0f] pt-8 pb-8 px-4 sm:px-6">
       <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-96 w-full max-w-4xl bg-gradient-to-b from-amber-500/10 via-amber-500/5 to-transparent blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Top Brand Tag and Contact Pill */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-400 border border-amber-500/25">
               <Radio className="h-3.5 w-3.5 animate-pulse text-amber-400" />
@@ -69,19 +70,15 @@ export const Hero: React.FC<HeroProps> = ({
             </span>
           </div>
 
-          {/* Social Media & Contact Quick Links */}
           <div className="flex flex-wrap items-center gap-2">
-            {onOpenLicenses && (
+            {onOpenPdf && (
               <button
-                id="hero-licenses-btn"
-                onClick={onOpenLicenses}
+                id="hero-pdf-btn"
+                onClick={onOpenPdf}
                 className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 hover:to-amber-600/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/40 transition-all hover:scale-105 cursor-pointer shadow-sm"
-                title="View License Terms"
               >
-                <FileCode className="h-3.5 w-3.5 text-amber-400" />
-                <span>
-                  View Licenses ({releasedMp3.priceFormatted} / {unreleasedWav.priceFormatted} / {unreleasedPack10.priceFormatted} / {permanentLicense.priceFormatted})
-                </span>
+                <FileText className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
+                <span>Open Interactive PDF License Agreement</span>
               </button>
             )}
 
@@ -94,50 +91,21 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>Contact</span>
               </button>
             )}
+
             <div className="flex items-center gap-1 text-neutral-400">
-              <a
-                href="https://youtube.com/@fallen75france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 hover:text-red-400 transition-colors"
-                title="YouTube"
-              >
+              <a href="https://youtube.com/@fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-red-400 transition-colors" title="YouTube">
                 <Youtube className="h-3.5 w-3.5" />
               </a>
-              <a
-                href="https://instagram.com/fallen75france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 hover:text-pink-400 transition-colors"
-                title="Instagram"
-              >
+              <a href="https://instagram.com/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-pink-400 transition-colors" title="Instagram">
                 <Instagram className="h-3.5 w-3.5" />
               </a>
-              <a
-                href="https://x.com/fallen75france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 hover:text-blue-400 transition-colors"
-                title="X / Twitter"
-              >
+              <a href="https://x.com/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-blue-400 transition-colors" title="X / Twitter">
                 <Twitter className="h-3.5 w-3.5" />
               </a>
-              <a
-                href="https://open.spotify.com/artist/fallen75france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 hover:text-emerald-400 transition-colors"
-                title="Spotify"
-              >
+              <a href="https://open.spotify.com/artist/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-emerald-400 transition-colors" title="Spotify">
                 <Music className="h-3.5 w-3.5" />
               </a>
-              <a
-                href="https://t.me/fallen75france"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1 hover:text-sky-400 transition-colors"
-                title="Telegram"
-              >
+              <a href="https://t.me/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-sky-400 transition-colors" title="Telegram">
                 <Send className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -145,20 +113,20 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Hero Title & Subheading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white font-['Plus_Jakarta_Sans']">
               {CREEM_CONFIG.brandName}
             </h1>
             <p className="mt-2 text-base sm:text-lg font-medium text-amber-400/90 tracking-wide">
               Official Catalog of {totalTracks} Beats &amp; Instrumentals on {CREEM_CONFIG.siteDomain}
             </p>
-            <p className="mt-3 text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-xl">
-              Stream studio previews live and purchase licenses securely via Creem. {CREEM_CONFIG.checkoutNote}
+            <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              Stream previews live. Choose your license tier below via Creem Checkout. {CREEM_CONFIG.checkoutNote}
             </p>
           </div>
 
-          {/* Quick Stats / Highlights */}
+          {/* Quick Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div className="rounded-xl border border-neutral-800 bg-[#12141f]/70 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
@@ -171,28 +139,100 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="rounded-xl border border-neutral-800 bg-[#12141f]/70 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
                 <ShieldCheck className="h-4 w-4" />
-                <span>Creem Checkout</span>
+                <span>Secure Checkout</span>
               </div>
-              <p className="text-[11px] text-neutral-400 mt-1">
-                {releasedMp3.priceFormatted} • {unreleasedWav.priceFormatted} • {unreleasedPack10.priceFormatted} • {permanentLicense.priceFormatted}
-              </p>
+              <p className="text-[11px] text-neutral-400 mt-1">Powered by Creem</p>
             </div>
 
             <div className="rounded-xl border border-neutral-800 bg-[#12141f]/70 p-3 backdrop-blur-sm col-span-2 sm:col-span-1">
               <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
                 <Disc3 className="h-4 w-4" />
-                <span>{totalTracks} Tracks</span>
+                <span>{totalTracks} Beats</span>
               </div>
               <p className="text-[11px] text-neutral-400 mt-1">Ready for Recording</p>
             </div>
           </div>
         </div>
 
+        {/* 4 CREEM BUY BUTTONS BANNER IN HEADER */}
+        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-[#141726] via-[#10131e] to-[#0c0d15] p-4 sm:p-5 shadow-xl mb-6">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400 font-black text-xs border border-amber-500/30">
+                ⚡
+              </span>
+              <h2 className="text-sm sm:text-base font-black text-white tracking-wide">
+                Direct Creem License Checkout Tiers (4 Options)
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono text-neutral-400 hidden sm:inline">
+              Select your desired license below:
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {CREEM_PRODUCTS_LIST.map((product) => {
+              const isReleased = product.id === 'releasedMp3';
+              const isWav = product.id === 'wavUnreleased';
+              const isPermanent = product.id === 'permanent';
+              return (
+                <a
+                  key={product.id}
+                  href={product.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id={`header-buy-btn-${product.id}`}
+                  className={`group relative flex flex-col justify-between rounded-xl border p-3.5 transition-all hover:scale-[1.02] shadow-md cursor-pointer ${
+                    isWav
+                      ? 'border-emerald-500/50 bg-emerald-950/25 hover:border-emerald-400'
+                      : isReleased
+                      ? 'border-rose-500/40 bg-rose-950/20 hover:border-rose-400'
+                      : isPermanent
+                      ? 'border-purple-500/50 bg-purple-950/30 hover:border-purple-400'
+                      : 'border-amber-500/40 bg-amber-950/20 hover:border-amber-400'
+                  }`}
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider ${
+                          isReleased
+                            ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                            : isPermanent
+                            ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40'
+                            : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        }`}
+                      >
+                        {product.status}
+                      </span>
+                      <span className="font-mono text-sm font-black text-white">
+                        {product.priceFormatted}
+                      </span>
+                    </div>
+                    <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
+                      {product.licenseName}
+                    </div>
+                    <p className="text-[10px] text-neutral-300 line-clamp-1 leading-tight">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between text-[11px] font-extrabold text-amber-400 border-t border-neutral-800/80 pt-2">
+                    <span className="flex items-center gap-1">
+                      <ShoppingCart className="h-3 w-3" />
+                      <span>Checkout on Creem</span>
+                    </span>
+                    <ExternalLink className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Filter and Search Bar */}
-        <div className="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-6 border-t border-neutral-800/80">
-          {/* Tag & Category Pills */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-4 border-t border-neutral-800/80">
           <div className="flex flex-wrap items-center gap-1.5">
-            {/* All Tracks */}
             <button
               id="filter-btn-all"
               onClick={() => onTagSelect('all')}
@@ -205,7 +245,6 @@ export const Hero: React.FC<HeroProps> = ({
               All Beats ({totalTracks})
             </button>
 
-            {/* Unreleased ($2.45) */}
             <button
               id="filter-btn-unreleased"
               onClick={() => onTagSelect('unreleased')}
@@ -217,11 +256,10 @@ export const Hero: React.FC<HeroProps> = ({
             >
               <span>Unreleased ({unreleasedCount})</span>
               <span className="text-[10px] bg-emerald-400/20 text-emerald-200 px-1.5 py-0.2 rounded font-mono font-black">
-                {unreleasedWav.priceFormatted}
+                {wavUnreleased.priceFormatted}
               </span>
             </button>
 
-            {/* Released ($1.00) */}
             <button
               id="filter-btn-released"
               onClick={() => onTagSelect('released')}
@@ -237,7 +275,6 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </button>
 
-            {/* Instrumentals */}
             <button
               id="filter-btn-instrumentals"
               onClick={() => onTagSelect('instrumentals')}
@@ -250,7 +287,6 @@ export const Hero: React.FC<HeroProps> = ({
               Instrumentals ({instrumentalsCount})
             </button>
 
-            {/* Acapella */}
             <button
               id="filter-btn-acapella"
               onClick={() => onTagSelect('acapella')}
@@ -263,7 +299,6 @@ export const Hero: React.FC<HeroProps> = ({
               Acapella ({acapellaCount})
             </button>
 
-            {/* French */}
             <button
               id="filter-btn-french"
               onClick={() => onTagSelect('french')}
@@ -276,7 +311,6 @@ export const Hero: React.FC<HeroProps> = ({
               French ({frenchCount})
             </button>
 
-            {/* English */}
             <button
               id="filter-btn-english"
               onClick={() => onTagSelect('english')}
@@ -289,7 +323,6 @@ export const Hero: React.FC<HeroProps> = ({
               English ({englishCount})
             </button>
 
-            {/* Favorites */}
             <button
               id="filter-btn-favorites"
               onClick={() => onTagSelect('favorites')}
@@ -303,7 +336,6 @@ export const Hero: React.FC<HeroProps> = ({
             </button>
           </div>
 
-          {/* Search Input */}
           <div className="relative min-w-[240px] sm:min-w-[280px]">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input
