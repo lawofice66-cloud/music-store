@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   Music2,
-  Lock,
-  Cloud,
   CheckCircle2,
   Mail,
   Copy,
@@ -19,8 +17,6 @@ import { PaymentConfig } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
 
 interface FooterProps {
-  onOpenGuide: () => void;
-  onOpenAdmin: () => void;
   onOpenOrders: () => void;
   onOpenContact?: () => void;
   onOpenLicenses?: () => void;
@@ -29,8 +25,6 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onOpenGuide,
-  onOpenAdmin,
   onOpenOrders,
   onOpenContact,
   onOpenLicenses,
@@ -274,24 +268,6 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   Terms of Service
                 </a>
-              </li>
-              <li>
-                <button
-                  onClick={onOpenGuide}
-                  className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1"
-                >
-                  <Cloud className="h-3 w-3 text-amber-500" />
-                  Cloudflare Deployment Info
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={onOpenAdmin}
-                  className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1 text-neutral-400 hover:text-white"
-                >
-                  <Lock className="h-3 w-3" />
-                  Admin Console
-                </button>
               </li>
             </ul>
 

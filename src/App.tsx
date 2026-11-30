@@ -54,6 +54,7 @@ function getInitialViewFromPath(): 'store' | 'admin' | 'privacy' | 'terms' {
   const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
   if (path === '/privacy') return 'privacy';
   if (path === '/terms') return 'terms';
+  if (path === '/admin') return 'admin';
   return 'store';
 }
 
@@ -81,7 +82,7 @@ export default function App() {
   const navigateTo = (view: 'store' | 'admin' | 'privacy' | 'terms') => {
     setActiveView(view);
     if (typeof window !== 'undefined') {
-      const targetPath = view === 'privacy' ? '/privacy' : view === 'terms' ? '/terms' : '/';
+      const targetPath = view === 'privacy' ? '/privacy' : view === 'terms' ? '/terms' : view === 'admin' ? '/admin' : '/';
       if (window.location.pathname !== targetPath) {
         window.history.pushState({}, '', targetPath);
       }
@@ -595,8 +596,6 @@ export default function App() {
 
       {/* Footer (visible on every page) */}
       <Footer
-        onOpenGuide={() => setIsGuideModalOpen(true)}
-        onOpenAdmin={() => navigateTo('admin')}
         onOpenOrders={() => {
           setTrackingOrderId(undefined);
           setIsOrdersModalOpen(true);
