@@ -81,9 +81,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onResetData,
   onOpenStore,
 }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('fallen75_admin_auth') === 'true';
-  });
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
@@ -118,15 +116,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     featured: false,
   });
 
-  // Verify stored session on mount
-  useEffect(() => {
-    apiVerifyAdmin().then((valid) => {
-      if (valid) {
-        setIsAuthenticated(true);
-        sessionStorage.setItem('fallen75_admin_auth', 'true');
-      }
-    });
-  }, []);
+
 
   // Local copy of Payment Config for editing
   const [editablePaymentConfig, setEditablePaymentConfig] = useState<PaymentConfig>(paymentConfig);
