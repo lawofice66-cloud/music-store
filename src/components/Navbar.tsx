@@ -1,25 +1,25 @@
 import React from 'react';
-import { Music2, ShoppingBag, ShieldCheck, FileCode, CheckCircle2, Mail } from 'lucide-react';
+import { Music2, ShoppingBag, ShieldCheck, FileCode, Mail, FileText } from 'lucide-react';
 import { Order } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
 
 interface NavbarProps {
   activeView: 'store' | 'admin' | 'privacy' | 'terms';
   onNavigate: (view: 'store' | 'admin' | 'privacy' | 'terms') => void;
-  onOpenOrders: () => void;
   onOpenGuide: () => void;
   onOpenContact?: () => void;
   onOpenLicenses?: () => void;
+  onOpenPdf?: () => void;
   orders: Order[];
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeView,
   onNavigate,
-  onOpenOrders,
   onOpenGuide,
   onOpenContact,
   onOpenLicenses,
+  onOpenPdf,
   orders,
 }) => {
   const pendingCount = orders.filter((o) => o.status === 'pending').length;
@@ -71,6 +71,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Store</span>
           </button>
 
+          {/* Interactive PDF Agreement Button */}
+          {onOpenPdf && (
+            <button
+              id="nav-pdf-btn"
+              onClick={onOpenPdf}
+              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 transition-all cursor-pointer shadow-sm"
+              title="Open Interactive License PDF"
+            >
+              <FileText className="h-4 w-4 text-amber-400 animate-pulse" />
+              <span className="hidden md:inline">Interactive</span> PDF
+            </button>
+          )}
+
           {/* Licenses Terms button */}
           {onOpenLicenses && (
             <button
@@ -81,9 +94,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <FileCode className="h-4 w-4 text-amber-400" />
               <span>Licenses</span>
-              <span className="hidden md:inline text-[10px] text-amber-400 font-mono font-bold">
-                ({releasedMp3.priceFormatted} / {wavUnreleased.priceFormatted} / {pack.priceFormatted} / {permanent.priceFormatted})
-              </span>
             </button>
           )}
 
@@ -98,32 +108,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden sm:inline">Contact</span>
             </button>
           )}
-
-          {/* Track order button */}
-          <button
-            id="nav-orders-btn"
-            onClick={onOpenOrders}
-            className="relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold text-neutral-300 hover:text-white hover:bg-neutral-800/50 border border-neutral-800 transition-all cursor-pointer"
-          >
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            <span className="hidden sm:inline">Track</span> Order
-            {orders.length > 0 && (
-              <span className="ml-1 rounded-full bg-amber-500/20 px-1.5 py-0.2 text-[10px] font-bold text-amber-300 border border-amber-500/30">
-                {orders.length}
-              </span>
-            )}
-          </button>
-
-          {/* Guide Cloudflare / ZIP Download */}
-          <button
-            id="nav-guide-btn"
-            onClick={onOpenGuide}
-            className="hidden sm:flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-medium text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all cursor-pointer"
-            title="Cloudflare Deployment Info"
-          >
-            <FileCode className="h-4 w-4 text-amber-400" />
-            <span>Cloudflare</span>
-          </button>
 
           {/* Admin link */}
           <button

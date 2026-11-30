@@ -39,6 +39,7 @@ import { ContactModal } from './components/ContactModal';
 import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
+import { InteractivePdfModal } from './components/InteractivePdfModal';
 import { CREEM_CONFIG } from './config/creem';
 import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown } from 'lucide-react';
 
@@ -73,6 +74,7 @@ export default function App() {
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false);
+  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [licenseModalTab, setLicenseModalTab] = useState<'released' | 'unreleased'>('released');
   const [trackingOrderId, setTrackingOrderId] = useState<string | undefined>(undefined);
 
@@ -345,13 +347,10 @@ export default function App() {
       <Navbar
         activeView={activeView}
         onNavigate={navigateTo}
-        onOpenOrders={() => {
-          setTrackingOrderId(undefined);
-          setIsOrdersModalOpen(true);
-        }}
         onOpenGuide={() => setIsGuideModalOpen(true)}
         onOpenContact={() => setIsContactModalOpen(true)}
         onOpenLicenses={() => handleOpenLicenses('released')}
+        onOpenPdf={() => setIsPdfModalOpen(true)}
         orders={orders}
       />
 
@@ -675,6 +674,13 @@ export default function App() {
         isOpen={isLicenseModalOpen}
         onClose={() => setIsLicenseModalOpen(false)}
         initialTab={licenseModalTab}
+        onOpenPdf={() => setIsPdfModalOpen(true)}
+      />
+
+      {/* Interactive PDF License Agreement Viewer */}
+      <InteractivePdfModal
+        isOpen={isPdfModalOpen}
+        onClose={() => setIsPdfModalOpen(false)}
       />
     </div>
   );

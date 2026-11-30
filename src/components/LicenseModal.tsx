@@ -6,11 +6,13 @@ interface LicenseModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialTab?: 'released' | 'unreleased';
+  onOpenPdf?: () => void;
 }
 
 export const LicenseModal: React.FC<LicenseModalProps> = ({
   isOpen,
   onClose,
+  onOpenPdf,
 }) => {
   const [activeTab, setActiveTab] = useState<'comparison' | 'released' | 'unreleased'>('comparison');
 
@@ -42,13 +44,25 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
-            aria-label="Close"
-          >
-            <X className="h-5 w-5" />
-          </button>
+
+          <div className="flex items-center gap-2">
+            {onOpenPdf && (
+              <button
+                onClick={onOpenPdf}
+                className="flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-3.5 py-2 text-xs transition-all shadow-md cursor-pointer"
+              >
+                <FileText className="h-4 w-4" />
+                <span>Open Interactive PDF</span>
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer border border-neutral-800"
+              aria-label="Close"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Tab Navigation */}
@@ -305,12 +319,22 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
             <span>{CREEM_CONFIG.brandName} • {CREEM_CONFIG.siteDomain}</span>
           </div>
-          <button
-            onClick={onClose}
-            className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-extrabold px-6 py-2.5 text-xs transition-all shadow-md cursor-pointer"
-          >
-            Close
-          </button>
+          <div className="flex items-center gap-2">
+            {onOpenPdf && (
+              <button
+                onClick={onOpenPdf}
+                className="rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold px-4 py-2 text-xs transition-all cursor-pointer"
+              >
+                View PDF Document
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-black font-extrabold px-6 py-2 text-xs transition-all shadow-md cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </div>
     </div>

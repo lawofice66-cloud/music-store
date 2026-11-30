@@ -485,26 +485,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="FALLEN2026AA"
+                  placeholder="Enter administrator password"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
                 />
-              </div>
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-400">
-                <span>
-                  Password: <strong className="font-mono text-amber-400">FALLEN2026AA</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPasswordInput('FALLEN2026AA');
-                    performLogin('FALLEN2026AA');
-                  }}
-                  className="text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20"
-                >
-                  ⚡ 1-Click Unlock
-                </button>
               </div>
             </div>
 
