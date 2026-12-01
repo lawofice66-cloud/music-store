@@ -1,5 +1,5 @@
 import React from 'react';
-import { Music2, ShoppingBag, FileCode, Mail, FileText } from 'lucide-react';
+import { Music2, ShoppingBag, ShieldCheck, FileCode, Mail, FileText } from 'lucide-react';
 import { Order } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
 
@@ -22,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenPdf,
   orders,
 }) => {
+  const pendingCount = orders.filter((o) => o.status === 'pending').length;
   const { releasedMp3, wavUnreleased, pack, permanent } = CREEM_CONFIG.products;
 
   return (
@@ -107,6 +108,25 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden sm:inline">Contact</span>
             </button>
           )}
+
+          {/* Admin link */}
+          <button
+            id="nav-admin-btn"
+            onClick={() => onNavigate('admin')}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              activeView === 'admin'
+                ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/20'
+                : 'bg-neutral-800/80 text-neutral-300 hover:bg-neutral-700 hover:text-white border border-neutral-700'
+            }`}
+          >
+            <ShieldCheck className="h-4 w-4" />
+            <span>Admin</span>
+            {pendingCount > 0 && activeView !== 'admin' && (
+              <span className="ml-1 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-black text-black animate-pulse">
+                {pendingCount}
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </header>

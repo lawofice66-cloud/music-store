@@ -52,7 +52,7 @@ import {
   apiSavePaymentConfig,
   apiUpdateOrderStatus,
 } from '../utils/api';
-import { CREEM_CONFIG, CREEM_PRODUCTS_LIST } from '../config/creem';
+import { CREEM_CONFIG, TRACK_CREEM_LINKS } from '../config/creem';
 
 interface AdminPanelProps {
   tracks: Track[];
@@ -1360,35 +1360,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {CREEM_PRODUCTS_LIST.map((product) => (
-                  <div
-                    key={product.id}
-                    className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-white text-xs">{product.licenseName}</span>
-                      <span className="font-mono font-black text-amber-400 text-sm">{product.priceFormatted}</span>
-                    </div>
-                    <p className="text-[11px] text-neutral-400 leading-relaxed">{product.description}</p>
-                    <div className="pt-1">
-                      <label className="block text-[10px] font-semibold text-neutral-500 mb-1">
-                        Creem Payment URL
-                      </label>
-                      <input
-                        type="text"
-                        readOnly
-                        value={product.link}
-                        className="w-full rounded-lg border border-neutral-700 bg-black/60 px-2.5 py-1.5 text-[11px] font-mono text-amber-300"
-                      />
-                    </div>
-                  </div>
-                ))}
+              <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-white text-xs">Per-Track Direct Creem Store Links</span>
+                  <span className="font-mono font-black text-emerald-400 text-xs">
+                    {Object.keys(TRACK_CREEM_LINKS).length} tracks linked • {Math.max(0, tracks.length - Object.keys(TRACK_CREEM_LINKS).length)} Coming Soon
+                  </span>
+                </div>
+                <p className="text-[11px] text-neutral-400 leading-relaxed">
+                  {CREEM_CONFIG.checkoutNote}
+                </p>
               </div>
-
-              <p className="text-[11px] text-neutral-400">
-                {CREEM_CONFIG.checkoutNote}
-              </p>
 
               {/* STUDIO CONTACT INFORMATION & SOCIAL MEDIA */}
               <div className="rounded-2xl border border-neutral-800 bg-[#0f111a] p-5 sm:p-6 space-y-4">

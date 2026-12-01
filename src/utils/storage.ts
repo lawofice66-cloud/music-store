@@ -1,10 +1,15 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/initialData';
-import { CREEM_CONFIG } from '../config/creem';
+import { GLOBAL_TRACKS_CATALOG } from '../data/tracksData';
+import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v2';
+const TRACKS_KEY = 'fallen75_tracks_v4';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v2';
 const ORDERS_KEY = 'fallen75_orders_v1';
+
+const CANONICAL_STATUS_BY_ID = new Map<string, 'released' | 'unreleased'>(
+  GLOBAL_TRACKS_CATALOG.map((t) => [t.id, t.status === 'released' ? 'released' : 'unreleased'])
+);
 
 export function getStoredTracks(): Track[] {
   try {
@@ -15,7 +20,10 @@ export function getStoredTracks(): Track[] {
     }
     let parsed: Track[] = JSON.parse(raw);
     parsed = parsed.map((track) => {
-      const isUnreleased = track.status === 'unreleased';
+      const canonicalStatus = CANONICAL_STATUS_BY_ID.get(track.id);
+      const effectiveStatus = canonicalStatus ?? (track.status === 'unreleased' ? 'unreleased' : 'released');
+      const isUnreleased = effectiveStatus === 'unreleased';
+      const creemLink = getTrackCreemLink(track);
       return {
         ...track,
         price: isUnreleased
@@ -24,7 +32,9 @@ export function getStoredTracks(): Track[] {
         mp3Price: CREEM_CONFIG.products.releasedMp3.price,
         wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
         currency: '$',
-        status: isUnreleased ? 'unreleased' : 'released',
+        status: effectiveStatus,
+        creemUrl: creemLink ? creemLink.url : undefined,
+        creemLabel: creemLink ? creemLink.label : undefined,
         tags:
           Array.isArray(track.tags) && track.tags.length > 0
             ? track.tags

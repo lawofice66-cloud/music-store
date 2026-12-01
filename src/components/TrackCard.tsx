@@ -1,7 +1,7 @@
 import React from 'react';
-import { Play, Pause, ShoppingCart, Disc, Sparkles, Heart, Headphones, ExternalLink, FileText } from 'lucide-react';
+import { Play, Pause, ShoppingCart, Disc, Sparkles, Heart, Headphones, ExternalLink, FileText, Clock } from 'lucide-react';
 import { Track } from '../types';
-import { CREEM_CONFIG } from '../config/creem';
+import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
 
 interface TrackCardProps {
   track: Track;
@@ -13,6 +13,7 @@ interface TrackCardProps {
   onToggleLike?: (track: Track) => void;
   onBuy: (track: Track) => void;
   onOpenPdf?: () => void;
+  onOpenLicenses?: (tab?: 'released' | 'unreleased') => void;
 }
 
 export const TrackCard: React.FC<TrackCardProps> = ({
@@ -39,6 +40,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       : [track.category || 'Beat', 'Studio Master'];
 
   const { releasedMp3, wavUnreleased } = CREEM_CONFIG.products;
+  const creemLink = getTrackCreemLink(track);
 
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -204,21 +206,34 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
         </div>
 
-        {/* Clean Single Acquire License / Buy Button opening modal */}
-        <button
-          type="button"
-          id={`buy-track-btn-${track.id}`}
-          onClick={() => onBuy(track)}
-          className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
-        >
-          <ShoppingCart className="h-4 w-4 fill-black/20" />
-          <span>Select License &amp; Buy</span>
-        </button>
+        {/* Direct Creem Store Link or Coming Soon */}
+        {creemLink ? (
+          <a
+            href={creemLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            id={`buy-track-btn-${track.id}`}
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+          >
+            <ShoppingCart className="h-4 w-4 fill-black/20" />
+            <span>Buy on Creem</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        ) : (
+          <div
+            id={`buy-track-btn-${track.id}`}
+            aria-disabled="true"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-neutral-700/80 bg-neutral-900/90 px-4 py-2.5 text-xs font-bold text-neutral-400 select-none cursor-not-allowed"
+          >
+            <Clock className="h-4 w-4 text-amber-400/70" />
+            <span>Coming Soon</span>
+          </div>
+        )}
 
         {/* Quick Footer Link */}
         <div className="flex items-center justify-between gap-2 text-[10px] pt-1 border-t border-neutral-800/60 font-mono">
-          <span className="text-neutral-400">
-            {track.status === 'unreleased' ? 'Unreleased WAV / Pack / Permanent' : 'Released MP3 / WAV'}
+          <span className={creemLink ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
+            {creemLink ? creemLink.label : 'Coming Soon on Creem'}
           </span>
           {onOpenPdf && (
             <button

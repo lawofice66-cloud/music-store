@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Printer, Download, ZoomIn, ZoomOut, FileText, ShieldCheck, Check, Ban, ExternalLink, ShoppingCart } from 'lucide-react';
+import { X, Printer, Download, ZoomIn, ZoomOut, FileText, ShieldCheck, Check, Ban } from 'lucide-react';
 import { CREEM_CONFIG } from '../config/creem';
 
 interface InteractivePdfModalProps {
@@ -27,24 +27,20 @@ Support: contact@fallen75.com
 
 ==================================================
 1. RELEASED - MP3 LICENSE ($1.00)
-Link: https://www.creem.io/payment/prod_35P7g5itdW4ytsIHc9vgBZ
 - Allowed: Personal use, social media, parties, personal videos.
 - NOT allowed: Re-distribution on streaming, commercial sync, resale, claiming ownership.
 
 ==================================================
 2. UNRELEASED - WAV LICENSE ($2.45)
-Link: https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk
 - Allowed: 1 streaming release on buyer name, 1 music video, social media, parties, personal videos.
 - NOT allowed: Resale, re-distribution, claiming ownership.
 
 ==================================================
 3. UNRELEASED - 10-TRACK PACK ($30.00)
-Link: https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg
-- Terms: Same as WAV Unreleased, for 10 beats. Customer writes 10 Beat Names at checkout.
+- Terms: Same as WAV Unreleased, for 10 beats.
 
 ==================================================
 4. PERMANENT LICENSE ($49.00)
-Link: https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl
 - Allowed: Lifetime use, unlimited streams of buyer's song, unlimited videos/social, live shows, 1 commercial sync after contact.
 - NOT allowed: Resale, re-distribution, uploading beat alone, claiming ownership.
 
@@ -181,16 +177,6 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                     {releasedMp3.licenseName} — {releasedMp3.priceFormatted}
                   </h3>
                 </div>
-                <a
-                  href={releasedMp3.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow cursor-pointer shrink-0"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5" />
-                  <span>{releasedMp3.buttonText}</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
                 <strong>Description:</strong> Tracks already distributed by FALLEN75 on DistroKid.
@@ -222,16 +208,6 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                     {wavUnreleased.licenseName} — {wavUnreleased.priceFormatted}
                   </h3>
                 </div>
-                <a
-                  href={wavUnreleased.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow cursor-pointer shrink-0"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5" />
-                  <span>{wavUnreleased.buttonText}</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
                 <strong>Description:</strong> Never distributed. High-fidelity 24-bit WAV master file.
@@ -263,16 +239,6 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                     {pack.licenseName} — {pack.priceFormatted}
                   </h3>
                 </div>
-                <a
-                  href={pack.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow cursor-pointer shrink-0"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5" />
-                  <span>{pack.buttonText}</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
                 <strong>Description:</strong> Same terms as WAV Unreleased, for 10 beats. Customer writes the 10 Beat Names at checkout on Creem.
@@ -290,16 +256,6 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                     {permanent.licenseName} — {permanent.priceFormatted}
                   </h3>
                 </div>
-                <a
-                  href={permanent.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-2 text-xs font-bold transition-all shadow cursor-pointer shrink-0"
-                >
-                  <ShoppingCart className="h-3.5 w-3.5" />
-                  <span>{permanent.buttonText}</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
                 <strong>Description:</strong> Never distributed. Lifetime use, unlimited streams of buyer's song, unlimited videos/social, live shows, 1 commercial sync after contact.

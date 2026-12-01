@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Music2,
+  Lock,
   CheckCircle2,
   Mail,
   Copy,
@@ -17,6 +18,7 @@ import { PaymentConfig } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
 
 interface FooterProps {
+  onOpenAdmin: () => void;
   onOpenOrders: () => void;
   onOpenContact?: () => void;
   onOpenLicenses?: () => void;
@@ -25,6 +27,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({
+  onOpenAdmin,
   onOpenOrders,
   onOpenContact,
   onOpenLicenses,
@@ -268,6 +271,15 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   Terms of Service
                 </a>
+              </li>
+              <li>
+                <button
+                  onClick={onOpenAdmin}
+                  className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1 text-neutral-400 hover:text-white"
+                >
+                  <Lock className="h-3 w-3" />
+                  Admin Console
+                </button>
               </li>
             </ul>
 

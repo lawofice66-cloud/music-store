@@ -12,10 +12,8 @@ import {
   Send,
   Music,
   FileText,
-  ShoppingCart,
-  ExternalLink,
 } from 'lucide-react';
-import { CREEM_CONFIG, CREEM_PRODUCTS_LIST } from '../config/creem';
+import { CREEM_CONFIG } from '../config/creem';
 
 interface HeroProps {
   searchQuery: string;
@@ -41,8 +39,8 @@ export const Hero: React.FC<HeroProps> = ({
   selectedTag,
   onTagSelect,
   totalTracks,
-  unreleasedCount = 51,
-  releasedCount = 89,
+  unreleasedCount = 102,
+  releasedCount = 38,
   instrumentalsCount = 30,
   acapellaCount = 18,
   frenchCount = 33,
@@ -122,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({
               Official Catalog of {totalTracks} Beats &amp; Instrumentals on {CREEM_CONFIG.siteDomain}
             </p>
             <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Stream previews live. Choose your license tier below via Creem Checkout. {CREEM_CONFIG.checkoutNote}
+              Stream previews live and purchase available beats directly on Creem.
             </p>
           </div>
 
@@ -151,82 +149,6 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
               <p className="text-[11px] text-neutral-400 mt-1">Ready for Recording</p>
             </div>
-          </div>
-        </div>
-
-        {/* 4 CREEM BUY BUTTONS BANNER IN HEADER */}
-        <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-[#141726] via-[#10131e] to-[#0c0d15] p-4 sm:p-5 shadow-xl mb-6">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 text-amber-400 font-black text-xs border border-amber-500/30">
-                ⚡
-              </span>
-              <h2 className="text-sm sm:text-base font-black text-white tracking-wide">
-                Direct Creem License Checkout Tiers (4 Options)
-              </h2>
-            </div>
-            <span className="text-[11px] font-mono text-neutral-400 hidden sm:inline">
-              Select your desired license below:
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {CREEM_PRODUCTS_LIST.map((product) => {
-              const isReleased = product.id === 'releasedMp3';
-              const isWav = product.id === 'wavUnreleased';
-              const isPermanent = product.id === 'permanent';
-              return (
-                <a
-                  key={product.id}
-                  href={product.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id={`header-buy-btn-${product.id}`}
-                  className={`group relative flex flex-col justify-between rounded-xl border p-3.5 transition-all hover:scale-[1.02] shadow-md cursor-pointer ${
-                    isWav
-                      ? 'border-emerald-500/50 bg-emerald-950/25 hover:border-emerald-400'
-                      : isReleased
-                      ? 'border-rose-500/40 bg-rose-950/20 hover:border-rose-400'
-                      : isPermanent
-                      ? 'border-purple-500/50 bg-purple-950/30 hover:border-purple-400'
-                      : 'border-amber-500/40 bg-amber-950/20 hover:border-amber-400'
-                  }`}
-                >
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider ${
-                          isReleased
-                            ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                            : isPermanent
-                            ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40'
-                            : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        }`}
-                      >
-                        {product.status}
-                      </span>
-                      <span className="font-mono text-sm font-black text-white">
-                        {product.priceFormatted}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {product.licenseName}
-                    </div>
-                    <p className="text-[10px] text-neutral-300 line-clamp-1 leading-tight">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-between text-[11px] font-extrabold text-amber-400 border-t border-neutral-800/80 pt-2">
-                    <span className="flex items-center gap-1">
-                      <ShoppingCart className="h-3 w-3" />
-                      <span>Checkout on Creem</span>
-                    </span>
-                    <ExternalLink className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
-                </a>
-              );
-            })}
           </div>
         </div>
 

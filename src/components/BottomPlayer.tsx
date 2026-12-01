@@ -1,7 +1,7 @@
 import React from 'react';
-import { Play, Pause, Volume2, VolumeX, ShoppingCart, Music, X, Heart, Headphones } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, ShoppingCart, Music, X, Heart, Headphones, ExternalLink, Clock } from 'lucide-react';
 import { Track } from '../types';
-import { CREEM_CONFIG } from '../config/creem';
+import { getTrackCreemLink } from '../config/creem';
 
 interface BottomPlayerProps {
   track: Track | null;
@@ -35,7 +35,7 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
   if (!track) return null;
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
-  const { releasedMp3, unreleasedWav, unreleasedPack10 } = CREEM_CONFIG.products;
+  const creemLink = getTrackCreemLink(track);
 
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -151,43 +151,26 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
             />
           </div>
 
-          <a
-            href={releasedMp3.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-3 py-2 text-xs font-bold text-black hover:from-amber-400 hover:to-amber-300 active:scale-95 transition-all shadow-lg shadow-amber-500/20"
-            title={releasedMp3.description}
-          >
-            <span>{releasedMp3.buttonText}</span>
-          </a>
-
-          <a
-            href={unreleasedWav.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 px-3 py-2 text-xs font-bold text-black hover:from-emerald-400 hover:to-emerald-300 active:scale-95 transition-all shadow-lg shadow-emerald-500/20"
-            title={unreleasedWav.description}
-          >
-            <span>{unreleasedWav.buttonText}</span>
-          </a>
-
-          <a
-            href={unreleasedPack10.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden xl:inline-flex items-center gap-1 rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-2 text-xs font-bold text-amber-300 active:scale-95 transition-all"
-            title={unreleasedPack10.description}
-          >
-            <span>{unreleasedPack10.buttonText}</span>
-          </a>
-
-          <button
-            onClick={() => onBuy(track)}
-            className="sm:hidden flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-3 py-2 text-xs font-bold text-black active:scale-95 transition-all cursor-pointer"
-          >
-            <ShoppingCart className="h-3.5 w-3.5" />
-            <span>Buy</span>
-          </button>
+          {creemLink ? (
+            <a
+              href={creemLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 px-3.5 py-2 text-xs font-bold text-black hover:from-amber-400 hover:to-amber-300 active:scale-95 transition-all shadow-lg shadow-amber-500/20"
+              title={`${track.title} — ${creemLink.label}`}
+            >
+              <ShoppingCart className="h-3.5 w-3.5" />
+              <span>Buy on Creem</span>
+              <ExternalLink className="h-3 w-3 hidden sm:inline" />
+            </a>
+          ) : (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-700/80 bg-neutral-900 px-3 py-2 text-xs font-bold text-neutral-400 select-none"
+            >
+              <Clock className="h-3.5 w-3.5 text-amber-400/70" />
+              <span>Coming Soon</span>
+            </span>
+          )}
 
           <button
             onClick={onClose}

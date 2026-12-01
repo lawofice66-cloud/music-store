@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, Check, Ban, Sparkles, FileText, ExternalLink, ShoppingCart } from 'lucide-react';
+import { X, ShieldCheck, Check, Sparkles, FileText } from 'lucide-react';
 import { CREEM_CONFIG, CREEM_PRODUCTS_LIST } from '../config/creem';
 
 interface LicenseModalProps {
@@ -145,25 +145,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                           {product.description}
                         </p>
                       </div>
-
-                      <a
-                        href={product.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[11px] font-extrabold transition-all ${
-                          isWav
-                            ? 'bg-emerald-500 hover:bg-emerald-400 text-black'
-                            : isReleased
-                            ? 'bg-amber-500 hover:bg-amber-400 text-black'
-                            : isPermanent
-                            ? 'bg-purple-500 hover:bg-purple-400 text-black'
-                            : 'border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300'
-                        }`}
-                      >
-                        <ShoppingCart className="h-3 w-3" />
-                        <span>{product.buttonText}</span>
-                        <ExternalLink className="h-2.5 w-2.5" />
-                      </a>
                     </div>
                   );
                 })}
@@ -233,14 +214,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <div className="rounded-2xl border border-rose-500/40 bg-gradient-to-r from-rose-950/40 to-neutral-900 p-5">
                 <div className="flex items-center justify-between gap-2 text-rose-300 font-black text-base">
                   <span>{releasedMp3.licenseName} — {releasedMp3.priceFormatted}</span>
-                  <a
-                    href={releasedMp3.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-4 py-1.5 text-xs"
-                  >
-                    {releasedMp3.buttonText}
-                  </a>
                 </div>
                 <p className="mt-2 text-neutral-300 text-xs sm:text-sm">
                   {releasedMp3.description}
@@ -268,14 +241,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <div className="rounded-2xl border border-emerald-500/50 bg-gradient-to-r from-emerald-950/50 to-neutral-900 p-5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-emerald-300 font-black text-base">
                   <span>{unreleasedWav.licenseName} — {unreleasedWav.priceFormatted}</span>
-                  <a
-                    href={unreleasedWav.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-4 py-1.5 text-xs"
-                  >
-                    {unreleasedWav.buttonText}
-                  </a>
                 </div>
                 <p className="text-neutral-200 text-xs sm:text-sm">{unreleasedWav.description}</p>
               </div>
@@ -283,14 +248,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 to-neutral-900 p-5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-amber-300 font-black text-base">
                   <span>{unreleasedPack10.licenseName} — {unreleasedPack10.priceFormatted}</span>
-                  <a
-                    href={unreleasedPack10.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-4 py-1.5 text-xs"
-                  >
-                    {unreleasedPack10.buttonText}
-                  </a>
                 </div>
                 <p className="text-neutral-200 text-xs sm:text-sm">{unreleasedPack10.description}</p>
               </div>
@@ -298,14 +255,6 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
               <div className="rounded-2xl border border-purple-500/50 bg-gradient-to-r from-purple-950/50 to-neutral-900 p-5 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-purple-300 font-black text-base">
                   <span>{permanentLicense.licenseName} — {permanentLicense.priceFormatted}</span>
-                  <a
-                    href={permanentLicense.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-purple-500 hover:bg-purple-400 text-black font-extrabold px-4 py-1.5 text-xs"
-                  >
-                    {permanentLicense.buttonText}
-                  </a>
                 </div>
                 <p className="text-neutral-200 text-xs sm:text-sm">{permanentLicense.description}</p>
               </div>

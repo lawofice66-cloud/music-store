@@ -1,17 +1,409 @@
+export interface TrackCreemLink {
+  url: string;
+  label: string;
+}
+
+/**
+ * Individual per-track Creem checkout links (all matched tracks from liens__creem).
+ * Any track not listed here displays "Coming Soon" on the storefront.
+ */
+export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
+  // 1. Run until the morning - Beat - WAV License
+  '22a9382f-0dc2-4452-ba2a-bd46361fec4d': {
+    url: 'https://www.creem.io/payment/prod_7MHJCoUHzWz2dFogrrYsY1',
+    label: 'WAV License',
+  },
+  // 2. Rich Girl (Duet) - Beat - MP3 License RELEASED
+  '6e2f649b-7195-4f3b-afdf-48c772731e1a': {
+    url: 'https://www.creem.io/payment/prod_6dUbQMHt3LYZ5lB2BHSJay',
+    label: 'MP3 License',
+  },
+  // 3. Reine de mon coeur - Beat - WAV License
+  '30262458-0a81-4e83-aa01-905d9a94ec73': {
+    url: 'https://www.creem.io/payment/prod_2kyvHSb0yhlMyxQiX1iZWF',
+    label: 'WAV License',
+  },
+  // 4. One more song - Acapella - WAV License
+  'track_37fb58ef': {
+    url: 'https://www.creem.io/payment/prod_44DxyiLsv1xpyVoM1Ux0Tn',
+    label: 'Acapella • WAV License',
+  },
+  // 5. One more song - Instrumental - WAV License
+  'track_c77d2e71': {
+    url: 'https://www.creem.io/payment/prod_4Vu0ljV8Rm4LHmsmjDHz3h',
+    label: 'Instrumental • WAV License',
+  },
+  // 6. One more song - Beat - WAV License
+  'track_e47a311c': {
+    url: 'https://www.creem.io/payment/prod_35Q7aIjGGww5fGLNnPIpRT',
+    label: 'WAV License',
+  },
+  // 7. On s'est aimè à Paris - Beat - MP3 License
+  '8f561856-be66-47de-8ec7-d45936a99a28': {
+    url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg',
+    label: 'MP3 License',
+  },
+  // 8. Now you came back - Beat - MP3 License
+  '7654c940-09bc-494b-bb07-171a70164719': {
+    url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg',
+    label: 'MP3 License',
+  },
+  // 9. Nothing can stop us - Beat - WAV License
+  '9bed8490-019c-4667-bf32-be347f37b050': {
+    url: 'https://www.creem.io/payment/prod_1u5MlcJM2GguBEj7QgOvnY',
+    label: 'WAV License',
+  },
+  // 10. Nos lèvres à Minuit - Beat - WAV License
+  '028221cf-370d-4d06-8932-071705145ddd': {
+    url: 'https://www.creem.io/payment/prod_3jykUsSXpvVZPIDl5eglLQ',
+    label: 'WAV License',
+  },
+  // 11. No way back - Beat - WAV License
+  'f983c458-b111-4143-bc59-dfbe45afb086': {
+    url: 'https://www.creem.io/payment/prod_3oiZZ1xdriSCm6GSJZ2XHl',
+    label: 'WAV License',
+  },
+  // 13. NO SLEEP TONIGHT (Instrumental) - WAV License
+  '62977ac3-6f22-49de-8895-3536e25eb13c': {
+    url: 'https://www.creem.io/payment/prod_4wHv2qEWMJMShwy755PBbs',
+    label: 'Instrumental • WAV License',
+  },
+  // 14. NO MORE MAY BE - UNRELEASED WAV License
+  '1eb4a5ec-97a6-404d-9c99-30a70400a137': {
+    url: 'https://www.creem.io/payment/prod_4yWnSYC4WoyB7CzIeGmGAP',
+    label: 'WAV License',
+  },
+  // 15. Neon Hearts - Beat - WAV License UNRELEASED
+  '63ecc66f-a2f2-490e-921a-5bd4349694e1': {
+    url: 'https://www.creem.io/payment/prod_3nnLEavVmKJiURRBW9XmJx',
+    label: 'WAV License',
+  },
+  // 16. Monday Feels Like Friday - Acapella WAV License
+  'track_edaaf0ee': {
+    url: 'https://www.creem.io/payment/prod_DfAL2jOWPcC0D25iH2sAD',
+    label: 'Acapella • WAV License',
+  },
+  // 17. Monday Feels Like Friday - Instrumental WAV License
+  'track_467fab17': {
+    url: 'https://www.creem.io/payment/prod_Nfu7VZS4jSld0m16oQsmp',
+    label: 'Instrumental • WAV License',
+  },
+  // 19. Monday Feels Like Friday - Unreleased
+  'track_af7ed093': {
+    url: 'https://www.creem.io/payment/prod_3hRsNPo6WM5Mv8eTgsKm9h',
+    label: 'WAV License',
+  },
+  // 20. Midnight Radio - Unreleased Beat
+  '31e7e8a0-598b-46a0-b457-56022b4348f7': {
+    url: 'https://www.creem.io/payment/prod_2rpHmNMO4Gxc9VmtYiu7CQ',
+    label: 'WAV License',
+  },
+  // 21. Make Our Own Sunshine - Acapella
+  'track_eb2aa38c': {
+    url: 'https://www.creem.io/payment/prod_1hwKIKh9VTWzAbyhEOGCG1',
+    label: 'Acapella • WAV License',
+  },
+  // 22. Make Our Own Sunshine - Instrumental
+  'track_1fbbefc5': {
+    url: 'https://www.creem.io/payment/prod_mEGEmZGxenEH32DoU3T6C',
+    label: 'Instrumental • WAV License',
+  },
+  // 23. Make Our Own Sunshine - Unreleased
+  'track_698ffeeb': {
+    url: 'https://www.creem.io/payment/prod_4j6DpSyPzzlOzRQSXbmXDG',
+    label: 'WAV License',
+  },
+  // 24. Love Looks Good On Us - Acapella - Unreleased
+  'track_48f9d385': {
+    url: 'https://www.creem.io/payment/prod_5RlaqkD68WiSbH9D8pbY9J',
+    label: 'Acapella • WAV License',
+  },
+  // 25. Love Looks Good On Us - Instrumental
+  'track_891d3f44': {
+    url: 'https://www.creem.io/payment/prod_X65MGwY4CpFhoLflsgxQN',
+    label: 'Instrumental • WAV License',
+  },
+  // 26. Love Looks Good On Us - Unreleased
+  'track_238c52ef': {
+    url: 'https://www.creem.io/payment/prod_2QDmBwChn0vXnYz2ztkxHr',
+    label: 'WAV License',
+  },
+  // 27. Love Found Us Dancing - Acapella - Unreleased
+  'track_7406ddfe': {
+    url: 'https://www.creem.io/payment/prod_5Xd9XnW0eic8ITLkNu0Gj9',
+    label: 'Acapella • WAV License',
+  },
+  // 28. Love Found Us Dancing - Instrumental
+  'track_69646ce5': {
+    url: 'https://www.creem.io/payment/prod_5j3zd52GR4t99r7YGOOaGZ',
+    label: 'Instrumental • WAV License',
+  },
+  // 29. Love Found Us Dancing - Unreleased
+  'track_c55c9b3b': {
+    url: 'https://www.creem.io/payment/prod_6xA2WsTIhhzGeV4FAdXrAL',
+    label: 'WAV License',
+  },
+  // 30. Lost In The Lights - Instrumental
+  '1619e82e-7921-4cfe-a1a7-92e05d61b496': {
+    url: 'https://www.creem.io/payment/prod_269zohYamYmaYu8DMVbW85',
+    label: 'Instrumental • WAV License',
+  },
+  // 32. Living On A Prayer - Unreleased Beat
+  'af6af599-12d6-4d3f-841a-95debf93543a': {
+    url: 'https://www.creem.io/payment/prod_7079KhkusWweGbbemWjjSS',
+    label: 'WAV License',
+  },
+  // 33. Light Up The Room - Unreleased Beat
+  '39e877c4-3582-4526-8919-2917fc94863a': {
+    url: 'https://www.creem.io/payment/prod_4KaTejqDX72mmqgcoyh313',
+    label: 'WAV License',
+  },
+  // 34. Into The Wild - Unreleased Beat
+  'f2766e77-b261-42b0-a41a-b2d401f39c43': {
+    url: 'https://www.creem.io/payment/prod_29jAlNTxGEFa8fU9a817gL',
+    label: 'WAV License',
+  },
+  // 35. Into The Wild - Instrumental
+  '504435fe-d9d6-41fb-9b26-8faee058ca65': {
+    url: 'https://www.creem.io/payment/prod_3B61QXlqYOJybLiXW5E0OZ',
+    label: 'Instrumental • WAV License',
+  },
+  // 36. Where The Dust Meet The Sky - Instrumental (both catalog entries)
+  '17883ab9-eb21-4320-8067-7d815c08d826': {
+    url: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
+    label: 'Instrumental • WAV License',
+  },
+  'track_2cb6f2f2': {
+    url: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
+    label: 'Instrumental • WAV License',
+  },
+  // 37. Where The Dust Meet The Sky
+  'track_b380ac19': {
+    url: 'https://www.creem.io/payment/prod_1I6bbhXAfo9KEf1rYHsVVE',
+    label: 'WAV License',
+  },
+  // 39. The World Is Still Awake - Instrumental
+  'e628d7fc-c7b9-421e-b53d-c596e4eff687': {
+    url: 'https://www.creem.io/payment/prod_4XjN7xEn2tf1Ztp858Jd0E',
+    label: 'Instrumental • WAV License',
+  },
+  // 40. I Can Feel It - Unreleased Beat
+  '999fb67c-c1a3-4638-a1f3-12027c786fb8': {
+    url: 'https://www.creem.io/payment/prod_1G1gQsvH6XxK3mALebTnKm',
+    label: 'WAV License',
+  },
+  // 41. Hearth Beat à Paris - Unreleased Beat
+  '87ba5ec0-b0be-407a-88a4-77a9b0822539': {
+    url: 'https://www.creem.io/payment/prod_7axDEdObXRqb3yvIAhVUXE',
+    label: 'WAV License',
+  },
+  // 42. Golden skies - Beat - WAV License Unreleased
+  'db207c7c-f572-4665-9cf7-45f727f7c1ac': {
+    url: 'https://www.creem.io/payment/prod_4FtzdqkqZILdgYgY6XPCSw',
+    label: 'WAV License',
+  },
+  // 43. Golden skies - Instrumental - Unreleased
+  '89c488a0-877e-4bb7-afbc-302606aca791': {
+    url: 'https://www.creem.io/payment/prod_2uVMbTiOiTTJT0sPYataP8',
+    label: 'Instrumental • WAV License',
+  },
+  // 44. Golden Hour State of Mind - Unreleased
+  '29eac18c-5d4e-4178-a041-174eadd823b5': {
+    url: 'https://www.creem.io/payment/prod_2jTTEC60avIszcBDOGES3P',
+    label: 'WAV License',
+  },
+  // 45. Fire in the Night - Instrumental - Unreleased
+  '41679036-ed3d-4646-94ff-51345e4f6077': {
+    url: 'https://www.creem.io/payment/prod_10wPthlw0zQWwMIkBzaVON',
+    label: 'Instrumental • WAV License',
+  },
+  // 46. Fire in the night - Beat - WAV License
+  'a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e': {
+    url: 'https://www.creem.io/payment/prod_7arEvjXPThXEnb605ilDHW',
+    label: 'WAV License',
+  },
+  // 47. Feel So Good - Unreleased Beat
+  '91713d9a-7be9-4795-80a6-958c78fc1e76': {
+    url: 'https://www.creem.io/payment/prod_1RVNoLlz0BKpHXgTkbybOk',
+    label: 'WAV License',
+  },
+  // 48. Every Little Thing - Acapella - Unreleased
+  'track_5b90ebef': {
+    url: 'https://www.creem.io/payment/prod_6dObHFVdXcO1gtJOua4LX8',
+    label: 'Acapella • WAV License',
+  },
+  // 49. Every Little Thing - Instrumental
+  'track_6b1130ee': {
+    url: 'https://www.creem.io/payment/prod_7JWelQPiyqqRriF7EYBQE3',
+    label: 'Instrumental • WAV License',
+  },
+  // 50. Every Little Thing - Unreleased Beat
+  'track_4e181532': {
+    url: 'https://www.creem.io/payment/prod_BcDGlJLAXecaxjZSgYBTU',
+    label: 'WAV License',
+  },
+  // 51. Etoile de Paris - Released Beat
+  'f9a78a7b-ee96-48e1-8a4b-8bc5925ad143': {
+    url: 'https://www.creem.io/payment/prod_4YD2yxVyOFMhDevm3aCnOF',
+    label: 'MP3 License',
+  },
+  // 52. Electric Tonight - Instrumental
+  '50e08d92-7d1a-420a-be61-e4be1df311a0': {
+    url: 'https://www.creem.io/payment/prod_5gzo8WwEVnO8HlTlccDFd0',
+    label: 'Instrumental • WAV License',
+  },
+  // 53. Electric Tonight - Unreleased Beat
+  'd6be028a-4189-4992-a472-b2dc9b44da73': {
+    url: 'https://www.creem.io/payment/prod_3rYv26WZqOyRMnEKdvCsVi',
+    label: 'WAV License',
+  },
+  // 54. Electric Hearts - Instrumental
+  '7a65b10c-8533-4b5d-8cc9-0be073372c5d': {
+    url: 'https://www.creem.io/payment/prod_3GaFMJZ46S9Kl3eHRaae5J',
+    label: 'Instrumental • WAV License',
+  },
+  // 55. Electric Hearts - Unreleased Beat
+  '4901539b-783d-46bf-8612-527d910d1e15': {
+    url: 'https://www.creem.io/payment/prod_6PzFnKh0leI4PQX7663lZq',
+    label: 'WAV License',
+  },
+  // 56. Drive Me Home Tonight - Instrumental
+  'track_f7daa68c': {
+    url: 'https://www.creem.io/payment/prod_3t9vQLgf4SayOQ9mXbI1tK',
+    label: 'Instrumental • WAV License',
+  },
+  // 57. Drive Me Home Tonight - Acapella
+  'track_5184570d': {
+    url: 'https://www.creem.io/payment/prod_1tqByFquue6bXAyd88Cwih',
+    label: 'Acapella • WAV License',
+  },
+  // 58. Drive Me Home Tonight - Unreleased Beat
+  'track_2c3e0804': {
+    url: 'https://www.creem.io/payment/prod_4TipesmgYFHYVCmquUiVUJ',
+    label: 'WAV License',
+  },
+  // 59. Dance avec moi ce soir - Beat - MP3 License
+  'd8765a82-7c5f-42f2-b93a-1bf3641faeb8': {
+    url: 'https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2',
+    label: 'MP3 License',
+  },
+  // 60. Dancing into your heart - Beat - WAV License
+  'track_a7836fe7': {
+    url: 'https://www.creem.io/payment/prod_4iSYrP97aT5OQqC3mRFcnw',
+    label: 'WAV License',
+  },
+  // 61. Dancing Into Your Heart - Instrumental
+  'track_3b4e6b4c': {
+    url: 'https://www.creem.io/payment/prod_6aFYPtt2YbdTimyCJEXuQk',
+    label: 'Instrumental • WAV License',
+  },
+  // 62. Dancing Into Your Heart - Acapella
+  'track_02e84f6b': {
+    url: 'https://www.creem.io/payment/prod_16eBgXCJDxQwawiPPKPn5K',
+    label: 'Acapella • WAV License',
+  },
+  // 63. City After Dark - WAV License UNRELEASED (both catalog entries)
+  '712a6bcb-a70f-447a-8540-032bba905db8': {
+    url: 'https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU',
+    label: 'WAV License',
+  },
+  'track_16': {
+    url: 'https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU',
+    label: 'WAV License',
+  },
+  // 64. Chasing The Horizon - Complete Song
+  'd8671a4f-0327-48fd-a9ff-c826f6fa2982': {
+    url: 'https://www.creem.io/payment/prod_32JNc7EYTnZJMFKHzAq3vp',
+    label: 'Complete Song • WAV License',
+  },
+  // 65. Chasing The Horizon - Instrumental
+  '9d89e0b8-14fb-406a-af5c-5966424ad62a': {
+    url: 'https://www.creem.io/payment/prod_45iMn8YvC2Cg9QPpahzv3n',
+    label: 'Instrumental • WAV License',
+  },
+  // 66. C'est plus fort que l'amour - Beat - WAV License
+  '60494531-d6d1-4796-95d1-ddec2cf89c9e': {
+    url: 'https://www.creem.io/payment/prod_1lVIO3G270kuHMy1XWgEH3',
+    label: 'WAV License',
+  },
+  // 67. Born For The Ride - License - Unreleased
+  'ef230398-bbd9-4209-836a-5051301ae45a': {
+    url: 'https://www.creem.io/payment/prod_2ZIIEXB3kYRZmPDa21UZPw',
+    label: 'WAV License',
+  },
+  // 68. Born For The Ride - Instrumental
+  '312b2107-e033-42b8-908d-08e288b799f4': {
+    url: 'https://www.creem.io/payment/prod_tbiT9odo2V4ci4mdars8u',
+    label: 'Instrumental • WAV License',
+  },
+  // 69. Beyond the city lights - Beat - WAV License
+  '497d5519-d482-4bf7-883b-f0b4ea3cc244': {
+    url: 'https://www.creem.io/payment/prod_5trCQL3divQ3ahOTd9HJQg',
+    label: 'WAV License',
+  },
+  // 70. Beyond the city lights - Instrumental
+  'a137d502-b344-4af1-8c57-7619b2d95d89': {
+    url: 'https://www.creem.io/payment/prod_4lrwXmXupHeGwGxnBYPqCO',
+    label: 'Instrumental • WAV License',
+  },
+  // 71. Best Part of My Day - Instrumental
+  'track_75567a56': {
+    url: 'https://www.creem.io/payment/prod_nF6NguEyJlRYGXNTjKEt5',
+    label: 'Instrumental • WAV License',
+  },
+  // 72. Best part of my day - Acapella - Vocals Only
+  'track_67e4d914': {
+    url: 'https://www.creem.io/payment/prod_3BNCDLWnSNBj5w05Idhg82',
+    label: 'Acapella • WAV License',
+  },
+  // 74. Ashes on the highway - Beat - WAV License
+  'b854b816-3784-436b-bb88-4b2aff4e656b': {
+    url: 'https://www.creem.io/payment/prod_52vumla0bsLJylyea329Gi',
+    label: 'WAV License',
+  },
+  // 75. After The Storm - Beat - WAV License
+  '4c2ff5c1-0fce-4680-a062-c202224b3967': {
+    url: 'https://www.creem.io/payment/prod_4VXyFaaciVcJZTWZlFX2Rz',
+    label: 'WAV License',
+  },
+  // 76. After the last dance - Beat - WAV License
+  'f1cc0d4b-1852-41af-961a-8159c4f36fb8': {
+    url: 'https://www.creem.io/payment/prod_2TI8Q4FZLGjEY7TbLSAlrt',
+    label: 'WAV License',
+  },
+};
+
+export function getTrackCreemLink(track: {
+  id?: string;
+  creemUrl?: string;
+  creemLabel?: string;
+}): TrackCreemLink | null {
+  if (track.id && TRACK_CREEM_LINKS[track.id]) {
+    return TRACK_CREEM_LINKS[track.id];
+  }
+  if (track.creemUrl && track.creemUrl.startsWith('https://')) {
+    return {
+      url: track.creemUrl,
+      label: track.creemLabel || 'Creem Store',
+    };
+  }
+  return null;
+}
+
 export const CREEM_CONFIG = {
   products: {
-    releasedMp3: { id: 'releasedMp3', licenseName: 'Released - MP3 License', price: 1.00, currency: '$', url: 'https://www.creem.io/payment/prod_35P7g5itdW4ytsIHc9vgBZ', link: 'https://www.creem.io/payment/prod_35P7g5itdW4ytsIHc9vgBZ', priceFormatted: '$1.00', description: 'Released - MP3 - Personal use', buttonText: 'Buy MP3 - $1.00', status: 'RELEASED' },
-    wavUnreleased: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: 'https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk', link: 'https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
-    unreleasedWav: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: 'https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk', link: 'https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
-    pack: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
-    unreleasedPack10: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
-    permanent: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
-    permanentLicense: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
+    releasedMp3: { id: 'releasedMp3', licenseName: 'Released - MP3 License', price: 1.00, currency: '$', url: '', link: '', priceFormatted: '$1.00', description: 'Released - MP3 - Personal use', buttonText: 'Buy MP3 - $1.00', status: 'RELEASED' },
+    wavUnreleased: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: '', link: '', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
+    unreleasedWav: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: '', link: '', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
+    pack: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: '', link: '', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
+    unreleasedPack10: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: '', link: '', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
+    permanent: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: '', link: '', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
+    permanentLicense: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: '', link: '', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
   },
-  unreleasedWav: { link: 'https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk', price: 2.45, priceFormatted: '$2.45' },
-  unreleasedPack10: { link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', price: 30.00, priceFormatted: '$30.00' },
-  permanentLicense: { link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', price: 49.00, priceFormatted: '$49.00' },
-  checkoutNote: 'After payment, write the Beat Name / Beat Names at checkout on Creem.',
+  unreleasedWav: { link: '', price: 2.45, priceFormatted: '$2.45' },
+  unreleasedPack10: { link: '', price: 30.00, priceFormatted: '$30.00' },
+  permanentLicense: { link: '', price: 49.00, priceFormatted: '$49.00' },
+  checkoutNote: 'Each available beat links directly to its dedicated product page on Creem.',
   brandName: 'FALLEN75',
   siteDomain: 'fallen75.com',
 };

@@ -1,14 +1,14 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { GLOBAL_TRACKS_CATALOG } from './tracksData';
-import { CREEM_CONFIG } from '../config/creem';
+import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
 
 export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
   creem: {
-    releasedMp3Link: CREEM_CONFIG.products.releasedMp3.link,
+    releasedMp3Link: '',
     releasedMp3Price: CREEM_CONFIG.products.releasedMp3.price,
-    unreleasedWavLink: CREEM_CONFIG.products.unreleasedWav.link,
+    unreleasedWavLink: '',
     unreleasedWavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-    unreleasedPack10Link: CREEM_CONFIG.products.unreleasedPack10.link,
+    unreleasedPack10Link: '',
     unreleasedPack10Price: CREEM_CONFIG.products.unreleasedPack10.price,
   },
   adminPasswordHash: 'FALLEN2026AA',
@@ -27,7 +27,14 @@ export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
   },
 };
 
-export const INITIAL_TRACKS: Track[] = GLOBAL_TRACKS_CATALOG;
+export const INITIAL_TRACKS: Track[] = GLOBAL_TRACKS_CATALOG.map((track) => {
+  const creemLink = getTrackCreemLink(track);
+  return {
+    ...track,
+    creemUrl: creemLink ? creemLink.url : undefined,
+    creemLabel: creemLink ? creemLink.label : undefined,
+  };
+});
 
 export const INITIAL_ORDERS: Order[] = [
   {

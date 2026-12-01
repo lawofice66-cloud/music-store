@@ -23,6 +23,8 @@ export interface Track {
   isExclusiveAvailable?: boolean;
   exclusivePrice?: number;
   featured?: boolean;
+  creemUrl?: string;
+  creemLabel?: string;
 }
 
 export interface SocialLinks {

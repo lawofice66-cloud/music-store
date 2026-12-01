@@ -40,14 +40,8 @@ import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
 import { InteractivePdfModal } from './components/InteractivePdfModal';
-import { CREEM_CONFIG } from './config/creem';
+import { CREEM_CONFIG, getTrackCreemLink } from './config/creem';
 import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown } from 'lucide-react';
-
-// Creem Checkout Links (4 Products):
-// 1. https://www.creem.io/payment/prod_35P7g5itdW4ytsIHc9vgBZ
-// 2. https://www.creem.io/payment/prod_5E701tbx3wXcTie3aCMtrk
-// 3. https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg
-// 4. https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl
 
 function getInitialViewFromPath(): 'store' | 'admin' | 'privacy' | 'terms' {
   if (typeof window === 'undefined') return 'store';
@@ -282,13 +276,12 @@ export default function App() {
     audioEngine.setVolume(newVol);
   };
 
-  const handleSubmitOrder = (orderData: { licenseType?: string }) => {
-    if (!selectedTrackForBuy) throw new Error('No track selected');
-    let creemUrl = CREEM_CONFIG.products.releasedMp3.url;
-    if (orderData.licenseType === 'wavUnreleased') creemUrl = CREEM_CONFIG.products.wavUnreleased.url;
-    else if (orderData.licenseType === 'pack') creemUrl = CREEM_CONFIG.products.pack.url;
-    else if (orderData.licenseType === 'permanent') creemUrl = CREEM_CONFIG.products.permanent.url;
-    window.location.href = creemUrl;
+  const handleSubmitOrder = () => {
+    if (!selectedTrackForBuy) return;
+    const creemLink = getTrackCreemLink(selectedTrackForBuy);
+    if (creemLink?.url) {
+      window.location.href = creemLink.url;
+    }
   };
 
   // Admin Data Updaters
@@ -391,7 +384,7 @@ export default function App() {
             englishCount={englishTracks.length}
             likedCount={likedTrackIds.size}
             onOpenContact={() => setIsContactModalOpen(true)}
-            onOpenLicenses={() => handleOpenLicenses('released')}
+            onOpenPdf={() => setIsPdfModalOpen(true)}
           />
 
           {/* Beats Grid Catalogue */}
@@ -596,6 +589,7 @@ export default function App() {
 
       {/* Footer (visible on every page) */}
       <Footer
+        onOpenAdmin={() => navigateTo('admin')}
         onOpenOrders={() => {
           setTrackingOrderId(undefined);
           setIsOrdersModalOpen(true);
