@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { Track, PaymentConfig, Order } from '../src/types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../src/data/initialData';
-import { CREEM_CONFIG } from '../src/config/creem';
+import { CREEM_CONFIG, getTrackCreemLink } from '../src/config/creem';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
@@ -111,12 +111,26 @@ function saveDatabase(data: DatabaseSchema) {
 // Track operations
 export function getTracks(): Track[] {
   const db = loadDatabase();
-  return db.tracks;
+  return db.tracks.map((t) => {
+    const creemLink = getTrackCreemLink(t);
+    return {
+      ...t,
+      creemUrl: creemLink ? creemLink.url : t.creemUrl,
+      creemLabel: creemLink ? creemLink.label : t.creemLabel,
+    };
+  });
 }
 
 export function getTrackById(id: string): Track | undefined {
   const db = loadDatabase();
-  return db.tracks.find((t) => t.id === id);
+  const t = db.tracks.find((track) => track.id === id);
+  if (!t) return undefined;
+  const creemLink = getTrackCreemLink(t);
+  return {
+    ...t,
+    creemUrl: creemLink ? creemLink.url : t.creemUrl,
+    creemLabel: creemLink ? creemLink.label : t.creemLabel,
+  };
 }
 
 export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Track {

@@ -3,7 +3,7 @@ import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/
 import { GLOBAL_TRACKS_CATALOG } from '../data/tracksData';
 import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v4';
+const TRACKS_KEY = 'fallen75_tracks_v5';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v2';
 const ORDERS_KEY = 'fallen75_orders_v1';
 
@@ -33,8 +33,8 @@ export function getStoredTracks(): Track[] {
         wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
         currency: '$',
         status: effectiveStatus,
-        creemUrl: creemLink ? creemLink.url : undefined,
-        creemLabel: creemLink ? creemLink.label : undefined,
+        creemUrl: creemLink ? creemLink.url : track.creemUrl,
+        creemLabel: creemLink ? creemLink.label : track.creemLabel,
         tags:
           Array.isArray(track.tags) && track.tags.length > 0
             ? track.tags

@@ -40,6 +40,7 @@ import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
 import { InteractivePdfModal } from './components/InteractivePdfModal';
+import { FeaturedPackCards } from './components/FeaturedPackCards';
 import { CREEM_CONFIG, getTrackCreemLink } from './config/creem';
 import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown } from 'lucide-react';
 
@@ -427,6 +428,9 @@ export default function App() {
                 </span>
               </div>
             </div>
+
+            {/* Featured Pack & Lifetime License Cards (Top of Catalog, Before Song List) */}
+            <FeaturedPackCards onOpenPdf={() => setIsPdfModalOpen(true)} />
 
             {filteredTracks.length === 0 ? (
               <div className="text-center py-20 rounded-3xl border border-neutral-800 bg-[#0f111a] p-8 space-y-3">

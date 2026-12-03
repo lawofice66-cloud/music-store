@@ -4,7 +4,7 @@ export interface TrackCreemLink {
 }
 
 /**
- * Individual per-track Creem checkout links (all matched tracks from liens__creem).
+ * Individual per-track Creem checkout links (all matched tracks from liens__creem & suite_lien_de_pay_creem).
  * Any track not listed here displays "Coming Soon" on the storefront.
  */
 export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
@@ -356,6 +356,11 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_3BNCDLWnSNBj5w05Idhg82',
     label: 'Acapella • WAV License',
   },
+  // 73. Best part of my day - Beat
+  'track_2ac34f71': {
+    url: 'https://www.creem.io/payment/prod_6yyQFVIsDhHAxG3OijMfCi',
+    label: 'WAV License',
+  },
   // 74. Ashes on the highway - Beat - WAV License
   'b854b816-3784-436b-bb88-4b2aff4e656b': {
     url: 'https://www.creem.io/payment/prod_52vumla0bsLJylyea329Gi',
@@ -369,6 +374,163 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
   // 76. After the last dance - Beat - WAV License
   'f1cc0d4b-1852-41af-961a-8159c4f36fb8': {
     url: 'https://www.creem.io/payment/prod_2TI8Q4FZLGjEY7TbLSAlrt',
+    label: 'WAV License',
+  },
+
+  // --- NEWLY ADDED FROM suite_lien_de_pay_creem ---
+  // Un amour de nuit
+  '465a3a92-da44-4fc0-986e-380dd8464e88': {
+    url: 'https://www.creem.io/payment/prod_6bz4JuPYuYZ9vlnSrQ2hus',
+    label: 'MP3 License',
+  },
+  // Valerie my love
+  'e4024213-f0e3-4684-b3b2-49a83288ce74': {
+    url: 'https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M',
+    label: 'WAV License',
+  },
+  // We have the sun
+  '0ecfca2e-418d-4f6e-bf74-b05ae66aa133': {
+    url: 'https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4',
+    label: 'WAV License',
+  },
+  // Your name in the wall
+  '1e949267-e951-4eb3-af4e-47a6e4116c26': {
+    url: 'https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC',
+    label: 'WAV License',
+  },
+  // Tu es ma chanson
+  'track_5c7463ab': {
+    url: 'https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD',
+    label: 'MP3 License',
+  },
+  // Dust on my boots
+  '31d0ec9e-4a94-438e-9690-228941852d5a': {
+    url: 'https://www.creem.io/payment/prod_5joTMF0LOgXTzrdHJ4ZWwa',
+    label: 'WAV License',
+  },
+  // Lost in the lights - Acapella
+  '9ce4b046-2173-4336-8268-fe504cf449c4': {
+    url: 'https://www.creem.io/payment/prod_4IKWjdLjuvpnrVZRy0ZNJ0',
+    label: 'Acapella • WAV License',
+  },
+  // No sleep tonight - Acapella
+  'c38202ea-dcd1-4e69-806a-10721eb61643': {
+    url: 'https://www.creem.io/payment/prod_3jTj29LFIJejjrq5RSrtZw',
+    label: 'Acapella • WAV License',
+  },
+  // Tiens bon
+  '2397cfc4-170a-418c-84e2-6e706b781138': {
+    url: 'https://www.creem.io/payment/prod_6gYn0hhrPLaNdrXnkrOtfg',
+    label: 'WAV License',
+  },
+  // Nos deux
+  '4ee02e82-8314-436e-bc26-638c1fa354b0': {
+    url: 'https://www.creem.io/payment/prod_1Et4bWUJcKSDNiO0cdlzY7',
+    label: 'WAV License',
+  },
+  // Runaway lights
+  '63d716f4-15bc-4099-93bc-feef61c1d609': {
+    url: 'https://www.creem.io/payment/prod_7MdBBqen7IsnV0T1BdaNf3',
+    label: 'WAV License',
+  },
+  // Sous les ponts
+  'ce2b2c0f-9705-4ca9-b820-363affe400d2': {
+    url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
+    label: 'WAV License',
+  },
+  // Somewhere we belong
+  '74bd8109-21db-407e-b189-6aa20c918b26': {
+    url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
+    label: 'WAV License',
+  },
+  // The last man standing
+  '190a3728-2e21-473e-97cc-8e3f03d86045': {
+    url: 'https://www.creem.io/payment/prod_4FCDwzgyqm85RImhyHrBfi',
+    label: 'WAV License',
+  },
+  // Tonight we run - Instrumental
+  '3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19': {
+    url: 'https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy',
+    label: 'Instrumental • WAV License',
+  },
+  // Velvet signals
+  '07573d49-5f46-4712-92b8-c843bdaec886': {
+    url: 'https://www.creem.io/payment/prod_3LNiJEGKgjyBENpZLznVi1',
+    label: 'WAV License',
+  },
+  // Where love leads
+  'track_38aab3f8': {
+    url: 'https://www.creem.io/payment/prod_QGL2gJJn76bGiJQYv8CWD',
+    label: 'WAV License',
+  },
+  // Tonight feels like forever - Instrumental
+  'track_c06907b8': {
+    url: 'https://www.creem.io/payment/prod_5ECxJc7PXPT3mzy1EIGZzU',
+    label: 'Instrumental • WAV License',
+  },
+  // Tonight feels like forever - Acapella
+  'track_0fc20a65': {
+    url: 'https://www.creem.io/payment/prod_7UKFp1VPqPPYgYEeYB0PJU',
+    label: 'Acapella • WAV License',
+  },
+  // Tonight feels like forever - Unreleased Beat
+  'track_5a3a1b1c': {
+    url: 'https://www.creem.io/payment/prod_2B1SY3w1KerFM8XfP4eIu9',
+    label: 'WAV License',
+  },
+  // Under the city lights
+  'track_7dd0753a': {
+    url: 'https://www.creem.io/payment/prod_h3VWaz1MSktrWWhm8KTKC',
+    label: 'WAV License',
+  },
+  // We own this night
+  'track_f8722a9a': {
+    url: 'https://www.creem.io/payment/prod_3bqYoNNSwimGyr5TUww9cf',
+    label: 'WAV License',
+  },
+  // What the road took - Instrumental
+  'track_d7bd1ce2': {
+    url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M',
+    label: 'Instrumental • WAV License',
+  },
+  // What the road took - Acapella
+  'track_fa7097ad': {
+    url: 'https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm',
+    label: 'Acapella • WAV License',
+  },
+  // We own this night instrumental
+  'track_b13392c7': {
+    url: 'https://www.creem.io/payment/prod_2tFrQ0LUW7xWaRQEU9zSZY',
+    label: 'Instrumental • WAV License',
+  },
+  // We own this night - Acapella
+  'track_1d387347': {
+    url: 'https://www.creem.io/payment/prod_442T1MYMaKQqJNgcH1Iyvu',
+    label: 'Acapella • WAV License',
+  },
+  // Under the city lights - Acapella
+  'track_3302c5e5': {
+    url: 'https://www.creem.io/payment/prod_6FkNgsvIgtkbAMuptXaZTV',
+    label: 'Acapella • WAV License',
+  },
+  // Under the city lights instrumental
+  'track_cf778ca9': {
+    url: 'https://www.creem.io/payment/prod_7h9PGl0ji9lcaW3XytcFQS',
+    label: 'Instrumental • WAV License',
+  },
+  // Tonight feels like for ever instrumental
+  'track_4r0LvGW': {
+    url: 'https://www.creem.io/payment/prod_4r0LvGWYCZfa7PcP7KYWkB',
+    label: 'Instrumental • WAV License',
+  },
+  // Tonight feels like for ever unreleased Acapella
+  'track_qaiRNdgd': {
+    url: 'https://www.creem.io/payment/prod_qaiRNdgdavNEM7gNYm7Jh',
+    label: 'Acapella • WAV License',
+  },
+  // What the road took (unreleased)
+  'track_04644b50': {
+    url: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq',
     label: 'WAV License',
   },
 };
@@ -395,14 +557,14 @@ export const CREEM_CONFIG = {
     releasedMp3: { id: 'releasedMp3', licenseName: 'Released - MP3 License', price: 1.00, currency: '$', url: '', link: '', priceFormatted: '$1.00', description: 'Released - MP3 - Personal use', buttonText: 'Buy MP3 - $1.00', status: 'RELEASED' },
     wavUnreleased: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: '', link: '', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
     unreleasedWav: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 2.45, currency: '$', url: '', link: '', priceFormatted: '$2.45', description: 'Unreleased - WAV 24-bit - 1 release', buttonText: 'Buy WAV - $2.45', status: 'UNRELEASED' },
-    pack: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: '', link: '', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
-    unreleasedPack10: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: '', link: '', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy 10-Track Pack - $30.00', status: 'UNRELEASED' },
-    permanent: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: '', link: '', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
-    permanentLicense: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: '', link: '', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy Permanent License - $49.00', status: 'UNRELEASED' },
+    pack: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy in Creem - $30.00', status: 'UNRELEASED' },
+    unreleasedPack10: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 30.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$30.00', description: 'Unreleased - 10 Beats - WAV 24-bit', buttonText: 'Buy in Creem - $30.00', status: 'UNRELEASED' },
+    permanent: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy in Creem - $49.00', status: 'UNRELEASED' },
+    permanentLicense: { id: 'permanent', licenseName: 'Unreleased - Permanent License', price: 49.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$49.00', description: 'Permanent - Lifetime - WAV 24-bit - Unlimited streams', buttonText: 'Buy in Creem - $49.00', status: 'UNRELEASED' },
   },
   unreleasedWav: { link: '', price: 2.45, priceFormatted: '$2.45' },
-  unreleasedPack10: { link: '', price: 30.00, priceFormatted: '$30.00' },
-  permanentLicense: { link: '', price: 49.00, priceFormatted: '$49.00' },
+  unreleasedPack10: { link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', price: 30.00, priceFormatted: '$30.00' },
+  permanentLicense: { link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', price: 49.00, priceFormatted: '$49.00' },
   checkoutNote: 'Each available beat links directly to its dedicated product page on Creem.',
   brandName: 'FALLEN75',
   siteDomain: 'fallen75.com',
