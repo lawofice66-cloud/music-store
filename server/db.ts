@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { Track, PaymentConfig, Order } from '../src/types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../src/data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink } from '../src/config/creem';
+import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../src/config/creem';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
@@ -40,7 +40,7 @@ function loadDatabase(): DatabaseSchema {
           }
         }
 
-        // Ensure every track has likes, plays, and Creem prices defined
+        // Ensure every track has likes, plays, Creem prices, and official R2 cover defined
         const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
         for (const t of data.tracks) {
           if (t.likes === undefined || t.plays === undefined) {
@@ -55,6 +55,11 @@ function loadDatabase(): DatabaseSchema {
             t.price = expectedPrice;
             t.mp3Price = CREEM_CONFIG.products.releasedMp3.price;
             t.wavPrice = CREEM_CONFIG.products.unreleasedWav.price;
+            changed = true;
+          }
+          const officialCover = getR2CoverForTrack(t.title, t.coverImage);
+          if (t.coverImage !== officialCover) {
+            t.coverImage = officialCover;
             changed = true;
           }
         }
@@ -77,8 +82,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || (data.version || 1) < 3) {
-          data.version = 3;
+        if (changed || (data.version || 1) < 4) {
+          data.version = 4;
           saveDatabase(data);
         }
         return data;
@@ -89,10 +94,10 @@ function loadDatabase(): DatabaseSchema {
   }
 
   const initialDb: DatabaseSchema = {
-    tracks: INITIAL_TRACKS,
+    tracks: INITIAL_TRACKS.map(t => ({ ...t, coverImage: getR2CoverForTrack(t.title, t.coverImage) })),
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 3,
+    version: 4,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -113,8 +118,10 @@ export function getTracks(): Track[] {
   const db = loadDatabase();
   return db.tracks.map((t) => {
     const creemLink = getTrackCreemLink(t);
+    const cover = getR2CoverForTrack(t.title, t.coverImage);
     return {
       ...t,
+      coverImage: cover,
       creemUrl: creemLink ? creemLink.url : t.creemUrl,
       creemLabel: creemLink ? creemLink.label : t.creemLabel,
     };

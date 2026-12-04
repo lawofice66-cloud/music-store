@@ -35,17 +35,17 @@ const FEATURED_PACK_CARDS: PackCardItem[] = [
     title: '10-Item Pack - UNRELEASED - FALLEN75',
     subtitle: '10 Unreleased Beats - WAV 24-bit',
     description:
-      'Choose any 10 unreleased beats from the catalog. Instant download via Creem.',
-    priceFormatted: '$30.00',
-    badgeText: 'UNRELEASED ($30.00)',
+      'How it works: We have pre-selected these 10 titles for you, because we cannot know your choices.\nDelivery: Instant download by Creem. You get your download link immediately after payment, no waiting, no manual email.',
+    priceFormatted: '$20.00',
+    badgeText: 'UNRELEASED ($20.00)',
     badgeClassName:
       'rounded-md bg-emerald-500 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1',
-    coverImage: '/assets/pack-10-cover.svg',
+    coverImage: 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg',
     coverAlt: '10-Item Pack - UNRELEASED - FALLEN75',
-    buttonText: 'Buy in Creem - $30.00',
+    buttonText: 'Buy in Creem - $20.00',
     buttonLink: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg',
     tags: ['Unreleased', '10-Item Pack', 'WAV 24-bit'],
-    footerLabel: '10 Unreleased Beats • $30.00',
+    footerLabel: '10 Unreleased Beats • $20.00',
   },
   {
     id: 'lifetime-license-1-unreleased-beat',
@@ -57,7 +57,7 @@ const FEATURED_PACK_CARDS: PackCardItem[] = [
     badgeText: 'LIFETIME ($49.00)',
     badgeClassName:
       'rounded-md bg-amber-400 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1',
-    coverImage: '/assets/lifetime-cover.svg',
+    coverImage: 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180221.jpg',
     coverAlt: 'Lifetime License for 1 Unreleased Beat',
     buttonText: 'Buy in Creem - $49.00',
     buttonLink: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl',
@@ -128,7 +128,7 @@ export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
                 {card.subtitle}
               </p>
 
-              <p className="mt-1.5 text-xs text-neutral-400 leading-relaxed">
+              <p className="mt-1.5 text-xs text-neutral-400 leading-relaxed whitespace-pre-line">
                 {card.description}
               </p>
 
