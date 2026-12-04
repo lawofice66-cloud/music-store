@@ -1,6 +1,6 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { GLOBAL_TRACKS_CATALOG } from './tracksData';
-import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
+import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 
 export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
   creem: {
@@ -29,8 +29,10 @@ export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
 
 export const INITIAL_TRACKS: Track[] = GLOBAL_TRACKS_CATALOG.map((track) => {
   const creemLink = getTrackCreemLink(track);
+  const officialCover = getR2CoverForTrack(track.title, track.coverImage);
   return {
     ...track,
+    coverImage: officialCover,
     creemUrl: creemLink ? creemLink.url : undefined,
     creemLabel: creemLink ? creemLink.label : undefined,
   };

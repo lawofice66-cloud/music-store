@@ -1,7 +1,7 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_PAYMENT_CONFIG } from '../data/initialData';
 import { GLOBAL_TRACKS_CATALOG } from '../data/tracksData';
-import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
+import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 import {
   getStoredTracks,
   saveStoredTracks,
@@ -47,6 +47,7 @@ export async function apiFetchTracks(): Promise<Track[]> {
           const effectiveStatus = canonicalStatus ?? (track.status === 'unreleased' ? 'unreleased' : 'released');
           const isUnreleased = effectiveStatus === 'unreleased';
           const creemLink = getTrackCreemLink(track);
+          const officialCover = getR2CoverForTrack(track.title, track.coverImage || track.cover);
           return {
             ...track,
             price: isUnreleased
@@ -61,7 +62,7 @@ export async function apiFetchTracks(): Promise<Track[]> {
             tags: Array.isArray(track.tags) && track.tags.length > 0 ? track.tags : [track.category || 'Beat', 'Studio Master'],
             bpm: track.bpm || 120,
             key: track.key || 'Am',
-            coverImage: track.coverImage || track.cover || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
+            coverImage: officialCover,
           };
         });
         saveStoredTracks(normalized); // keep local mirror
