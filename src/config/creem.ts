@@ -594,11 +594,42 @@ export function getR2CoverForTrack(title: string, currentCover?: string): string
 
 export function getTrackCreemLink(track: {
   id?: string;
+  title?: string;
   creemUrl?: string;
   creemLabel?: string;
 }): TrackCreemLink | null {
   if (track.id && TRACK_CREEM_LINKS[track.id]) {
     return TRACK_CREEM_LINKS[track.id];
+  }
+  if (track.title) {
+    const t = track.title.toLowerCase();
+    if (t.includes('what the road took') && (t.includes('instr') || t.includes('intrumental'))) {
+      return { url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M', label: 'Instrumental • WAV License' };
+    }
+    if (t.includes('what the road took') && t.includes('acap')) {
+      return { url: 'https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm', label: 'Acapella • WAV License' };
+    }
+    if (t.includes('what the road took')) {
+      return { url: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq', label: 'WAV License' };
+    }
+    if (t.includes('where love leads') && t.includes('acap')) {
+      return { url: 'https://www.creem.io/payment/prod_1baZvjiV7NTVuuoAPDFvpa', label: 'Acapella • WAV License' };
+    }
+    if (t.includes('where love leads') && t.includes('instr')) {
+      return { url: 'https://www.creem.io/payment/prod_7bXEcxvNHMrhk820FPZzW0', label: 'Instrumental • WAV License' };
+    }
+    if (t.includes('where love leads')) {
+      return { url: 'https://www.creem.io/payment/prod_QGL2gJJn76bGiJQYv8CWD', label: 'WAV License' };
+    }
+    if (t.includes('you turned my world around') && t.includes('acap')) {
+      return { url: 'https://www.creem.io/payment/prod_12ZkQNdRlEyNR3CLGhTgmS', label: 'Acapella • WAV License' };
+    }
+    if (t.includes('you turned my world around') && (t.includes('instr') || t.includes('instru'))) {
+      return { url: 'https://www.creem.io/payment/prod_2sSwQ2Ez1QJkiaZimD6fMl', label: 'Instrumental • WAV License' };
+    }
+    if (t.includes('you turned my world around')) {
+      return { url: 'https://www.creem.io/payment/prod_uNqRGkNlaldl1Iln67dn2', label: 'WAV License' };
+    }
   }
   if (track.creemUrl && track.creemUrl.startsWith('https://')) {
     return {
