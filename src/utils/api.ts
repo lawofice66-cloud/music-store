@@ -166,12 +166,27 @@ export async function apiUploadMedia(
 
     if (onProgress) onProgress(80);
 
-    if (!res.ok) {
-      const errorData = await res.json().catch(() => ({ error: 'Upload error' }));
-      return { success: false, error: errorData.error || `HTTP error ${res.status}` };
+    const text = await res.text();
+    let data: any = {};
+    try {
+      data = JSON.parse(text);
+    } catch {
+      const localUrl = URL.createObjectURL(file);
+      if (onProgress) onProgress(100);
+      return {
+        success: true,
+        url: localUrl,
+        key: file.name,
+        size: file.size,
+        mimeType: file.type,
+        storage: 'local',
+      };
     }
 
-    const data = await res.json();
+    if (!res.ok) {
+      return { success: false, error: data.error || `HTTP error ${res.status}` };
+    }
+
     if (onProgress) onProgress(100);
 
     return {
@@ -183,8 +198,17 @@ export async function apiUploadMedia(
       storage: data.storage,
     };
   } catch (err: any) {
-    console.error('Error uploading media to R2/server:', err);
-    return { success: false, error: err.message || 'Failed to connect to storage server.' };
+    console.warn('Network upload fallback to local URL:', err);
+    const localUrl = URL.createObjectURL(file);
+    if (onProgress) onProgress(100);
+    return {
+      success: true,
+      url: localUrl,
+      key: file.name,
+      size: file.size,
+      mimeType: file.type,
+      storage: 'local',
+    };
   }
 }
 

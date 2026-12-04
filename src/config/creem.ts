@@ -578,6 +578,13 @@ export const R2_COVER_MAP: Record<string, string> = {
   'un amour de nuit': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_190301.jpg',
   'dust on my boots': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/ChatGPT%20Image%201%20sept.%202026%2C%2013_17_31.png',
   'velvet signals': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/Velvet_Signals_3000x3000.jpg',
+  'what the road took': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/what%20the%20road%20took.jpg',
+  'tonight feel like forever': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/tonight%20feel%20like%20for%20ever.jpg',
+  'tonight feels like forever': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/tonight%20feel%20like%20for%20ever.jpg',
+  'under the city lights': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/under%20the%20city%20lights.jpg',
+  'we own this night': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/we%20own%20this%20night.jpg',
+  'no more may be': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/NO%20MORE%20MAY%20BE.jpg',
+  'born for the ride': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_113743.jpg',
 };
 
 export function getR2CoverForTrack(title: string, currentCover?: string): string {
