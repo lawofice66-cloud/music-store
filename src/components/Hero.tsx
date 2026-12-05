@@ -69,16 +69,16 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {onOpenPdf && (
-              <button
-                id="hero-pdf-btn"
-                onClick={onOpenPdf}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 hover:to-amber-600/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/40 transition-all hover:scale-105 cursor-pointer shadow-sm"
-              >
-                <FileText className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-                <span>Open Interactive PDF License Agreement</span>
-              </button>
-            )}
+            <a
+              href="/licenses.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="hero-pdf-btn"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-amber-600/10 hover:from-amber-500/30 hover:to-amber-600/20 px-3.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/40 transition-all hover:scale-105 cursor-pointer shadow-sm"
+            >
+              <FileText className="h-3.5 w-3.5 text-amber-400" />
+              <span>Official Licenses PDF</span>
+            </a>
 
             {onOpenContact && (
               <button

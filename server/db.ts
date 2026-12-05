@@ -62,6 +62,14 @@ function loadDatabase(): DatabaseSchema {
             t.coverImage = officialCover;
             changed = true;
           }
+          const resolvedLink = getTrackCreemLink(t);
+          const nextUrl = resolvedLink ? resolvedLink.url : undefined;
+          const nextLabel = resolvedLink ? resolvedLink.label : undefined;
+          if (t.creemUrl !== nextUrl || t.creemLabel !== nextLabel) {
+            t.creemUrl = nextUrl;
+            t.creemLabel = nextLabel;
+            changed = true;
+          }
         }
 
         // Ensure Creem config, contact details & social links exist (strip any legacy payment fields)
@@ -82,8 +90,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || (data.version || 1) < 4) {
-          data.version = 4;
+        if (changed || (data.version || 1) < 5) {
+          data.version = 5;
           saveDatabase(data);
         }
         return data;
@@ -97,7 +105,7 @@ function loadDatabase(): DatabaseSchema {
     tracks: INITIAL_TRACKS.map(t => ({ ...t, coverImage: getR2CoverForTrack(t.title, t.coverImage) })),
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 4,
+    version: 5,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -122,8 +130,8 @@ export function getTracks(): Track[] {
     return {
       ...t,
       coverImage: cover,
-      creemUrl: creemLink ? creemLink.url : t.creemUrl,
-      creemLabel: creemLink ? creemLink.label : t.creemLabel,
+      creemUrl: creemLink ? creemLink.url : undefined,
+      creemLabel: creemLink ? creemLink.label : undefined,
     };
   });
 }
@@ -135,8 +143,8 @@ export function getTrackById(id: string): Track | undefined {
   const creemLink = getTrackCreemLink(t);
   return {
     ...t,
-    creemUrl: creemLink ? creemLink.url : t.creemUrl,
-    creemLabel: creemLink ? creemLink.label : t.creemLabel,
+    creemUrl: creemLink ? creemLink.url : undefined,
+    creemLabel: creemLink ? creemLink.label : undefined,
   };
 }
 

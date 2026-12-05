@@ -1,5 +1,5 @@
 import React from 'react';
-import { Music2, ShoppingBag, ShieldCheck, FileCode, Mail, FileText } from 'lucide-react';
+import { Music2, ShoppingBag, ShieldCheck, Mail, FileText } from 'lucide-react';
 import { Order } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
 
@@ -23,7 +23,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   orders,
 }) => {
   const pendingCount = orders.filter((o) => o.status === 'pending').length;
-  const { releasedMp3, wavUnreleased, pack, permanent } = CREEM_CONFIG.products;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-neutral-800/80 bg-[#090a0f]/90 backdrop-blur-md">
@@ -71,31 +70,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Store</span>
           </button>
 
-          {/* Interactive PDF Agreement Button */}
-          {onOpenPdf && (
-            <button
-              id="nav-pdf-btn"
-              onClick={onOpenPdf}
-              className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 transition-all cursor-pointer shadow-sm"
-              title="Open Interactive License PDF"
-            >
-              <FileText className="h-4 w-4 text-amber-400 animate-pulse" />
-              <span className="hidden md:inline">Interactive</span> PDF
-            </button>
-          )}
-
-          {/* Licenses Terms button */}
-          {onOpenLicenses && (
-            <button
-              id="nav-licenses-btn"
-              onClick={onOpenLicenses}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-neutral-300 hover:text-amber-400 hover:bg-neutral-800/50 border border-neutral-800 transition-all cursor-pointer"
-              title={"View licenses (" + releasedMp3.priceFormatted + " / " + wavUnreleased.priceFormatted + " / " + pack.priceFormatted + " / " + permanent.priceFormatted + ")"}
-            >
-              <FileCode className="h-4 w-4 text-amber-400" />
-              <span>Licenses</span>
-            </button>
-          )}
+          <a
+            href="/licenses.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="nav-pdf-btn"
+            className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 transition-all cursor-pointer shadow-sm"
+            title="Open Official Licenses PDF"
+          >
+            <FileText className="h-4 w-4 text-amber-400" />
+            <span>Licenses PDF</span>
+          </a>
 
           {/* Contact button */}
           {onOpenContact && (

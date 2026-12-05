@@ -511,6 +511,134 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_1oOMDvzt1BXnblNLylbLbY',
     label: 'WAV License',
   },
+  // What The Road Took (hyphenated IDs)
+  'track_3a488fcd': {
+    url: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq',
+    label: 'WAV License',
+  },
+  'track_ef6e6d60': {
+    url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M',
+    label: 'Instrumental • WAV License',
+  },
+  // Where Love Leads (Acapella & Instrumental)
+  'track_fab92970': {
+    url: 'https://www.creem.io/payment/prod_1baZvjiV7NTVuuoAPDFvpa',
+    label: 'Acapella • WAV License',
+  },
+  'track_15bde57f': {
+    url: 'https://www.creem.io/payment/prod_7bXEcxvNHMrhk820FPZzW0',
+    label: 'Instrumental • WAV License',
+  },
+  // You Turned My World Around (Beat, Instrumental, Acapella)
+  'track_18d0bafc': {
+    url: 'https://www.creem.io/payment/prod_uNqRGkNlaldl1Iln67dn2',
+    label: 'WAV License',
+  },
+  'track_b634cc23': {
+    url: 'https://www.creem.io/payment/prod_2sSwQ2Ez1QJkiaZimD6fMl',
+    label: 'Instrumental • WAV License',
+  },
+  'track_e0b9eb99': {
+    url: 'https://www.creem.io/payment/prod_12ZkQNdRlEyNR3CLGhTgmS',
+    label: 'Acapella • WAV License',
+  },
+  // All Released tracks from les_liens_creem_released
+  '4e9f91ab-cf0f-4a51-a1ce-f0a855591a10': {
+    url: 'https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk',
+    label: 'MP3 License',
+  },
+  'f9e98d32-f785-4bbb-94d7-011e73ccd67c': {
+    url: 'https://www.creem.io/payment/prod_2NraVUv9wPnFi1s8hyegfH',
+    label: 'MP3 License',
+  },
+  '886ef61c-0a45-4931-93c7-9e6f301636c4': {
+    url: 'https://www.creem.io/payment/prod_4g5hLT2q1T9QhD0AyB2YkA',
+    label: 'MP3 License',
+  },
+  'c94183e8-5cec-4da9-95dd-31bae7676aef': {
+    url: 'https://www.creem.io/payment/prod_6IPfvX1TzkpAfda1TmEOAg',
+    label: 'MP3 License',
+  },
+  'f047d802-ee11-4cb1-b97e-357d2fb77796': {
+    url: 'https://www.creem.io/payment/prod_62l9MCkv9JwvdySKkWh4TF',
+    label: 'MP3 License',
+  },
+  '5a3299e3-e29a-45a7-b4d4-5930bf6b161f': {
+    url: 'https://www.creem.io/payment/prod_5hj5R6zpE19Y7pLxcltebp',
+    label: 'MP3 License',
+  },
+  '0f154a2b-a97a-463c-8b31-7077388f7c1f': {
+    url: 'https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5',
+    label: 'MP3 License',
+  },
+  '3b81dd88-a76b-4464-baca-1d548a6dca7a': {
+    url: 'https://www.creem.io/payment/prod_20H4fnK8d6aAzBwJTw3ggE',
+    label: 'MP3 License',
+  },
+  'c51a56fc-4665-4dab-975d-fae0f972221b': {
+    url: 'https://www.creem.io/payment/prod_3L4IuzE1e9U3Tl62MKYCWs',
+    label: 'MP3 License',
+  },
+  '94ed6c71-15eb-45f7-a538-68a2523832b4': {
+    url: 'https://www.creem.io/payment/prod_2o4stZRNHpGQtwzlwEqPBd',
+    label: 'MP3 License',
+  },
+  '6c0c5868-0d42-4994-a98d-40daa59dfd1a': {
+    url: 'https://www.creem.io/payment/prod_1KmQl7qBwEC4fZrZPFA0ef',
+    label: 'MP3 License',
+  },
+  'f41a34f0-9fd0-48f7-b215-848ca5938e35': {
+    url: 'https://www.creem.io/payment/prod_19lqmTetKcGbOYQJfoWKik',
+    label: 'MP3 License',
+  },
+  '1d68247f-074c-46ba-98f6-c37f05fafdfa': {
+    url: 'https://www.creem.io/payment/prod_7fHsxRtneAIVOIpVSEyyby',
+    label: 'MP3 License',
+  },
+  'd6c629cc-50eb-49cc-9866-67461ec3da31': {
+    url: 'https://www.creem.io/payment/prod_1wHiZb8BEU0u4AZdNUiKLt',
+    label: 'MP3 License',
+  },
+  'f9f26690-b302-43ac-a4d4-60e947e50e25': {
+    url: 'https://www.creem.io/payment/prod_4I6XItBbdBJ9u1fn1Daxzo',
+    label: 'MP3 License',
+  },
+  'cfca0618-55e1-49df-97c0-3f7074fc1807': {
+    url: 'https://www.creem.io/payment/prod_6fCyQDqNwIHa9n1iJjpyS',
+    label: 'MP3 License',
+  },
+  'a6fdfdc1-1853-4de2-ab81-5d057326de21': {
+    url: 'https://www.creem.io/payment/prod_5EVGnDq9rrnwTbgn55lpF',
+    label: 'MP3 License',
+  },
+  'dacebe9e-7204-4a38-871e-e12d7bc7c453': {
+    url: 'https://www.creem.io/payment/prod_2UpVWFt8sAXrg3yFCDbTY3',
+    label: 'MP3 License',
+  },
+  '6ec6a2d0-faed-416c-9f72-832b91cb8b8c': {
+    url: 'https://www.creem.io/payment/prod_1xqB5mDIelhvjlNWH4RvmI',
+    label: 'MP3 License',
+  },
+  'c9216d41-26e7-4f89-ac67-8ca0fc87e623': {
+    url: 'https://www.creem.io/payment/prod_6Vj71AoSjcGKsLqmuHKvl9',
+    label: 'MP3 License',
+  },
+  '0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05': {
+    url: 'https://www.creem.io/payment/prod_5a4K7SJ5ECr2Eui1hwCt78',
+    label: 'MP3 License',
+  },
+  '8b7091fa-cb13-4a52-b681-f8ae1d944768': {
+    url: 'https://www.creem.io/payment/prod_5KY0ucCPFrUvZmQ0cjb08e',
+    label: 'MP3 License',
+  },
+  '2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9': {
+    url: 'https://www.creem.io/payment/prod_G8EMSw4H2ZXqXHRSzLQPK',
+    label: 'MP3 License',
+  },
+  'f27a919b-4da4-4218-9929-070f94583565': {
+    url: 'https://www.creem.io/payment/prod_32BwAGUIFpZQyqpzMHgGbx',
+    label: 'MP3 License',
+  },
 };
 
 export const R2_COVER_MAP: Record<string, string> = {
@@ -602,14 +730,132 @@ export function getR2CoverForTrack(title: string, currentCover?: string): string
 export function getTrackCreemLink(track: {
   id?: string;
   title?: string;
+  status?: string;
+  price?: number;
   creemUrl?: string;
   creemLabel?: string;
 }): TrackCreemLink | null {
+  // Explicitly Coming Soon (no Creem link yet)
+  if (
+    track.id === 'track_e8cec7af' ||
+    (track.title && track.title.toLowerCase().includes('tu as rougi'))
+  ) {
+    return null;
+  }
+
   if (track.id && TRACK_CREEM_LINKS[track.id]) {
     return TRACK_CREEM_LINKS[track.id];
   }
   if (track.title) {
-    const t = track.title.toLowerCase();
+    const t = track.title
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (t.includes("alors comme t'es partie")) {
+      return { url: 'https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk', label: 'MP3 License' };
+    }
+    if (t.includes('aux caraibes avec toi')) {
+      return { url: 'https://www.creem.io/payment/prod_2NraVUv9wPnFi1s8hyegfH', label: 'MP3 License' };
+    }
+    if (t.includes('black board heart') || t.includes('blackboard heart') || t.includes('blackboeard heart')) {
+      return { url: 'https://www.creem.io/payment/prod_4g5hLT2q1T9QhD0AyB2YkA', label: 'MP3 License' };
+    }
+    if (t.includes("c'est une evidence")) {
+      return { url: 'https://www.creem.io/payment/prod_6IPfvX1TzkpAfda1TmEOAg', label: 'MP3 License' };
+    }
+    if (t.includes('cette nuit est a nous')) {
+      return { url: 'https://www.creem.io/payment/prod_62l9MCkv9JwvdySKkWh4TF', label: 'MP3 License' };
+    }
+    if (t.includes('dance dance encore')) {
+      return { url: 'https://www.creem.io/payment/prod_5hj5R6zpE19Y7pLxcltebp', label: 'MP3 License' };
+    }
+    if (t.includes('dardih chawi')) {
+      return { url: 'https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5', label: 'MP3 License' };
+    }
+    if (t.includes('i saw you dancing')) {
+      return { url: 'https://www.creem.io/payment/prod_20H4fnK8d6aAzBwJTw3ggE', label: 'MP3 License' };
+    }
+    if (t.includes('jai ecrit ton nom partout')) {
+      return { url: 'https://www.creem.io/payment/prod_3L4IuzE1e9U3Tl62MKYCWs', label: 'MP3 License' };
+    }
+    if (t.includes("l'amour n'est qu'une illusion") || t.includes("l'amour n'est qu'illusion")) {
+      return { url: 'https://www.creem.io/payment/prod_2o4stZRNHpGQtwzlwEqPBd', label: 'MP3 License' };
+    }
+    if (t.includes("les mots qu'on a pas dit")) {
+      return { url: 'https://www.creem.io/payment/prod_1KmQl7qBwEC4fZrZPFA0ef', label: 'MP3 License' };
+    }
+    if (t.includes('midnight in paris')) {
+      return { url: 'https://www.creem.io/payment/prod_19lqmTetKcGbOYQJfoWKik', label: 'MP3 License' };
+    }
+    if (t.includes('mo coeur battait') || t.includes('mon coeur battait')) {
+      return { url: 'https://www.creem.io/payment/prod_7fHsxRtneAIVOIpVSEyyby', label: 'MP3 License' };
+    }
+    if (t.includes("on dance c'est tout")) {
+      return { url: 'https://www.creem.io/payment/prod_1wHiZb8BEU0u4AZdNUiKLt', label: 'MP3 License' };
+    }
+    if (t.includes('onest bien') || t.includes('on est bien')) {
+      return { url: 'https://www.creem.io/payment/prod_4I6XItBbdBJ9u1fn1Daxzo', label: 'MP3 License' };
+    }
+    if (t.includes('on va ecrire notre histoire')) {
+      return { url: 'https://www.creem.io/payment/prod_6fCyQDqNwIHa9n1iJjpyS', label: 'MP3 License' };
+    }
+    if (t.includes('par hasard')) {
+      return { url: 'https://www.creem.io/payment/prod_5EVGnDq9rrnwTbgn55lpF', label: 'MP3 License' };
+    }
+    if (t.includes('sans me dire pourquoi')) {
+      return { url: 'https://www.creem.io/payment/prod_2UpVWFt8sAXrg3yFCDbTY3', label: 'MP3 License' };
+    }
+    if (t.includes("t'as du faire")) {
+      return { url: 'https://www.creem.io/payment/prod_1xqB5mDIelhvjlNWH4RvmI', label: 'MP3 License' };
+    }
+    if (t.includes('the town we left behind')) {
+      return { url: 'https://www.creem.io/payment/prod_6Vj71AoSjcGKsLqmuHKvl9', label: 'MP3 License' };
+    }
+    if (t.includes('ton parfum sur mon echarpe')) {
+      return { url: 'https://www.creem.io/payment/prod_5a4K7SJ5ECr2Eui1hwCt78', label: 'MP3 License' };
+    }
+    if (t.includes('tu es partie sans bruit') || t.includes('tu es paertie sans bruit')) {
+      return { url: 'https://www.creem.io/payment/prod_5KY0ucCPFrUvZmQ0cjb08e', label: 'MP3 License' };
+    }
+    if (t.includes('ton sourire est une lumiere')) {
+      return { url: 'https://www.creem.io/payment/prod_G8EMSw4H2ZXqXHRSzLQPK', label: 'MP3 License' };
+    }
+    if (t.includes('tu es a moi')) {
+      return { url: 'https://www.creem.io/payment/prod_32BwAGUIFpZQyqpzMHgGbx', label: 'MP3 License' };
+    }
+    if (t.includes('un amour de nuit')) {
+      return { url: 'https://www.creem.io/payment/prod_6bz4JuPYuYZ9vlnSrQ2hus', label: 'MP3 License' };
+    }
+    if (t.includes('valerie my love') || t.includes('vlerie my love')) {
+      return { url: 'https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M', label: 'WAV License' };
+    }
+    if (t.includes('we have the sun')) {
+      return { url: 'https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4', label: 'WAV License' };
+    }
+    if (t.includes('your name in the wall')) {
+      return { url: 'https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC', label: 'WAV License' };
+    }
+    if (t.includes('tu es ma chanson')) {
+      return { url: 'https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD', label: 'MP3 License' };
+    }
+    if (t.includes('rich girl')) {
+      return { url: 'https://www.creem.io/payment/prod_6dUbQMHt3LYZ5lB2BHSJay', label: 'MP3 License' };
+    }
+    if (t.includes('mon amour')) {
+      return { url: 'https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4', label: 'MP3 License' };
+    }
+    if (t.includes('etoile de paris')) {
+      return { url: 'https://www.creem.io/payment/prod_4YD2yxVyOFMhDevm3aCnOF', label: 'MP3 License' };
+    }
+    if (t.includes("on s'est aime") || t.includes('now you came back')) {
+      return { url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg', label: 'MP3 License' };
+    }
+    if (t.includes('dance avec moi ce soir')) {
+      return { url: 'https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2', label: 'MP3 License' };
+    }
     if (t.includes('what the road took') && (t.includes('instr') || t.includes('intrumental'))) {
       return { url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M', label: 'Instrumental • WAV License' };
     }
@@ -638,12 +884,18 @@ export function getTrackCreemLink(track: {
       return { url: 'https://www.creem.io/payment/prod_uNqRGkNlaldl1Iln67dn2', label: 'WAV License' };
     }
   }
-  if (track.creemUrl && track.creemUrl.startsWith('https://')) {
+
+  // Only honor custom admin-entered creemUrl if it's not a leaked Rich Girl or Pack fallback URL
+  const isLeakedFallback =
+    track.creemUrl?.includes('prod_6dUbQMHt3LYZ5lB2BHSJay') ||
+    track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg');
+  if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
     return {
       url: track.creemUrl,
       label: track.creemLabel || 'Creem Store',
     };
   }
+
   return null;
 }
 

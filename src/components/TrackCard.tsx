@@ -235,16 +235,15 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           <span className={creemLink ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
             {creemLink ? creemLink.label : 'Coming Soon on Creem'}
           </span>
-          {onOpenPdf && (
-            <button
-              type="button"
-              onClick={onOpenPdf}
-              className="text-amber-400 hover:text-amber-300 underline cursor-pointer shrink-0 flex items-center gap-1"
-            >
-              <FileText className="h-3 w-3" />
-              <span>PDF Terms</span>
-            </button>
-          )}
+          <a
+            href="/licenses.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amber-400 hover:text-amber-300 underline cursor-pointer shrink-0 flex items-center gap-1"
+          >
+            <FileText className="h-3 w-3" />
+            <span>PDF Terms</span>
+          </a>
         </div>
       </div>
     </div>
