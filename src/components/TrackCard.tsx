@@ -236,7 +236,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             {creemLink ? creemLink.label : 'Coming Soon on Creem'}
           </span>
           <a
-            href="/licenses.pdf"
+            href="/?view=licenses"
             target="_blank"
             rel="noopener noreferrer"
             className="text-amber-400 hover:text-amber-300 underline cursor-pointer shrink-0 flex items-center gap-1"

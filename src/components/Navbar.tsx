@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <a
-            href="/licenses.pdf"
+            href="/?view=licenses"
             target="_blank"
             rel="noopener noreferrer"
             id="nav-pdf-btn"

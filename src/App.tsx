@@ -39,10 +39,17 @@ import { ContactModal } from './components/ContactModal';
 import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
-import { InteractivePdfModal } from './components/InteractivePdfModal';
+import { LicensesPdfViewerPage } from './components/LicensesPdfViewerPage';
 import { FeaturedPackCards } from './components/FeaturedPackCards';
 import { CREEM_CONFIG, getTrackCreemLink } from './config/creem';
 import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown } from 'lucide-react';
+
+function isLicensesPdfPage(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/licenses' || params.get('view') === 'licenses';
+}
 
 function getInitialViewFromPath(): 'store' | 'admin' | 'privacy' | 'terms' {
   if (typeof window === 'undefined') return 'store';
@@ -54,6 +61,13 @@ function getInitialViewFromPath(): 'store' | 'admin' | 'privacy' | 'terms' {
 }
 
 export default function App() {
+  if (isLicensesPdfPage()) {
+    return <LicensesPdfViewerPage />;
+  }
+  return <StoreApp />;
+}
+
+function StoreApp() {
   // Application Data State
   const [tracks, setTracks] = useState<Track[]>(() => getStoredTracks());
   const [paymentConfig, setPaymentConfig] = useState<PaymentConfig>(() => getStoredPaymentConfig());
@@ -70,7 +84,6 @@ export default function App() {
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false);
-  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [licenseModalTab, setLicenseModalTab] = useState<'released' | 'unreleased'>('released');
   const [trackingOrderId, setTrackingOrderId] = useState<string | undefined>(undefined);
 
@@ -345,7 +358,6 @@ export default function App() {
         onOpenGuide={() => setIsGuideModalOpen(true)}
         onOpenContact={() => setIsContactModalOpen(true)}
         onOpenLicenses={() => handleOpenLicenses('released')}
-        onOpenPdf={() => setIsPdfModalOpen(true)}
         orders={orders}
       />
 
@@ -385,7 +397,6 @@ export default function App() {
             englishCount={englishTracks.length}
             likedCount={likedTrackIds.size}
             onOpenContact={() => setIsContactModalOpen(true)}
-            onOpenPdf={() => setIsPdfModalOpen(true)}
           />
 
           {/* Beats Grid Catalogue */}
@@ -430,7 +441,7 @@ export default function App() {
             </div>
 
             {/* Featured Pack & Lifetime License Cards (Top of Catalog, Before Song List) */}
-            <FeaturedPackCards onOpenPdf={() => setIsPdfModalOpen(true)} />
+            <FeaturedPackCards />
 
             {filteredTracks.length === 0 ? (
               <div className="text-center py-20 rounded-3xl border border-neutral-800 bg-[#0f111a] p-8 space-y-3">
@@ -671,13 +682,6 @@ export default function App() {
         isOpen={isLicenseModalOpen}
         onClose={() => setIsLicenseModalOpen(false)}
         initialTab={licenseModalTab}
-        onOpenPdf={() => setIsPdfModalOpen(true)}
-      />
-
-      {/* Interactive PDF License Agreement Viewer */}
-      <InteractivePdfModal
-        isOpen={isPdfModalOpen}
-        onClose={() => setIsPdfModalOpen(false)}
       />
     </div>
   );
