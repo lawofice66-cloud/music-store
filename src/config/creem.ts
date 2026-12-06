@@ -42,11 +42,6 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg',
     label: 'MP3 License',
   },
-  // 8. Now you came back - Beat - MP3 License
-  '7654c940-09bc-494b-bb07-171a70164719': {
-    url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg',
-    label: 'MP3 License',
-  },
   // 9. Nothing can stop us - Beat - WAV License
   '9bed8490-019c-4667-bf32-be347f37b050': {
     url: 'https://www.creem.io/payment/prod_1u5MlcJM2GguBEj7QgOvnY',
@@ -443,10 +438,6 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_7MdBBqen7IsnV0T1BdaNf3',
     label: 'WAV License',
   },
-  'ce2b2c0f-9705-4ca9-b820-363affe400d2': {
-    url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
-    label: 'WAV License',
-  },
   '74bd8109-21db-407e-b189-6aa20c918b26': {
     url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
     label: 'WAV License',
@@ -780,39 +771,56 @@ export function getTrackCreemLink(track: {
   price?: number;
   creemUrl?: string;
   creemLabel?: string;
+  adminModified?: boolean;
 }): TrackCreemLink | null {
   const isRichGirl =
     track.id === '6e2f649b-7195-4f3b-afdf-48c772731e1a' ||
     (track.title && track.title.toLowerCase().includes('rich girl'));
+  const isOnSestAime =
+    track.id === '8f561856-be66-47de-8ec7-d45936a99a28' ||
+    (track.title && track.title.toLowerCase().includes("on s'est aim"));
+  const isSomewhereWeBelong =
+    track.id === '74bd8109-21db-407e-b189-6aa20c918b26' ||
+    (track.title && track.title.toLowerCase().includes('somewhere we belong'));
 
-  // Honor custom admin-entered creemUrl if it's a valid https URL and not a leaked Rich Girl or Pack fallback URL
+  // Reject leaked fallback URLs
   const isLeakedFallback =
     (!isRichGirl && track.creemUrl?.includes('prod_6dUbQMHt3LYZ5lB2BHSJay')) ||
+    (!isOnSestAime && track.creemUrl?.includes('prod_2ImThS2V8ymikfKpEZbaPg')) ||
+    (!isSomewhereWeBelong && track.creemUrl?.includes('prod_3s1qg9WF6BsrfLot3WXcUe')) ||
     track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg');
 
   if (
+    track.adminModified &&
     track.creemUrl &&
     track.creemUrl.startsWith('https://') &&
-    !isLeakedFallback &&
-    track.id &&
-    TRACK_CREEM_LINKS[track.id] &&
-    track.creemUrl !== TRACK_CREEM_LINKS[track.id].url
+    !isLeakedFallback
   ) {
     return {
       url: track.creemUrl,
-      label: track.creemLabel || TRACK_CREEM_LINKS[track.id].label || 'Creem Store',
+      label:
+        track.creemLabel ||
+        (track.id && TRACK_CREEM_LINKS[track.id]?.label) ||
+        (track.status === 'released' ? 'MP3 License' : 'WAV License'),
     };
   }
 
   // Explicitly Coming Soon (no Default Creem link yet, unless Admin added a custom creemUrl)
   if (
     track.id === 'track_e8cec7af' ||
-    (track.title && track.title.toLowerCase().includes('tu as rougi'))
+    track.id === '4cb8afc8-349b-4d6f-b391-2d01c13d7442' ||
+    track.id === 'ce2b2c0f-9705-4ca9-b820-363affe400d2' ||
+    track.id === '7654c940-09bc-494b-bb07-171a70164719' ||
+    (track.title &&
+      (track.title.toLowerCase().includes('tu as rougi') ||
+        track.title.toLowerCase().includes('sous les toits') ||
+        track.title.toLowerCase().includes('sous les ponts') ||
+        track.title.toLowerCase().includes('now you came back')))
   ) {
     if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
       return {
         url: track.creemUrl,
-        label: track.creemLabel || 'MP3 License',
+        label: track.creemLabel || (track.status === 'released' ? 'MP3 License' : 'WAV License'),
       };
     }
     return null;
@@ -925,11 +933,20 @@ export function getTrackCreemLink(track: {
     if (t.includes('etoile de paris')) {
       return { url: 'https://www.creem.io/payment/prod_4YD2yxVyOFMhDevm3aCnOF', label: 'MP3 License' };
     }
-    if (t.includes("on s'est aime") || t.includes('now you came back')) {
+    if (t.includes("on s'est aime")) {
       return { url: 'https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg', label: 'MP3 License' };
     }
     if (t.includes('dance avec moi ce soir')) {
       return { url: 'https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2', label: 'MP3 License' };
+    }
+    if (t.includes('cite after dark') || t.includes('city after dark')) {
+      return { url: 'https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU', label: 'WAV License' };
+    }
+    if (t.includes('where the dust meet the sky') && t.includes('instr')) {
+      return { url: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46', label: 'Instrumental • WAV License' };
+    }
+    if (t.includes('where the dust meet the sky')) {
+      return { url: 'https://www.creem.io/payment/prod_1I6bbhXAfo9KEf1rYHsVVE', label: 'WAV License' };
     }
     if (t.includes('back to the fire')) {
       return { url: 'https://www.creem.io/payment/prod_5eXITxgiNTnAtslE5PQwuF', label: 'WAV License' };

@@ -242,7 +242,7 @@
     },
     {
       "id": "64665d99-f988-42a4-aa60-3d082de57949",
-      "title": "The world is still awake ( acapulca)",
+      "title": "The world is still awake (Acapella)",
       "description": "HQ Studio Master • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -354,9 +354,7 @@
       "fileSize": "45 MB",
       "featured": false,
       "likes": 209,
-      "plays": 937,
-      "creemUrl": "https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe",
-      "creemLabel": "WAV License"
+      "plays": 937
     },
     {
       "id": "74bd8109-21db-407e-b189-6aa20c918b26",
@@ -570,7 +568,7 @@
     },
     {
       "id": "c38202ea-dcd1-4e69-806a-10721eb61643",
-      "title": "No sleep tonight ( acapulca)",
+      "title": "No sleep tonight (Acapella)",
       "description": "HQ Studio Master • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -690,7 +688,7 @@
     },
     {
       "id": "9ce4b046-2173-4336-8268-fe504cf449c4",
-      "title": "Lost in the night ( acapulca)",
+      "title": "Lost in the lights (Acapella)",
       "description": "HQ Studio Master • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -707,7 +705,7 @@
         "Accapella",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_183155.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Lost in the night ( acapulca).wav",
@@ -870,7 +868,7 @@
     },
     {
       "id": "999fb67c-c1a3-4638-a1f3-12027c786fb8",
-      "title": "Ican feel it",
+      "title": "I can feel it",
       "description": "HQ Studio Master • 320kbps",
       "status": "unreleased",
       "category": "anglais",
@@ -887,7 +885,7 @@
         "Anglais",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_171417.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Ican%20feel%20it.mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Ican feel it.wav",
@@ -1230,7 +1228,7 @@
     },
     {
       "id": "712a6bcb-a70f-447a-8540-032bba905db8",
-      "title": "Cite  after dark",
+      "title": "City after dark",
       "description": "HQ Studio Master • 320kbps",
       "status": "unreleased",
       "category": "anglais",
@@ -1247,7 +1245,7 @@
         "Anglais",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_141826.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Cite%20%20after%20dark.mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Cite  after dark.wav",
@@ -1529,122 +1527,6 @@
       "creemLabel": "WAV License"
     },
     {
-      "id": "track_16",
-      "title": "Cite after dark",
-      "description": "HQ Studio Master • 320kbps",
-      "status": "unreleased",
-      "category": "anglais",
-      "type": "vocal",
-      "price": 2.45,
-      "mp3Price": 1,
-      "wavPrice": 2.45,
-      "currency": "$",
-      "bpm": 141,
-      "key": "D Minor",
-      "tags": [
-        "Unreleased",
-        "Anglais",
-        "Studio Master"
-      ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-      "audioPreviewUrl": "https://music.fallen75.com/mp3/Cite%20after%20dark.mp3",
-      "audioPreset": "drill_dark",
-      "downloadFileName": "Cite after dark.wav",
-      "fileSize": "35 MB",
-      "featured": false,
-      "likes": 229,
-      "plays": 1340,
-      "creemUrl": "https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU",
-      "creemLabel": "WAV License"
-    },
-    {
-      "id": "track_3a488fcd",
-      "title": "what-the-road-took",
-      "description": "HQ Master Audio • 320kbps",
-      "status": "unreleased",
-      "category": "anglais",
-      "type": "vocal",
-      "price": 2.45,
-      "mp3Price": 1,
-      "wavPrice": 2.45,
-      "currency": "$",
-      "bpm": 142,
-      "key": "D Minor",
-      "tags": [
-        "Unreleased",
-        "Anglais",
-        "Studio Master"
-      ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-      "audioPreviewUrl": "https://music.fallen75.com/mp3/what-the-road-took.mp3",
-      "audioPreset": "drill_dark",
-      "downloadFileName": "what-the-road-took.wav",
-      "fileSize": "35 MB",
-      "featured": false,
-      "likes": 147,
-      "plays": 991,
-      "creemUrl": "https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq",
-      "creemLabel": "WAV License"
-    },
-    {
-      "id": "track_ef6e6d60",
-      "title": "what-the-road-took-intrumental",
-      "description": "HQ Master Audio • 320kbps",
-      "status": "unreleased",
-      "category": "anglais",
-      "type": "vocal",
-      "price": 2.45,
-      "mp3Price": 1,
-      "wavPrice": 2.45,
-      "currency": "$",
-      "bpm": 143,
-      "key": "D Minor",
-      "tags": [
-        "Unreleased",
-        "Anglais",
-        "Studio Master"
-      ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-      "audioPreviewUrl": "https://music.fallen75.com/mp3/what-the-road-took-intrumental.mp3",
-      "audioPreset": "drill_dark",
-      "downloadFileName": "what-the-road-took-intrumental.wav",
-      "fileSize": "35 MB",
-      "featured": false,
-      "likes": 103,
-      "plays": 999,
-      "creemUrl": "https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M",
-      "creemLabel": "Instrumental • WAV License"
-    },
-    {
-      "id": "track_2cb6f2f2",
-      "title": "Where the dust meet the sky",
-      "description": "HQ Master Audio • 320kbps",
-      "status": "unreleased",
-      "category": "instrumentale",
-      "type": "vocal",
-      "price": 2.45,
-      "mp3Price": 1,
-      "wavPrice": 2.45,
-      "currency": "$",
-      "bpm": 144,
-      "key": "D Minor",
-      "tags": [
-        "Unreleased",
-        "Instrumentale",
-        "Studio Master"
-      ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_174153.jpg",
-      "audioPreviewUrl": "https://music.fallen75.com/mp3/Where%20the%20dust%20meet%20the%20sky.mp3",
-      "audioPreset": "drill_dark",
-      "downloadFileName": "Where the dust meet the sky.wav",
-      "fileSize": "35 MB",
-      "featured": false,
-      "likes": 36,
-      "plays": 1939,
-      "creemUrl": "https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46",
-      "creemLabel": "Instrumental • WAV License"
-    },
-    {
       "id": "track_5c7463ab",
       "title": "Tu es ma chanson",
       "description": "HQ Master Audio • 320kbps",
@@ -1702,7 +1584,7 @@
     },
     {
       "id": "track_b380ac19",
-      "title": "where the dust meet the sky",
+      "title": "Where the dust meet the sky",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "anglais",
@@ -1760,7 +1642,7 @@
     },
     {
       "id": "track_48f9d385",
-      "title": "Love looks good on us( acapila)",
+      "title": "Love looks good on us (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -1847,7 +1729,7 @@
     },
     {
       "id": "track_67e4d914",
-      "title": "Best part of my day( acapila)",
+      "title": "Best part of my day (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -1905,7 +1787,7 @@
     },
     {
       "id": "track_02e84f6b",
-      "title": "Dancing into your heart (acapila)",
+      "title": "Dancing into your heart (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -1979,7 +1861,7 @@
         "Anglais",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_142900.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261203_172145.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Dancing%20into%20your%20heart.mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Dancing into your heart.wav",
@@ -1992,7 +1874,7 @@
     },
     {
       "id": "track_5184570d",
-      "title": "Drive me home tonight( acapila)",
+      "title": "Drive me home tonight (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2079,7 +1961,7 @@
     },
     {
       "id": "track_5b90ebef",
-      "title": "Every little thing ( acapila)",
+      "title": "Every little thing (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2137,7 +2019,7 @@
     },
     {
       "id": "track_4e181532",
-      "title": "Evry little thing",
+      "title": "Every little thing",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "anglais",
@@ -2153,7 +2035,7 @@
         "Anglais",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160944.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Evry%20little%20thing.mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Evry little thing.wav",
@@ -2224,7 +2106,7 @@
     },
     {
       "id": "track_7406ddfe",
-      "title": "Love found us dancing( acapila)",
+      "title": "Love found us dancing (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2253,7 +2135,7 @@
     },
     {
       "id": "track_eb2aa38c",
-      "title": "Make our own sunshine ( acapila)",
+      "title": "Make our own sunshine (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2340,7 +2222,7 @@
     },
     {
       "id": "track_edaaf0ee",
-      "title": "Monday feels like friday( acapila)",
+      "title": "Monday feels like friday (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2427,7 +2309,7 @@
     },
     {
       "id": "track_37fb58ef",
-      "title": "One more song ( acapila)",
+      "title": "One more song (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2514,7 +2396,7 @@
     },
     {
       "id": "track_0fc20a65",
-      "title": "Tonight feels like forever( acapila)",
+      "title": "Tonight feels like forever (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2601,7 +2483,7 @@
     },
     {
       "id": "track_3302c5e5",
-      "title": "Under the city lights ( acapila)",
+      "title": "Under the city lights (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2717,7 +2599,7 @@
     },
     {
       "id": "track_1d387347",
-      "title": "We own this night( acapila)",
+      "title": "We own this night (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2775,7 +2657,7 @@
     },
     {
       "id": "track_fab92970",
-      "title": "Where love leads (acapila)",
+      "title": "Where love leads (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2891,7 +2773,7 @@
     },
     {
       "id": "track_e0b9eb99",
-      "title": "You turned my world around (acapila)",
+      "title": "You turned my world around (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2949,7 +2831,7 @@
     },
     {
       "id": "track_fa7097ad",
-      "title": "What the rood took(Acapela)",
+      "title": "What the road took (Acapella)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "accapella",
@@ -2965,7 +2847,7 @@
         "Accapella",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/what%20the%20road%20took.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/What%20the%20rood%20took(Acapela).mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "What the rood took(Acapela).wav",
@@ -3007,7 +2889,7 @@
     },
     {
       "id": "track_d7bd1ce2",
-      "title": "What the road took(intrumental)",
+      "title": "What the road took (Instrumental)",
       "description": "HQ Master Audio • 320kbps",
       "status": "unreleased",
       "category": "instrumentale",
@@ -3061,7 +2943,7 @@
       "likes": 72,
       "plays": 828,
       "creemUrl": "https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "0ecfca2e-418d-4f6e-bf74-b05ae66aa133",
@@ -3090,7 +2972,7 @@
       "likes": 313,
       "plays": 1485,
       "creemUrl": "https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "e4024213-f0e3-4684-b3b2-49a83288ce74",
@@ -3119,7 +3001,7 @@
       "likes": 189,
       "plays": 540,
       "creemUrl": "https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "465a3a92-da44-4fc0-986e-380dd8464e88",
@@ -3181,7 +3063,7 @@
     },
     {
       "id": "8b7091fa-cb13-4a52-b681-f8ae1d944768",
-      "title": "Tu es paertie sans bruit",
+      "title": "Tu es partie sans bruit",
       "description": "HQ Studio Master • 320kbps",
       "status": "released",
       "category": "francais",
@@ -3560,17 +3442,18 @@
       "id": "7654c940-09bc-494b-bb07-171a70164719",
       "title": "Now you came back",
       "description": "HQ Studio Master • 320kbps",
-      "status": "released",
+      "status": "unreleased",
       "category": "anglais",
       "type": "vocal",
-      "price": 1,
+      "price": 2.45,
       "mp3Price": 1,
       "wavPrice": 2.45,
       "currency": "$",
       "bpm": 131,
       "key": "D Minor",
       "tags": [
-        "Released",
+        "Inédite",
+        "Unreleased",
         "Anglais",
         "Studio Master"
       ],
@@ -3581,9 +3464,7 @@
       "fileSize": "35 MB",
       "featured": false,
       "likes": 309,
-      "plays": 942,
-      "creemUrl": "https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg",
-      "creemLabel": "MP3 License"
+      "plays": 942
     },
     {
       "id": "028221cf-370d-4d06-8932-071705145ddd",
@@ -3612,7 +3493,7 @@
       "likes": 281,
       "plays": 2650,
       "creemUrl": "https://www.creem.io/payment/prod_3jykUsSXpvVZPIDl5eglLQ",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "1d68247f-074c-46ba-98f6-c37f05fafdfa",
@@ -3806,7 +3687,7 @@
         "Francais",
         "Studio Master"
       ],
-      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_170828.jpg",
       "audioPreviewUrl": "https://music.fallen75.com/mp3/Hearthbeat%20%C3%A0%20paris.mp3",
       "audioPreset": "drill_dark",
       "downloadFileName": "Hearthbeat à paris.wav",
@@ -3815,7 +3696,7 @@
       "likes": 181,
       "plays": 2090,
       "creemUrl": "https://www.creem.io/payment/prod_7axDEdObXRqb3yvIAhVUXE",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143",
@@ -4018,11 +3899,11 @@
       "likes": 86,
       "plays": 654,
       "creemUrl": "https://www.creem.io/payment/prod_1lVIO3G270kuHMy1XWgEH3",
-      "creemLabel": "WAV License"
+      "creemLabel": "MP3 License"
     },
     {
       "id": "886ef61c-0a45-4931-93c7-9e6f301636c4",
-      "title": "Blackboeard heart",
+      "title": "Blackboard heart",
       "description": "HQ Studio Master • 320kbps",
       "status": "released",
       "category": "anglais",
@@ -4106,6 +3987,155 @@
       "plays": 2442,
       "creemUrl": "https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk",
       "creemLabel": "MP3 License"
+    },
+    {
+      "id": "track_no_sleep_tonight",
+      "title": "No sleep tonight",
+      "description": "HQ Studio Master • 320kbps",
+      "status": "unreleased",
+      "category": "anglais",
+      "type": "vocal",
+      "price": 2.45,
+      "mp3Price": 1,
+      "wavPrice": 2.45,
+      "currency": "$",
+      "bpm": 148,
+      "key": "D Minor",
+      "tags": [
+        "Inédite",
+        "Unreleased",
+        "Anglais",
+        "Studio Master"
+      ],
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_151808.jpg",
+      "audioPreviewUrl": "https://music.fallen75.com/mp3/No%20sleep%20tonight.mp3",
+      "audioPreset": "drill_dark",
+      "downloadFileName": "No sleep tonight.wav",
+      "fileSize": "45 MB",
+      "featured": false,
+      "likes": 241,
+      "plays": 1890,
+      "creemUrl": "https://www.creem.io/payment/prod_3LzXbD08HUgyiJEIXR5QLT",
+      "creemLabel": "WAV License"
+    },
+    {
+      "id": "track_lost_in_the_lights",
+      "title": "Lost in the lights",
+      "description": "HQ Studio Master • 320kbps",
+      "status": "unreleased",
+      "category": "anglais",
+      "type": "vocal",
+      "price": 2.45,
+      "mp3Price": 1,
+      "wavPrice": 2.45,
+      "currency": "$",
+      "bpm": 134,
+      "key": "D Minor",
+      "tags": [
+        "Inédite",
+        "Unreleased",
+        "Anglais",
+        "Studio Master"
+      ],
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_183155.jpg",
+      "audioPreviewUrl": "https://music.fallen75.com/mp3/Lost%20in%20the%20lights.mp3",
+      "audioPreset": "drill_dark",
+      "downloadFileName": "Lost in the lights.wav",
+      "fileSize": "45 MB",
+      "featured": false,
+      "likes": 195,
+      "plays": 2140,
+      "creemUrl": "https://www.creem.io/payment/prod_4Qa6g1VKKAhnLicBA2XGCe",
+      "creemLabel": "WAV License"
+    },
+    {
+      "id": "track_the_world_is_still_awake",
+      "title": "The world is still awake",
+      "description": "HQ Studio Master • 320kbps",
+      "status": "unreleased",
+      "category": "anglais",
+      "type": "vocal",
+      "price": 2.45,
+      "mp3Price": 1,
+      "wavPrice": 2.45,
+      "currency": "$",
+      "bpm": 137,
+      "key": "D Minor",
+      "tags": [
+        "Inédite",
+        "Unreleased",
+        "Anglais",
+        "Studio Master"
+      ],
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_172153.jpg",
+      "audioPreviewUrl": "https://music.fallen75.com/mp3/The%20world%20is%20still%20awake.mp3",
+      "audioPreset": "drill_dark",
+      "downloadFileName": "The world is still awake.wav",
+      "fileSize": "45 MB",
+      "featured": false,
+      "likes": 218,
+      "plays": 1975,
+      "creemUrl": "https://www.creem.io/payment/prod_7UPvFSeDS45rXAhDtHfBJt",
+      "creemLabel": "WAV License"
+    },
+    {
+      "id": "track_back_to_the_fire",
+      "title": "Back to the fire",
+      "description": "HQ Studio Master • 320kbps",
+      "status": "unreleased",
+      "category": "anglais",
+      "type": "vocal",
+      "price": 2.45,
+      "mp3Price": 1,
+      "wavPrice": 2.45,
+      "currency": "$",
+      "bpm": 140,
+      "key": "D Minor",
+      "tags": [
+        "Inédite",
+        "Unreleased",
+        "Anglais",
+        "Studio Master"
+      ],
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_164614.jpg",
+      "audioPreviewUrl": "https://music.fallen75.com/mp3/Back%20to%20the%20fire.mp3",
+      "audioPreset": "drill_dark",
+      "downloadFileName": "Back to the fire.wav",
+      "fileSize": "45 MB",
+      "featured": false,
+      "likes": 176,
+      "plays": 1620,
+      "creemUrl": "https://www.creem.io/payment/prod_5eXITxgiNTnAtslE5PQwuF",
+      "creemLabel": "WAV License"
+    },
+    {
+      "id": "track_mon_amour_a_paris",
+      "title": "Mon amour à Paris",
+      "description": "HQ Studio Master • 320kbps",
+      "status": "released",
+      "category": "francais",
+      "type": "vocal",
+      "price": 1,
+      "mp3Price": 1,
+      "wavPrice": 2.45,
+      "currency": "$",
+      "bpm": 135,
+      "key": "D Minor",
+      "tags": [
+        "Released",
+        "Francais",
+        "Studio Master"
+      ],
+      "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_195006.jpg",
+      "audioPreviewUrl": "https://music.fallen75.com/mp3/Mon%20amour%20%C3%A0%20Paris.mp3",
+      "audioPreset": "drill_dark",
+      "downloadFileName": "Mon amour à Paris.wav",
+      "fileSize": "35 MB",
+      "featured": false,
+      "likes": 264,
+      "plays": 2310,
+      "creemUrl": "https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4",
+      "creemLabel": "MP3 License"
     }
   ],
   "paymentConfig": {
@@ -4165,5 +4195,6 @@
       "downloadToken": "dl_tok_afterstorm_9022"
     }
   ],
-  "version": 5
+  "version": 7,
+  "deletedTrackIds": []
 }

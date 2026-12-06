@@ -45,8 +45,8 @@ function loadDatabase(): DatabaseSchema {
 
         const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
 
-        // On schema upgrade to v6, sync clean titles, 2nd Dancing into your heart cover, and newly added tracks
-        if (currentVersion < 6) {
+        // On schema upgrade to v7, sync canonical status, category, tags, titles, and newly added tracks
+        if (currentVersion < 7) {
           const existingIds = new Set(data.tracks.map((t: Track) => t.id));
           for (const catalogTrack of INITIAL_TRACKS) {
             if (!existingIds.has(catalogTrack.id) && !deletedIds.has(catalogTrack.id)) {
@@ -56,13 +56,29 @@ function loadDatabase(): DatabaseSchema {
           }
           for (const t of data.tracks) {
             const cat = catalogMap.get(t.id);
-            if (cat && t.title !== cat.title) {
-              t.title = cat.title;
-              changed = true;
-            }
-            if (t.id === 'track_a7836fe7' && cat) {
-              t.coverImage = cat.coverImage;
-              changed = true;
+            if (cat) {
+              if (t.title !== cat.title) {
+                t.title = cat.title;
+                changed = true;
+              }
+              if (!(t as any).adminModified) {
+                if (t.status !== cat.status) {
+                  t.status = cat.status;
+                  changed = true;
+                }
+                if (t.category !== cat.category) {
+                  t.category = cat.category;
+                  changed = true;
+                }
+                if (Array.isArray(cat.tags) && cat.tags.length > 0) {
+                  t.tags = cat.tags;
+                  changed = true;
+                }
+              }
+              if (t.id === 'track_a7836fe7') {
+                t.coverImage = cat.coverImage;
+                changed = true;
+              }
             }
           }
         }
@@ -121,8 +137,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || currentVersion < 6) {
-          data.version = 6;
+        if (changed || currentVersion < 7) {
+          data.version = 7;
           data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
@@ -138,7 +154,7 @@ function loadDatabase(): DatabaseSchema {
     deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 6,
+    version: 7,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -238,7 +254,8 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
     price: newPrice,
     mp3Price: updates.mp3Price !== undefined ? Number(updates.mp3Price) : defaultMp3,
     wavPrice: updates.wavPrice !== undefined ? Number(updates.wavPrice) : defaultWav,
-  };
+    adminModified: true,
+  } as Track;
   saveDatabase(db);
   return db.tracks[index];
 }

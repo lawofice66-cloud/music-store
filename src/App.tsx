@@ -294,7 +294,13 @@ function StoreApp() {
     if (!selectedTrackForBuy) return;
     const creemLink = getTrackCreemLink(selectedTrackForBuy);
     if (creemLink?.url) {
-      window.location.href = creemLink.url;
+      const a = document.createElement('a');
+      a.href = creemLink.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   };
 

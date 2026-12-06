@@ -2,49 +2,129 @@ import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/initialData';
 import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v17';
+const TRACKS_KEY = 'fallen75_tracks_v18';
+const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v1';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
 const ORDERS_KEY = 'fallen75_orders_v1';
+
+export const DELETED_DUPLICATE_IDS = new Set([
+  'track_16',
+  'track_3a488fcd',
+  'track_ef6e6d60',
+  'track_2cb6f2f2',
+]);
+
+export const CANONICAL_STATUS_BY_ID = new Map(
+  INITIAL_TRACKS.map((t) => [
+    t.id,
+    { title: t.title, status: t.status, price: t.price, category: t.category, tags: t.tags },
+  ])
+);
+
+export function getDeletedTrackIds(): Set<string> {
+  try {
+    const raw = localStorage.getItem(DELETED_IDS_KEY);
+    if (!raw) return new Set();
+    return new Set(JSON.parse(raw));
+  } catch {
+    return new Set();
+  }
+}
+
+export function addDeletedTrackId(id: string): void {
+  try {
+    const set = getDeletedTrackIds();
+    set.add(id);
+    localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+}
+
+export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
+  const deletedSet = getDeletedTrackIds();
+  const filtered = rawTracks.filter(
+    (t) => t && t.id && !DELETED_DUPLICATE_IDS.has(t.id) && !deletedSet.has(t.id)
+  );
+  const existingIds = new Set(filtered.map((t) => t.id));
+
+  for (const catTrack of INITIAL_TRACKS) {
+    if (!existingIds.has(catTrack.id) && !deletedSet.has(catTrack.id)) {
+      filtered.push(catTrack);
+      existingIds.add(catTrack.id);
+    }
+  }
+
+  return filtered.map((track) => {
+    const canonical = CANONICAL_STATUS_BY_ID.get(track.id);
+    const isAdminModified = Boolean((track as any).adminModified);
+    const effectiveTitle =
+      !isAdminModified && canonical?.title ? canonical.title : track.title;
+    const effectiveStatus: 'released' | 'unreleased' =
+      !isAdminModified && canonical
+        ? canonical.status === 'unreleased'
+          ? 'unreleased'
+          : 'released'
+        : track.status === 'unreleased'
+        ? 'unreleased'
+        : 'released';
+    const isUnreleased = effectiveStatus === 'unreleased';
+    const effectiveCategory =
+      !isAdminModified && canonical?.category ? canonical.category : track.category;
+    const effectiveTags =
+      !isAdminModified && canonical?.tags && canonical.tags.length > 0
+        ? canonical.tags
+        : Array.isArray(track.tags) && track.tags.length > 0
+        ? track.tags
+        : [effectiveCategory || 'Beat', 'Studio Master'];
+
+    const normalizedForLink = {
+      ...track,
+      title: effectiveTitle,
+      status: effectiveStatus,
+      category: effectiveCategory,
+      adminModified: isAdminModified,
+    };
+    const creemLink = getTrackCreemLink(normalizedForLink);
+    const officialCover = getR2CoverForTrack(
+      effectiveTitle,
+      track.coverImage || (track as any).cover
+    );
+
+    return {
+      ...track,
+      title: effectiveTitle,
+      price: isUnreleased
+        ? CREEM_CONFIG.products.unreleasedWav.price
+        : CREEM_CONFIG.products.releasedMp3.price,
+      mp3Price: CREEM_CONFIG.products.releasedMp3.price,
+      wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
+      currency: '$',
+      status: effectiveStatus,
+      category: effectiveCategory,
+      creemUrl: creemLink ? creemLink.url : undefined,
+      creemLabel: creemLink ? creemLink.label : undefined,
+      tags: effectiveTags,
+      bpm: track.bpm || 120,
+      key: track.key || 'Am',
+      coverImage: officialCover,
+    };
+  });
+}
 
 export function getStoredTracks(): Track[] {
   try {
     const raw = localStorage.getItem(TRACKS_KEY);
     if (!raw) {
-      saveStoredTracks(INITIAL_TRACKS);
-      return INITIAL_TRACKS;
+      const initial = normalizeTrackCatalog(INITIAL_TRACKS);
+      saveStoredTracks(initial);
+      return initial;
     }
-    let parsed: Track[] = JSON.parse(raw);
-    parsed = parsed.map((track) => {
-      const effectiveStatus: 'released' | 'unreleased' =
-        track.status === 'unreleased' ? 'unreleased' : 'released';
-      const isUnreleased = effectiveStatus === 'unreleased';
-      const creemLink = getTrackCreemLink(track);
-      const officialCover = getR2CoverForTrack(track.title, track.coverImage || (track as any).cover);
-      return {
-        ...track,
-        price: isUnreleased
-          ? CREEM_CONFIG.products.unreleasedWav.price
-          : CREEM_CONFIG.products.releasedMp3.price,
-        mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-        wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-        currency: '$',
-        status: effectiveStatus,
-        creemUrl: creemLink ? creemLink.url : undefined,
-        creemLabel: creemLink ? creemLink.label : undefined,
-        tags:
-          Array.isArray(track.tags) && track.tags.length > 0
-            ? track.tags
-            : [track.category || 'Beat', 'Studio Master'],
-        bpm: track.bpm || 120,
-        key: track.key || 'Am',
-        coverImage: officialCover,
-      };
-    });
-    saveStoredTracks(parsed);
-    return parsed;
+    const parsed: Track[] = JSON.parse(raw);
+    const normalized = normalizeTrackCatalog(parsed);
+    saveStoredTracks(normalized);
+    return normalized;
   } catch (e) {
     console.error('Error reading tracks from storage', e);
-    return INITIAL_TRACKS;
+    return normalizeTrackCatalog(INITIAL_TRACKS);
   }
 }
 

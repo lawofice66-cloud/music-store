@@ -1,6 +1,5 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_PAYMENT_CONFIG } from '../data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 import {
   getStoredTracks,
   saveStoredTracks,
@@ -8,6 +7,8 @@ import {
   saveStoredPaymentConfig,
   getStoredOrders,
   saveStoredOrders,
+  normalizeTrackCatalog,
+  addDeletedTrackId,
 } from './storage';
 
 export const ADMIN_TOKEN_KEY = 'fallen75_admin_token';
@@ -46,29 +47,25 @@ export async function apiFetchTracks(): Promise<Track[]> {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
-        const normalized: Track[] = data.map((track: any) => {
-          const effectiveStatus: 'released' | 'unreleased' =
-            track.status === 'unreleased' ? 'unreleased' : 'released';
-          const isUnreleased = effectiveStatus === 'unreleased';
-          const creemLink = getTrackCreemLink(track);
-          const officialCover = getR2CoverForTrack(track.title, track.coverImage || track.cover);
-          return {
-            ...track,
-            price: isUnreleased
-              ? CREEM_CONFIG.products.unreleasedWav.price
-              : CREEM_CONFIG.products.releasedMp3.price,
-            mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-            wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-            currency: '$',
-            status: effectiveStatus,
-            creemUrl: creemLink ? creemLink.url : undefined,
-            creemLabel: creemLink ? creemLink.label : undefined,
-            tags: Array.isArray(track.tags) && track.tags.length > 0 ? track.tags : [track.category || 'Beat', 'Studio Master'],
-            bpm: track.bpm || 120,
-            key: track.key || 'Am',
-            coverImage: officialCover,
-          };
+        const localTracks = getStoredTracks();
+        const localAdminModified = new Map(
+          localTracks
+            .filter((t) => Boolean((t as any).adminModified))
+            .map((t) => [t.id, t])
+        );
+        const mergedRaw = data.map((track: any) => {
+          const localOverride = localAdminModified.get(track.id);
+          if (localOverride && !track.adminModified) {
+            return {
+              ...track,
+              ...localOverride,
+              plays: Math.max(track.plays || 0, localOverride.plays || 0),
+              likes: Math.max(track.likes || 0, localOverride.likes || 0),
+            };
+          }
+          return track;
         });
+        const normalized = normalizeTrackCatalog(mergedRaw);
         saveStoredTracks(normalized); // keep local mirror
         return normalized;
       }
@@ -89,6 +86,7 @@ export async function apiSaveTrack(
   const token = getAdminToken();
   const url = isEdit ? `/api/tracks/${track.id}` : '/api/tracks';
   const method = isEdit ? 'PUT' : 'POST';
+  const payload = { ...track, adminModified: true };
 
   try {
     const res = await fetch(url, {
@@ -97,7 +95,7 @@ export async function apiSaveTrack(
         'Content-Type': 'application/json',
         Authorization: token ? `Bearer ${token}` : '',
       },
-      body: JSON.stringify(track),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
@@ -106,7 +104,7 @@ export async function apiSaveTrack(
     }
 
     const saved = await res.json();
-    return { success: true, track: saved };
+    return { success: true, track: { ...saved, adminModified: true } };
   } catch (err: any) {
     console.error('Error saving track via API:', err);
     return { success: false, error: err.message || 'Network error while saving.' };
@@ -117,6 +115,7 @@ export async function apiSaveTrack(
  * Delete a track permanently from backend and R2 storage
  */
 export async function apiDeleteTrack(id: string): Promise<{ success: boolean; error?: string }> {
+  addDeletedTrackId(id);
   const token = getAdminToken();
   try {
     const res = await fetch(`/api/tracks/${id}`, {
