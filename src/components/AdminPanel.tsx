@@ -171,7 +171,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       title: '',
       description: '',
       status: 'released',
-      category: 'released',
+      category: 'anglais',
       price: CREEM_CONFIG.products.releasedMp3.price,
       mp3Price: CREEM_CONFIG.products.releasedMp3.price,
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
@@ -183,6 +183,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       audioPreviewUrl: '',
       audioPreset: 'drill_dark',
       downloadFileName: 'FALLEN75_NewBeat_Master_WAV.zip',
+      creemUrl: '',
       featured: false,
     });
     setAudioStorageType(null);
@@ -197,11 +198,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       (track.status || '').toLowerCase() === 'unreleased' || numPrice >= CREEM_CONFIG.products.unreleasedWav.price
         ? 'unreleased'
         : 'released';
+    const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
+    const existingCategory =
+      track.category && validCategories.includes(track.category)
+        ? track.category
+        : 'anglais';
     setTrackForm({
       ...track,
       price: numPrice,
       status: computedStatus,
-      category: track.category || computedStatus,
+      category: existingCategory,
+      creemUrl: track.creemUrl || '',
       mp3Price:
         track.mp3Price !== undefined
           ? Number(track.mp3Price)
@@ -221,10 +228,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       targetCase === 'unreleased'
         ? CREEM_CONFIG.products.unreleasedWav.price
         : CREEM_CONFIG.products.releasedMp3.price;
+    const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
+    const preservedCategory =
+      track.category && validCategories.includes(track.category)
+        ? track.category
+        : 'anglais';
     const updatedTrack: Track = {
       ...track,
       status: targetCase,
-      category: targetCase,
+      category: preservedCategory,
       price: newPrice,
       mp3Price: CREEM_CONFIG.products.releasedMp3.price,
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
@@ -261,7 +273,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     const numPrice = trackForm.price !== undefined ? Number(trackForm.price) : CREEM_CONFIG.products.releasedMp3.price;
     const targetStatus: 'released' | 'unreleased' =
       numPrice >= CREEM_CONFIG.products.unreleasedWav.price ? 'unreleased' : 'released';
-    const targetCategory = targetStatus;
+    const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
+    const targetCategory =
+      trackForm.category && validCategories.includes(trackForm.category)
+        ? trackForm.category
+        : 'anglais';
 
     const trackToSave: Track = {
       id: editingTrackId || `track-${Date.now()}`,
@@ -282,6 +298,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       audioPreviewUrl: trackForm.audioPreviewUrl || '',
       audioPreset: trackForm.audioPreset || 'drill_dark',
       downloadFileName: trackForm.downloadFileName || `${trackForm.title?.replace(/\s+/g, '_')}_Master.zip`,
+      creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
       featured: !!trackForm.featured,
     };
 
@@ -716,7 +733,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setTrackForm({
                             ...trackForm,
                             status: 'released',
-                            category: 'released',
                             price: CREEM_CONFIG.products.releasedMp3.price,
                             mp3Price: CREEM_CONFIG.products.releasedMp3.price,
                             wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
@@ -747,7 +763,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setTrackForm({
                             ...trackForm,
                             status: 'unreleased',
-                            category: 'unreleased',
                             price: CREEM_CONFIG.products.unreleasedWav.price,
                             mp3Price: CREEM_CONFIG.products.releasedMp3.price,
                             wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
@@ -814,7 +829,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               price: val,
                               mp3Price: CREEM_CONFIG.products.releasedMp3.price,
                               status: autoStatus,
-                              category: autoStatus,
                               wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
                             });
                           }}
@@ -852,6 +866,47 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <option value="USDT">USDT</option>
                         </select>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Category & Creem Checkout URL */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
+                        Category (Language / Type)
+                      </label>
+                      <select
+                        value={
+                          trackForm.category && ['francais', 'anglais', 'instrumentale', 'accapella'].includes(trackForm.category)
+                            ? trackForm.category
+                            : 'anglais'
+                        }
+                        onChange={(e) =>
+                          setTrackForm({
+                            ...trackForm,
+                            category: e.target.value as 'francais' | 'anglais' | 'instrumentale' | 'accapella',
+                          })
+                        }
+                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
+                      >
+                        <option value="anglais">Anglais</option>
+                        <option value="francais">Français</option>
+                        <option value="instrumentale">Instrumentale</option>
+                        <option value="accapella">Acapella</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
+                        Direct Creem Checkout Link (optional override)
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://www.creem.io/payment/prod_..."
+                        value={trackForm.creemUrl || ''}
+                        onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
+                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none font-mono"
+                      />
                     </div>
                   </div>
 

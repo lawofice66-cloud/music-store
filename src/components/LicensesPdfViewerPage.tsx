@@ -3,10 +3,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { FileText, ZoomIn, ZoomOut, RotateCcw, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { CREEM_CONFIG } from '../config/creem';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-  'pdfjs-dist/build/pdf.worker.min.mjs',
-  import.meta.url
-).toString();
+pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 interface PdfPageCanvasProps {
   pdfDoc: pdfjsLib.PDFDocumentProxy;

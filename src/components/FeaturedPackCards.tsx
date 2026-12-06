@@ -72,7 +72,7 @@ export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
   return (
     <div
       id="featured-packs-grid"
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"
+      className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10"
     >
       {FEATURED_PACK_CARDS.map((card) => (
         <div

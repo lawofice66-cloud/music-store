@@ -9,10 +9,18 @@ const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 interface DatabaseSchema {
   tracks: Track[];
+  deletedTrackIds?: string[];
   paymentConfig: PaymentConfig;
   orders: Order[];
   version: number;
 }
+
+const REMOVED_DUPLICATE_IDS = new Set([
+  'track_16',
+  'track_3a488fcd',
+  'track_ef6e6d60',
+  'track_2cb6f2f2',
+]);
 
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -25,23 +33,41 @@ function loadDatabase(): DatabaseSchema {
       const data = JSON.parse(content);
       if (data && Array.isArray(data.tracks)) {
         let changed = false;
+        const currentVersion = data.version || 1;
+        const deletedIds = new Set<string>(Array.isArray(data.deletedTrackIds) ? data.deletedTrackIds : []);
 
-        // Upgrade track list if older small list is found (< 50 tracks)
-        if (data.tracks.length < INITIAL_TRACKS.length) {
+        // Remove the 4 duplicate tracks if still present
+        const beforeFilterCount = data.tracks.length;
+        data.tracks = data.tracks.filter((t: Track) => !REMOVED_DUPLICATE_IDS.has(t.id));
+        if (data.tracks.length !== beforeFilterCount) {
+          changed = true;
+        }
+
+        const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
+
+        // On schema upgrade to v6, sync clean titles, 2nd Dancing into your heart cover, and newly added tracks
+        if (currentVersion < 6) {
           const existingIds = new Set(data.tracks.map((t: Track) => t.id));
-          const existingTitles = new Set(data.tracks.map((t: Track) => t.title.toLowerCase().trim()));
-          
-          // Add all missing tracks from the global catalog
           for (const catalogTrack of INITIAL_TRACKS) {
-            if (!existingIds.has(catalogTrack.id) && !existingTitles.has(catalogTrack.title.toLowerCase().trim())) {
+            if (!existingIds.has(catalogTrack.id) && !deletedIds.has(catalogTrack.id)) {
               data.tracks.push(catalogTrack);
+              changed = true;
+            }
+          }
+          for (const t of data.tracks) {
+            const cat = catalogMap.get(t.id);
+            if (cat && t.title !== cat.title) {
+              t.title = cat.title;
+              changed = true;
+            }
+            if (t.id === 'track_a7836fe7' && cat) {
+              t.coverImage = cat.coverImage;
               changed = true;
             }
           }
         }
 
         // Ensure every track has likes, plays, Creem prices, and official R2 cover defined
-        const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
         for (const t of data.tracks) {
           if (t.likes === undefined || t.plays === undefined) {
             const cat = catalogMap.get(t.id);
@@ -72,8 +98,13 @@ function loadDatabase(): DatabaseSchema {
           }
         }
 
-        // Ensure Creem config, contact details & social links exist (strip any legacy payment fields)
-        if (!data.paymentConfig?.creem || (data.paymentConfig as any)?.otherMethods || (data.paymentConfig as any)?.crypto) {
+        // Ensure Creem config, contact details & social links exist (and pack price is synced to $20.00)
+        if (
+          !data.paymentConfig?.creem ||
+          data.paymentConfig.creem.unreleasedPack10Price !== CREEM_CONFIG.products.unreleasedPack10.price ||
+          (data.paymentConfig as any)?.otherMethods ||
+          (data.paymentConfig as any)?.crypto
+        ) {
           data.paymentConfig = {
             creem: INITIAL_PAYMENT_CONFIG.creem,
             adminPasswordHash: data.paymentConfig?.adminPasswordHash || INITIAL_PAYMENT_CONFIG.adminPasswordHash,
@@ -90,8 +121,9 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || (data.version || 1) < 5) {
-          data.version = 5;
+        if (changed || currentVersion < 6) {
+          data.version = 6;
+          data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
         return data;
@@ -103,9 +135,10 @@ function loadDatabase(): DatabaseSchema {
 
   const initialDb: DatabaseSchema = {
     tracks: INITIAL_TRACKS.map(t => ({ ...t, coverImage: getR2CoverForTrack(t.title, t.coverImage) })),
+    deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 5,
+    version: 6,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -156,7 +189,9 @@ export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Tra
   const numPrice = trackData.price !== undefined ? Number(trackData.price) : defaultMp3;
   const autoStatus: 'released' | 'unreleased' =
     trackData.status === 'unreleased' || numPrice >= defaultWav ? 'unreleased' : 'released';
-  const autoCategory = trackData.category || autoStatus;
+  const validCategories = new Set(['francais', 'anglais', 'instrumentale', 'accapella']);
+  const autoCategory =
+    trackData.category && validCategories.has(trackData.category) ? trackData.category : 'anglais';
 
   const newTrack: Track = {
     ...trackData,
@@ -186,7 +221,13 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
   const newPrice = updates.price !== undefined ? Number(updates.price) : prev.price;
   const newStatus: 'released' | 'unreleased' =
     updates.status ? updates.status : (newPrice >= defaultWav ? 'unreleased' : 'released');
-  const newCategory = updates.category || newStatus;
+  const validCategories = new Set(['francais', 'anglais', 'instrumentale', 'accapella']);
+  const newCategory =
+    updates.category && validCategories.has(updates.category)
+      ? updates.category
+      : prev.category && validCategories.has(prev.category)
+      ? prev.category
+      : 'anglais';
 
   db.tracks[index] = {
     ...prev,
@@ -207,6 +248,9 @@ export function deleteTrack(id: string): boolean {
   const initialLength = db.tracks.length;
   db.tracks = db.tracks.filter((t) => t.id !== id);
   if (db.tracks.length !== initialLength) {
+    const deletedSet = new Set<string>(Array.isArray(db.deletedTrackIds) ? db.deletedTrackIds : []);
+    deletedSet.add(id);
+    db.deletedTrackIds = Array.from(deletedSet);
     saveDatabase(db);
     return true;
   }

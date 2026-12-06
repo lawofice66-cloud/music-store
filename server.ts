@@ -332,6 +332,19 @@ async function startServer() {
     fileStream.pipe(res);
   });
 
+  // Serve PDF.js worker explicitly with JavaScript MIME type
+  app.get('/pdf.worker.min.mjs', (_req, res) => {
+    const publicWorker = path.join(process.cwd(), 'public', 'pdf.worker.min.mjs');
+    const distWorker = path.join(process.cwd(), 'dist', 'pdf.worker.min.mjs');
+    const workerPath = fs.existsSync(publicWorker) ? publicWorker : distWorker;
+    if (!fs.existsSync(workerPath)) {
+      return res.status(404).end();
+    }
+    res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    return res.sendFile(workerPath);
+  });
+
   // --- VITE & STATIC FILES SERVING ---
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({

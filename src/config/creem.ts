@@ -52,14 +52,19 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_1u5MlcJM2GguBEj7QgOvnY',
     label: 'WAV License',
   },
-  // 10. Nos lèvres à Minuit - Beat - WAV License
+  // 10. Nos lèvres à Minuit - Beat - MP3 License (Released)
   '028221cf-370d-4d06-8932-071705145ddd': {
     url: 'https://www.creem.io/payment/prod_3jykUsSXpvVZPIDl5eglLQ',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   // 11. No way back - Beat - WAV License
   'f983c458-b111-4143-bc59-dfbe45afb086': {
     url: 'https://www.creem.io/payment/prod_3oiZZ1xdriSCm6GSJZ2XHl',
+    label: 'WAV License',
+  },
+  // 12. No sleep tonight - Beat - WAV License
+  'track_no_sleep_tonight': {
+    url: 'https://www.creem.io/payment/prod_3LzXbD08HUgyiJEIXR5QLT',
     label: 'WAV License',
   },
   // 13. NO SLEEP TONIGHT (Instrumental) - WAV License
@@ -86,6 +91,11 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
   'track_467fab17': {
     url: 'https://www.creem.io/payment/prod_Nfu7VZS4jSld0m16oQsmp',
     label: 'Instrumental • WAV License',
+  },
+  // 18. Mon amour à Paris - Released Beat - MP3 License
+  'track_mon_amour_a_paris': {
+    url: 'https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4',
+    label: 'MP3 License',
   },
   // 19. Monday Feels Like Friday - Unreleased
   'track_af7ed093': {
@@ -147,6 +157,11 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_269zohYamYmaYu8DMVbW85',
     label: 'Instrumental • WAV License',
   },
+  // 31. Lost In The Lights - Unreleased Beat
+  'track_lost_in_the_lights': {
+    url: 'https://www.creem.io/payment/prod_4Qa6g1VKKAhnLicBA2XGCe',
+    label: 'WAV License',
+  },
   // 32. Living On A Prayer - Unreleased Beat
   'af6af599-12d6-4d3f-841a-95debf93543a': {
     url: 'https://www.creem.io/payment/prod_7079KhkusWweGbbemWjjSS',
@@ -167,18 +182,19 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_3B61QXlqYOJybLiXW5E0OZ',
     label: 'Instrumental • WAV License',
   },
-  // 36. Where The Dust Meet The Sky - Instrumental (both catalog entries)
+  // 36. Where The Dust Meet The Sky - Instrumental
   '17883ab9-eb21-4320-8067-7d815c08d826': {
     url: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
     label: 'Instrumental • WAV License',
   },
-  'track_2cb6f2f2': {
-    url: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
-    label: 'Instrumental • WAV License',
-  },
-  // 37. Where The Dust Meet The Sky
+  // 37. Where The Dust Meet The Sky - Vocal
   'track_b380ac19': {
     url: 'https://www.creem.io/payment/prod_1I6bbhXAfo9KEf1rYHsVVE',
+    label: 'WAV License',
+  },
+  // 38. The World Is Still Awake - Unreleased Beat
+  'track_the_world_is_still_awake': {
+    url: 'https://www.creem.io/payment/prod_7UPvFSeDS45rXAhDtHfBJt',
     label: 'WAV License',
   },
   // 39. The World Is Still Awake - Instrumental
@@ -196,10 +212,10 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_1G1gQsvH6XxK3mALebTnKm',
     label: 'WAV License',
   },
-  // 41. Hearth Beat à Paris - Unreleased Beat
+  // 41. Hearthbeat à Paris - Released Beat
   '87ba5ec0-b0be-407a-88a4-77a9b0822539': {
     url: 'https://www.creem.io/payment/prod_7axDEdObXRqb3yvIAhVUXE',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   // 42. Golden skies - Beat - WAV License Unreleased
   'db207c7c-f572-4665-9cf7-45f727f7c1ac': {
@@ -306,12 +322,8 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_16eBgXCJDxQwawiPPKPn5K',
     label: 'Acapella • WAV License',
   },
-  // 63. City After Dark - WAV License UNRELEASED (both catalog entries)
+  // 63. City After Dark - WAV License UNRELEASED
   '712a6bcb-a70f-447a-8540-032bba905db8': {
-    url: 'https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU',
-    label: 'WAV License',
-  },
-  'track_16': {
     url: 'https://www.creem.io/payment/prod_7VkJ59ZFYiDFofjKJwO6TU',
     label: 'WAV License',
   },
@@ -325,10 +337,10 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_45iMn8YvC2Cg9QPpahzv3n',
     label: 'Instrumental • WAV License',
   },
-  // 66. C'est plus fort que l'amour - Beat - WAV License
+  // 66. C'est plus fort que l'amour - Beat - MP3 License (Released)
   '60494531-d6d1-4796-95d1-ddec2cf89c9e': {
     url: 'https://www.creem.io/payment/prod_1lVIO3G270kuHMy1XWgEH3',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   // 67. Born For The Ride - License - Unreleased
   'ef230398-bbd9-4209-836a-5051301ae45a': {
@@ -365,6 +377,11 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_6yyQFVIsDhHAxG3OijMfCi',
     label: 'WAV License',
   },
+  // 73b. Back to the fire - Unreleased Beat
+  'track_back_to_the_fire': {
+    url: 'https://www.creem.io/payment/prod_5eXITxgiNTnAtslE5PQwuF',
+    label: 'WAV License',
+  },
   // 74. Ashes on the highway - Beat - WAV License
   'b854b816-3784-436b-bb88-4b2aff4e656b': {
     url: 'https://www.creem.io/payment/prod_52vumla0bsLJylyea329Gi',
@@ -388,15 +405,15 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
   },
   'e4024213-f0e3-4684-b3b2-49a83288ce74': {
     url: 'https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   '0ecfca2e-418d-4f6e-bf74-b05ae66aa133': {
     url: 'https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   '1e949267-e951-4eb3-af4e-47a6e4116c26': {
     url: 'https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC',
-    label: 'WAV License',
+    label: 'MP3 License',
   },
   'track_5c7463ab': {
     url: 'https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD',
@@ -510,15 +527,6 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
   'db75ac05-ef0e-4e54-be5e-32944393da51': {
     url: 'https://www.creem.io/payment/prod_1oOMDvzt1BXnblNLylbLbY',
     label: 'WAV License',
-  },
-  // What The Road Took (hyphenated IDs)
-  'track_3a488fcd': {
-    url: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq',
-    label: 'WAV License',
-  },
-  'track_ef6e6d60': {
-    url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M',
-    label: 'Instrumental • WAV License',
   },
   // Where Love Leads (Acapella & Instrumental)
   'track_fab92970': {
@@ -651,6 +659,7 @@ export const R2_COVER_MAP: Record<string, string> = {
   'c\'est plus fort': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180804.jpg',
   'chasing the horizon': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_181650.jpg',
   'city after dark': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_141826.jpg',
+  'cite after dark': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_141826.jpg',
   'dancing into your heart': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_142900.jpg',
   'dance avec moi': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_144109.jpg',
   'drive me home': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_152043.jpg',
@@ -658,18 +667,22 @@ export const R2_COVER_MAP: Record<string, string> = {
   'electric tonight': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_154625.jpg',
   'etoile de paris': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160239.jpg',
   'every little thing': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160944.jpg',
+  'evry little thing': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160944.jpg',
   'feel so good': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_162459.jpg',
   'fire in the night': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_163043.jpg',
   'golden hour': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_164255.jpg',
   'golden skies': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_165357.jpg',
   'hearth beat': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_170828.jpg',
+  'hearthbeat': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_170828.jpg',
   'i can feel it': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_171417.jpg',
+  'ican feel it': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_171417.jpg',
   'the world is still awake': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_172153.jpg',
   'where the dust': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_174153.jpg',
   'into the wild': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_175850.jpg',
   'light up the room': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_181639.jpg',
   'living on a prayer': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_182432.jpg',
   'lost in the lights': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_183155.jpg',
+  'lost in the night': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_183155.jpg',
   'love found us': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_184537.jpg',
   'love looks good': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_190352.jpg',
   'make our own sunshine': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_191805.jpg',
@@ -683,6 +696,7 @@ export const R2_COVER_MAP: Record<string, string> = {
   'nothing can stop us': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_170358.jpg',
   'now you came back': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_174402.jpg',
   'on s\'est aimè': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_175032.jpg',
+  'on s\'est aime': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_175032.jpg',
   'one more song': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_180026.jpg',
   'reine de mon coeur': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_182058.jpg',
   'rich girl': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_183400.jpg',
@@ -707,6 +721,7 @@ export const R2_COVER_MAP: Record<string, string> = {
   'dust on my boots': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/ChatGPT%20Image%201%20sept.%202026%2C%2013_17_31.png',
   'velvet signals': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/Velvet_Signals_3000x3000.jpg',
   'what the road took': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/what%20the%20road%20took.jpg',
+  'what the rood took': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/what%20the%20road%20took.jpg',
   'tonight feel like forever': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/tonight%20feel%20like%20for%20ever.jpg',
   'tonight feels like forever': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/tonight%20feel%20like%20for%20ever.jpg',
   'under the city lights': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/under%20the%20city%20lights.jpg',
@@ -715,16 +730,47 @@ export const R2_COVER_MAP: Record<string, string> = {
   'born for the ride': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_113743.jpg',
 };
 
+const DEFAULT_FALLBACK_COVER = 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg';
+
 export function getR2CoverForTrack(title: string, currentCover?: string): string {
-  const lowerTitle = title.toLowerCase().trim();
+  // Preserve custom covers uploaded by Admin (data URLs, /api/media/, /uploads/, or custom non-placeholder URLs)
+  if (
+    currentCover &&
+    (currentCover.startsWith('data:image/') ||
+      currentCover.startsWith('/api/media/') ||
+      currentCover.startsWith('/uploads/') ||
+      (currentCover.startsWith('https://') &&
+        !currentCover.includes('unsplash.com') &&
+        currentCover !== DEFAULT_FALLBACK_COVER))
+  ) {
+    // Only allow R2_COVER_MAP to override if currentCover is not already a custom/specific cover
+    // Check if currentCover is one of the old generic covers when a more specific R2_COVER_MAP entry exists
+    return currentCover;
+  }
+
+  const normalizedTitle = (title || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   for (const [key, url] of Object.entries(R2_COVER_MAP)) {
-    if (lowerTitle.includes(key)) {
+    const normalizedKey = key
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (normalizedTitle.includes(normalizedKey)) {
       return url;
     }
   }
+
   return currentCover && currentCover.startsWith('https://') && !currentCover.includes('unsplash')
     ? currentCover
-    : 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg';
+    : DEFAULT_FALLBACK_COVER;
 }
 
 export function getTrackCreemLink(track: {
@@ -735,11 +781,40 @@ export function getTrackCreemLink(track: {
   creemUrl?: string;
   creemLabel?: string;
 }): TrackCreemLink | null {
-  // Explicitly Coming Soon (no Creem link yet)
+  const isRichGirl =
+    track.id === '6e2f649b-7195-4f3b-afdf-48c772731e1a' ||
+    (track.title && track.title.toLowerCase().includes('rich girl'));
+
+  // Honor custom admin-entered creemUrl if it's a valid https URL and not a leaked Rich Girl or Pack fallback URL
+  const isLeakedFallback =
+    (!isRichGirl && track.creemUrl?.includes('prod_6dUbQMHt3LYZ5lB2BHSJay')) ||
+    track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg');
+
+  if (
+    track.creemUrl &&
+    track.creemUrl.startsWith('https://') &&
+    !isLeakedFallback &&
+    track.id &&
+    TRACK_CREEM_LINKS[track.id] &&
+    track.creemUrl !== TRACK_CREEM_LINKS[track.id].url
+  ) {
+    return {
+      url: track.creemUrl,
+      label: track.creemLabel || TRACK_CREEM_LINKS[track.id].label || 'Creem Store',
+    };
+  }
+
+  // Explicitly Coming Soon (no Default Creem link yet, unless Admin added a custom creemUrl)
   if (
     track.id === 'track_e8cec7af' ||
     (track.title && track.title.toLowerCase().includes('tu as rougi'))
   ) {
+    if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
+      return {
+        url: track.creemUrl,
+        label: track.creemLabel || 'MP3 License',
+      };
+    }
     return null;
   }
 
@@ -830,13 +905,13 @@ export function getTrackCreemLink(track: {
       return { url: 'https://www.creem.io/payment/prod_6bz4JuPYuYZ9vlnSrQ2hus', label: 'MP3 License' };
     }
     if (t.includes('valerie my love') || t.includes('vlerie my love')) {
-      return { url: 'https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M', label: 'WAV License' };
+      return { url: 'https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M', label: 'MP3 License' };
     }
     if (t.includes('we have the sun')) {
-      return { url: 'https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4', label: 'WAV License' };
+      return { url: 'https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4', label: 'MP3 License' };
     }
     if (t.includes('your name in the wall')) {
-      return { url: 'https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC', label: 'WAV License' };
+      return { url: 'https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC', label: 'MP3 License' };
     }
     if (t.includes('tu es ma chanson')) {
       return { url: 'https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD', label: 'MP3 License' };
@@ -856,13 +931,16 @@ export function getTrackCreemLink(track: {
     if (t.includes('dance avec moi ce soir')) {
       return { url: 'https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2', label: 'MP3 License' };
     }
-    if (t.includes('what the road took') && (t.includes('instr') || t.includes('intrumental'))) {
+    if (t.includes('back to the fire')) {
+      return { url: 'https://www.creem.io/payment/prod_5eXITxgiNTnAtslE5PQwuF', label: 'WAV License' };
+    }
+    if ((t.includes('what the road took') || t.includes('what the rood took')) && (t.includes('instr') || t.includes('intrumental'))) {
       return { url: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M', label: 'Instrumental • WAV License' };
     }
-    if (t.includes('what the road took') && t.includes('acap')) {
+    if ((t.includes('what the road took') || t.includes('what the rood took')) && t.includes('acap')) {
       return { url: 'https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm', label: 'Acapella • WAV License' };
     }
-    if (t.includes('what the road took')) {
+    if (t.includes('what the road took') || t.includes('what the rood took')) {
       return { url: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq', label: 'WAV License' };
     }
     if (t.includes('where love leads') && t.includes('acap')) {
@@ -885,10 +963,6 @@ export function getTrackCreemLink(track: {
     }
   }
 
-  // Only honor custom admin-entered creemUrl if it's not a leaked Rich Girl or Pack fallback URL
-  const isLeakedFallback =
-    track.creemUrl?.includes('prod_6dUbQMHt3LYZ5lB2BHSJay') ||
-    track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg');
   if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
     return {
       url: track.creemUrl,

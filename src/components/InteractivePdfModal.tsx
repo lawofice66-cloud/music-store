@@ -36,7 +36,7 @@ Support: contact@fallen75.com
 - NOT allowed: Resale, re-distribution, claiming ownership.
 
 ==================================================
-3. UNRELEASED - 10-TRACK PACK ($30.00)
+3. UNRELEASED - 10-TRACK PACK ($20.00)
 - Terms: Same as WAV Unreleased, for 10 beats.
 
 ==================================================

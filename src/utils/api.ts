@@ -1,6 +1,5 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_PAYMENT_CONFIG } from '../data/initialData';
-import { GLOBAL_TRACKS_CATALOG } from '../data/tracksData';
 import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 import {
   getStoredTracks,
@@ -10,10 +9,6 @@ import {
   getStoredOrders,
   saveStoredOrders,
 } from './storage';
-
-const CANONICAL_STATUS_BY_ID = new Map<string, 'released' | 'unreleased'>(
-  GLOBAL_TRACKS_CATALOG.map((t) => [t.id, t.status === 'released' ? 'released' : 'unreleased'])
-);
 
 export const ADMIN_TOKEN_KEY = 'fallen75_admin_token';
 
@@ -33,6 +28,15 @@ export function removeAdminToken(): void {
   localStorage.removeItem(ADMIN_TOKEN_KEY);
 }
 
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
+}
+
 /**
  * Fetch tracks from permanent backend (Cloudflare D1 / Express DB)
  */
@@ -43,8 +47,8 @@ export async function apiFetchTracks(): Promise<Track[]> {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         const normalized: Track[] = data.map((track: any) => {
-          const canonicalStatus = CANONICAL_STATUS_BY_ID.get(track.id);
-          const effectiveStatus = canonicalStatus ?? (track.status === 'unreleased' ? 'unreleased' : 'released');
+          const effectiveStatus: 'released' | 'unreleased' =
+            track.status === 'unreleased' ? 'unreleased' : 'released';
           const isUnreleased = effectiveStatus === 'unreleased';
           const creemLink = getTrackCreemLink(track);
           const officialCover = getR2CoverForTrack(track.title, track.coverImage || track.cover);
@@ -171,7 +175,9 @@ export async function apiUploadMedia(
     try {
       data = JSON.parse(text);
     } catch {
-      const localUrl = URL.createObjectURL(file);
+      const localUrl = file.type.startsWith('image/')
+        ? await fileToDataUrl(file)
+        : URL.createObjectURL(file);
       if (onProgress) onProgress(100);
       return {
         success: true,
@@ -199,7 +205,9 @@ export async function apiUploadMedia(
     };
   } catch (err: any) {
     console.warn('Network upload fallback to local URL:', err);
-    const localUrl = URL.createObjectURL(file);
+    const localUrl = file.type.startsWith('image/')
+      ? await fileToDataUrl(file)
+      : URL.createObjectURL(file);
     if (onProgress) onProgress(100);
     return {
       success: true,
