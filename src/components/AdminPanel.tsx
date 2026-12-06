@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Lock,
   Eye,
@@ -52,7 +52,7 @@ import {
   apiSavePaymentConfig,
   apiUpdateOrderStatus,
 } from '../utils/api';
-import { CREEM_CONFIG, TRACK_CREEM_LINKS } from '../config/creem';
+import { CREEM_CONFIG, TRACK_CREEM_LINKS, getTrackCreemLink } from '../config/creem';
 
 interface AdminPanelProps {
   tracks: Track[];
@@ -99,6 +99,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // Track Form State (for Add / Edit)
   const [isEditingTrack, setIsEditingTrack] = useState(false);
   const [editingTrackId, setEditingTrackId] = useState<string | null>(null);
+  const [editNonce, setEditNonce] = useState<number>(0);
+  const [confirmDeleteTrackId, setConfirmDeleteTrackId] = useState<string | null>(null);
+  const editFormRef = useRef<HTMLDivElement | null>(null);
   const [trackForm, setTrackForm] = useState<Partial<Track>>({
     title: '',
     description: '',
@@ -116,7 +119,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     featured: false,
   });
 
-
+  // Automatically scroll the active track editor form smoothly into view whenever opened or switched
+  useEffect(() => {
+    if (isEditingTrack && editFormRef.current) {
+      const timer = setTimeout(() => {
+        editFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [isEditingTrack, editingTrackId, editNonce]);
 
   // Local copy of Payment Config for editing
   const [editablePaymentConfig, setEditablePaymentConfig] = useState<PaymentConfig>(paymentConfig);
@@ -167,6 +178,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // Track Management
   const handleOpenAddTrack = () => {
     setEditingTrackId(null);
+    setEditNonce((n) => n + 1);
     setTrackForm({
       title: '',
       description: '',
@@ -188,37 +200,44 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     });
     setAudioStorageType(null);
     setUploadError(null);
+    setIsUploadingAudio(false);
+    setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
 
   const handleOpenEditTrack = (track: Track) => {
-    setEditingTrackId(track.id);
-    const numPrice = Number(track.price) || CREEM_CONFIG.products.releasedMp3.price;
+    const latestTrack = tracks.find((t) => t.id === track.id) || track;
+    setEditingTrackId(latestTrack.id);
+    setEditNonce((n) => n + 1);
+    const numPrice = Number(latestTrack.price) || CREEM_CONFIG.products.releasedMp3.price;
     const computedStatus: 'released' | 'unreleased' =
-      (track.status || '').toLowerCase() === 'unreleased' || numPrice >= CREEM_CONFIG.products.unreleasedWav.price
+      (latestTrack.status || '').toLowerCase() === 'unreleased' || numPrice >= CREEM_CONFIG.products.unreleasedWav.price
         ? 'unreleased'
         : 'released';
     const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
     const existingCategory =
-      track.category && validCategories.includes(track.category)
-        ? track.category
+      latestTrack.category && validCategories.includes(latestTrack.category)
+        ? latestTrack.category
         : 'anglais';
+    const resolvedCreem = latestTrack.creemUrl || getTrackCreemLink(latestTrack)?.url || '';
     setTrackForm({
-      ...track,
+      ...latestTrack,
       price: numPrice,
       status: computedStatus,
       category: existingCategory,
-      creemUrl: track.creemUrl || '',
+      creemUrl: resolvedCreem,
       mp3Price:
-        track.mp3Price !== undefined
-          ? Number(track.mp3Price)
+        latestTrack.mp3Price !== undefined
+          ? Number(latestTrack.mp3Price)
           : computedStatus === 'unreleased'
           ? CREEM_CONFIG.products.unreleasedWav.price
           : CREEM_CONFIG.products.releasedMp3.price,
-      wavPrice: track.wavPrice !== undefined ? Number(track.wavPrice) : CREEM_CONFIG.products.unreleasedWav.price,
+      wavPrice: latestTrack.wavPrice !== undefined ? Number(latestTrack.wavPrice) : CREEM_CONFIG.products.unreleasedWav.price,
     });
-    setAudioStorageType(track.audioPreviewUrl?.startsWith('/api/media/') ? 'r2' : null);
+    setAudioStorageType(latestTrack.audioPreviewUrl?.startsWith('/api/media/') ? 'r2' : null);
     setUploadError(null);
+    setIsUploadingAudio(false);
+    setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
 
@@ -246,6 +265,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     const finalTrack = result.success && result.track ? result.track : updatedTrack;
     const updatedList = tracks.map((t) => (t.id === track.id ? finalTrack : t));
     onUpdateTracks(updatedList);
+    if (isEditingTrack && editingTrackId === track.id) {
+      setTrackForm((prev) => ({
+        ...prev,
+        status: targetCase,
+        price: newPrice,
+      }));
+    }
     triggerSuccessMessage(
       targetCase === 'unreleased'
         ? `✓ "${track.title}" moved to UNRELEASED (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})!`
@@ -254,12 +280,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   };
 
   const handleDeleteTrack = async (id: string) => {
-    if (window.confirm('Are you sure you want to permanently delete this track (D1 database and R2 storage files)?')) {
-      await apiDeleteTrack(id);
-      const updated = tracks.filter((t) => t.id !== id);
-      onUpdateTracks(updated);
-      triggerSuccessMessage('✓ Track and media files permanently deleted from database and cloud storage.');
+    await apiDeleteTrack(id);
+    const updated = tracks.filter((t) => t.id !== id);
+    onUpdateTracks(updated);
+    if (editingTrackId === id) {
+      setIsEditingTrack(false);
+      setEditingTrackId(null);
     }
+    setConfirmDeleteTrackId(null);
+    triggerSuccessMessage('✓ Track and media files permanently deleted from database and cloud storage.');
   };
 
   const handleSaveTrackForm = async (e: React.FormEvent) => {
@@ -270,6 +299,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
 
     const isEdit = !!editingTrackId;
+    const existingTrack = isEdit ? tracks.find((t) => t.id === editingTrackId) : undefined;
     const numPrice = trackForm.price !== undefined ? Number(trackForm.price) : CREEM_CONFIG.products.releasedMp3.price;
     const targetStatus: 'released' | 'unreleased' =
       numPrice >= CREEM_CONFIG.products.unreleasedWav.price ? 'unreleased' : 'released';
@@ -280,6 +310,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         : 'anglais';
 
     const trackToSave: Track = {
+      ...(existingTrack || {}),
       id: editingTrackId || `track-${Date.now()}`,
       title: trackForm.title || 'New Beat',
       description: trackForm.description || '',
@@ -294,12 +325,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       tags: Array.isArray(trackForm.tags) ? trackForm.tags : ['Beat', 'Trap'],
       coverImage:
         trackForm.coverImage ||
+        existingTrack?.coverImage ||
         'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
-      audioPreviewUrl: trackForm.audioPreviewUrl || '',
+      audioPreviewUrl: trackForm.audioPreviewUrl || existingTrack?.audioPreviewUrl || '',
       audioPreset: trackForm.audioPreset || 'drill_dark',
       downloadFileName: trackForm.downloadFileName || `${trackForm.title?.replace(/\s+/g, '_')}_Master.zip`,
       creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
       featured: !!trackForm.featured,
+      likes: existingTrack?.likes ?? 0,
+      plays: existingTrack?.plays ?? 0,
     };
 
     const result = await apiSaveTrack(trackToSave, isEdit);
@@ -327,6 +361,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
 
     setIsEditingTrack(false);
+    setEditingTrackId(null);
   };
 
   // Image Upload helper -> Sends directly to permanent storage (Cloudflare R2 / Server)
@@ -667,22 +702,131 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </button>
             </div>
 
-            {/* Track Modal / Form */}
-            {isEditingTrack && (
-              <div className="rounded-2xl border border-amber-500/40 bg-[#12141f] p-5 sm:p-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
-                  <h3 className="text-lg font-bold text-white">
-                    {editingTrackId ? 'Edit Track' : 'Add New Track'}
-                  </h3>
-                  <button
-                    onClick={() => setIsEditingTrack(false)}
-                    className="text-neutral-400 hover:text-white"
-                  >
-                    ✕ Cancel
-                  </button>
-                </div>
+            {/* Track Modal / Inline Editor & Track List */}
+            {(() => {
+              const visibleAdminTracks = tracks.filter((track) => {
+                const isUnreleased =
+                  (track.status || '').toLowerCase() === 'unreleased' ||
+                  Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
+                if (adminTrackFilter === 'unreleased' && !isUnreleased) return false;
+                if (adminTrackFilter === 'released' && isUnreleased) return false;
+                if (adminTrackSearch.trim()) {
+                  const q = adminTrackSearch.toLowerCase().trim();
+                  return (
+                    track.title.toLowerCase().includes(q) ||
+                    (track.description || '').toLowerCase().includes(q) ||
+                    (track.tags || []).some((tag) => tag.toLowerCase().includes(q))
+                  );
+                }
+                return true;
+              });
 
-                <form onSubmit={handleSaveTrackForm} className="space-y-4">
+              const currentEditIndex = editingTrackId
+                ? tracks.findIndex((t) => t.id === editingTrackId)
+                : -1;
+
+              const renderTrackEditor = () => (
+                <div
+                  ref={editFormRef}
+                  key={`${editingTrackId || 'new'}-${editNonce}`}
+                  id="admin-track-editor-panel"
+                  className="rounded-2xl border-2 border-amber-500/80 bg-[#12141f] p-5 sm:p-6 shadow-2xl shadow-amber-500/10 ring-4 ring-amber-500/15 transition-all"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-neutral-800 pb-4 mb-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {trackForm.coverImage && (
+                        <img
+                          src={trackForm.coverImage}
+                          alt={trackForm.title || 'Track'}
+                          className="h-12 w-12 rounded-xl object-cover border border-amber-500/50 shrink-0"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">
+                            {editingTrackId ? 'EDIT MODE' : 'NEW TRACK'}
+                          </span>
+                          <h3 className="text-base sm:text-lg font-black text-white truncate">
+                            {editingTrackId ? `Editing: ${trackForm.title || 'Untitled'}` : 'Add New Track'}
+                          </h3>
+                        </div>
+                        <p className="text-[11px] text-neutral-400 mt-0.5">
+                          {editingTrackId
+                            ? `Track ID: ${editingTrackId} • Click "Edit" on any other song card or use the selector on the right to switch songs instantly.`
+                            : 'Fill in the details below to add a new beat to the catalog.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {/* Quick Track Switcher Dropdown */}
+                      <div className="flex items-center gap-1.5 bg-neutral-900 border border-neutral-700 rounded-xl px-2.5 py-1.5">
+                        <span className="text-[11px] font-semibold text-amber-400 whitespace-nowrap">
+                          Switch song:
+                        </span>
+                        <select
+                          value={editingTrackId || ''}
+                          onChange={(e) => {
+                            const nextId = e.target.value;
+                            if (!nextId) {
+                              handleOpenAddTrack();
+                              return;
+                            }
+                            const found = tracks.find((t) => t.id === nextId);
+                            if (found) handleOpenEditTrack(found);
+                          }}
+                          className="bg-neutral-900 text-white text-xs font-bold focus:outline-none max-w-[200px] sm:max-w-[260px] truncate cursor-pointer"
+                        >
+                          <option value="">+ Add New Track</option>
+                          {tracks.map((t, i) => (
+                            <option key={t.id} value={t.id}>
+                              #{i + 1} — {t.title} (${(Number(t.price) || 1).toFixed(2)})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {editingTrackId && tracks.length > 1 && (
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const prevIdx = (currentEditIndex - 1 + tracks.length) % tracks.length;
+                              handleOpenEditTrack(tracks[prevIdx]);
+                            }}
+                            title="Edit previous track"
+                            className="rounded-xl border border-neutral-700 bg-neutral-800 px-2.5 py-1.5 text-xs font-bold text-neutral-200 hover:bg-neutral-700 hover:text-white cursor-pointer"
+                          >
+                            ← Prev
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const nextIdx = (currentEditIndex + 1) % tracks.length;
+                              handleOpenEditTrack(tracks[nextIdx]);
+                            }}
+                            title="Edit next track"
+                            className="rounded-xl border border-neutral-700 bg-neutral-800 px-2.5 py-1.5 text-xs font-bold text-neutral-200 hover:bg-neutral-700 hover:text-white cursor-pointer"
+                          >
+                            Next →
+                          </button>
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsEditingTrack(false);
+                          setEditingTrackId(null);
+                        }}
+                        className="rounded-xl border border-red-500/40 bg-red-500/15 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/25 hover:text-white transition-all cursor-pointer"
+                      >
+                        ✕ Close
+                      </button>
+                    </div>
+                  </div>
+
+                  <form onSubmit={handleSaveTrackForm} className="space-y-4">
                   {/* Dynamic Status Indicator Banner */}
                   <div
                     className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all ${
@@ -1179,14 +1323,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <div className="flex justify-end gap-3 pt-3 border-t border-neutral-800">
                     <button
                       type="button"
-                      onClick={() => setIsEditingTrack(false)}
-                      className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-700"
+                      onClick={() => {
+                        setIsEditingTrack(false);
+                        setEditingTrackId(null);
+                      }}
+                      className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
-                      className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-5 py-2 text-xs font-bold text-black hover:bg-amber-400"
+                      className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-5 py-2 text-xs font-bold text-black hover:bg-amber-400 cursor-pointer"
                     >
                       <Save className="h-4 w-4" />
                       <span>{editingTrackId ? 'Save Changes' : 'Create Track'}</span>
@@ -1194,189 +1341,228 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   </div>
                 </form>
               </div>
-            )}
+              );
 
-            {/* Track Filter Tabs & Search Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0b12] p-4 rounded-2xl border border-neutral-800">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setAdminTrackFilter('all')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    adminTrackFilter === 'all'
-                      ? 'bg-amber-500 text-black shadow-md'
-                      : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
-                  }`}
-                >
-                  All Tracks ({tracks.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAdminTrackFilter('unreleased')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                    adminTrackFilter === 'unreleased'
-                      ? 'bg-emerald-500 text-black shadow-md'
-                      : 'bg-neutral-900 text-emerald-400 hover:bg-neutral-800 border border-emerald-500/30'
-                  }`}
-                >
-                  <span>🟢</span>
-                  <span>Unreleased ({CREEM_CONFIG.products.unreleasedWav.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased' || Number(t.price) >= CREEM_CONFIG.products.unreleasedWav.price).length})</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAdminTrackFilter('released')}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                    adminTrackFilter === 'released'
-                      ? 'bg-rose-500 text-white shadow-md'
-                      : 'bg-neutral-900 text-rose-400 hover:bg-neutral-800 border border-rose-500/30'
-                  }`}
-                >
-                  <span>🔴</span>
-                  <span>Released ({CREEM_CONFIG.products.releasedMp3.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased' && Number(t.price) < CREEM_CONFIG.products.unreleasedWav.price).length})</span>
-                </button>
-              </div>
+              const shouldRenderEditorAtTop =
+                isEditingTrack &&
+                (!editingTrackId || !visibleAdminTracks.some((t) => t.id === editingTrackId));
 
-              <div className="w-full sm:w-64">
-                <input
-                  type="text"
-                  placeholder="Search a track..."
-                  value={adminTrackSearch}
-                  onChange={(e) => setAdminTrackSearch(e.target.value)}
-                  className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
-                />
-              </div>
-            </div>
+              return (
+                <>
+                  {shouldRenderEditorAtTop && renderTrackEditor()}
 
-            {/* List of existing tracks in admin */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {tracks
-                .filter((track) => {
-                  const isUnreleased =
-                    (track.status || '').toLowerCase() === 'unreleased' ||
-                    Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
-                  if (adminTrackFilter === 'unreleased' && !isUnreleased) return false;
-                  if (adminTrackFilter === 'released' && isUnreleased) return false;
-                  if (adminTrackSearch.trim()) {
-                    const q = adminTrackSearch.toLowerCase().trim();
-                    return (
-                      track.title.toLowerCase().includes(q) ||
-                      (track.description || '').toLowerCase().includes(q) ||
-                      (track.tags || []).some((tag) => tag.toLowerCase().includes(q))
-                    );
-                  }
-                  return true;
-                })
-                .map((track) => {
-                  const isUnreleased =
-                    (track.status || '').toLowerCase() === 'unreleased' ||
-                    Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
-                  return (
-                    <div
-                      key={track.id}
-                      className={`flex flex-col justify-between rounded-2xl border p-4 transition-all ${
-                        isUnreleased
-                          ? 'border-emerald-500/30 bg-[#0c1318] hover:border-emerald-500/60'
-                          : 'border-rose-500/20 bg-[#120f14] hover:border-rose-500/50'
-                      }`}
-                    >
-                      <div>
-                        {/* Status Badge Header */}
-                        <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/5">
-                          <span
-                            className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                              isUnreleased
-                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                  {/* Track Filter Tabs & Search Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0b12] p-4 rounded-2xl border border-neutral-800">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('all')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          adminTrackFilter === 'all'
+                            ? 'bg-amber-500 text-black shadow-md'
+                            : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
+                        }`}
+                      >
+                        All Tracks ({tracks.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('unreleased')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                          adminTrackFilter === 'unreleased'
+                            ? 'bg-emerald-500 text-black shadow-md'
+                            : 'bg-neutral-900 text-emerald-400 hover:bg-neutral-800 border border-emerald-500/30'
+                        }`}
+                      >
+                        <span>🟢</span>
+                        <span>Unreleased ({CREEM_CONFIG.products.unreleasedWav.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased' || Number(t.price) >= CREEM_CONFIG.products.unreleasedWav.price).length})</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('released')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                          adminTrackFilter === 'released'
+                            ? 'bg-rose-500 text-white shadow-md'
+                            : 'bg-neutral-900 text-rose-400 hover:bg-neutral-800 border border-rose-500/30'
+                        }`}
+                      >
+                        <span>🔴</span>
+                        <span>Released ({CREEM_CONFIG.products.releasedMp3.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased' && Number(t.price) < CREEM_CONFIG.products.unreleasedWav.price).length})</span>
+                      </button>
+                    </div>
+
+                    <div className="w-full sm:w-64">
+                      <input
+                        type="text"
+                        placeholder="Search a track..."
+                        value={adminTrackSearch}
+                        onChange={(e) => setAdminTrackSearch(e.target.value)}
+                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* List of existing tracks in admin */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {visibleAdminTracks.map((track) => {
+                      const isUnreleased =
+                        (track.status || '').toLowerCase() === 'unreleased' ||
+                        Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
+                      const isBeingEdited = isEditingTrack && editingTrackId === track.id;
+
+                      return (
+                        <React.Fragment key={track.id}>
+                          <div
+                            id={`admin-track-card-${track.id}`}
+                            className={`flex flex-col justify-between rounded-2xl border p-4 transition-all ${
+                              isBeingEdited
+                                ? 'border-amber-400 bg-[#1a1812] ring-2 ring-amber-400/60 shadow-xl shadow-amber-500/10'
+                                : isUnreleased
+                                ? 'border-emerald-500/30 bg-[#0c1318] hover:border-emerald-500/60'
+                                : 'border-rose-500/20 bg-[#120f14] hover:border-rose-500/50'
                             }`}
                           >
-                            <span>{isUnreleased ? '🟢' : '🔴'}</span>
-                            <span>{isUnreleased ? 'UNRELEASED' : 'RELEASED'}</span>
-                          </span>
+                            <div>
+                              {/* Status Badge Header */}
+                              <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/5">
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span
+                                    className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                                      isUnreleased
+                                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                        : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                                    }`}
+                                  >
+                                    <span>{isUnreleased ? '🟢' : '🔴'}</span>
+                                    <span>{isUnreleased ? 'UNRELEASED' : 'RELEASED'}</span>
+                                  </span>
 
-                          <span className="font-mono font-black text-amber-300 text-sm">
-                            ${(Number(track.price) || CREEM_CONFIG.products.releasedMp3.price).toFixed(2)} {track.currency || '$'}
-                          </span>
-                        </div>
+                                  {isBeingEdited && (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-black">
+                                      ✏️ EDITING
+                                    </span>
+                                  )}
+                                </div>
 
-                        <div className="flex gap-3">
-                          <img
-                            src={track.coverImage}
-                            alt={track.title}
-                            className="h-16 w-16 rounded-xl object-cover border border-neutral-700 shrink-0"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <h4 className="font-bold text-white truncate text-sm">
-                              {track.title}
-                            </h4>
-                            <p className="text-xs text-neutral-400 mt-1 line-clamp-1">
-                              {track.bpm} BPM • {track.key}
-                            </p>
-                            <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
-                              {track.description ||
-                                (isUnreleased
-                                  ? `Unreleased 24-bit WAV (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`
-                                  : `Released MP3 (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`)}
-                            </p>
+                                <span className="font-mono font-black text-amber-300 text-sm">
+                                  ${(Number(track.price) || CREEM_CONFIG.products.releasedMp3.price).toFixed(2)} {track.currency || '$'}
+                                </span>
+                              </div>
+
+                              <div className="flex gap-3">
+                                <img
+                                  src={track.coverImage}
+                                  alt={track.title}
+                                  className="h-16 w-16 rounded-xl object-cover border border-neutral-700 shrink-0"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <h4 className="font-bold text-white truncate text-sm">
+                                    {track.title}
+                                  </h4>
+                                  <p className="text-xs text-neutral-400 mt-1 line-clamp-1">
+                                    {track.bpm} BPM • {track.key}
+                                  </p>
+                                  <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
+                                    {track.description ||
+                                      (isUnreleased
+                                        ? `Unreleased 24-bit WAV (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`
+                                        : `Released MP3 (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`)}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mt-4 flex flex-col gap-2 border-t border-neutral-800/80 pt-3">
+                              <div className="flex items-center justify-between text-[10px] text-neutral-500">
+                                <span className="font-mono truncate max-w-[140px]">ID: {track.id}</span>
+                                <span className="text-neutral-400">
+                                  MP3 {CREEM_CONFIG.products.releasedMp3.priceFormatted} / WAV {CREEM_CONFIG.products.unreleasedWav.priceFormatted}
+                                </span>
+                              </div>
+
+                              <div className="flex items-center justify-between gap-1.5 pt-1">
+                                {isUnreleased ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleQuickSwitchCase(track, 'released')}
+                                    title={`Move to Released (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`}
+                                    className="flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500/25 transition-all cursor-pointer"
+                                  >
+                                    <span>🔴</span>
+                                    <span>Set {CREEM_CONFIG.products.releasedMp3.priceFormatted}</span>
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleQuickSwitchCase(track, 'unreleased')}
+                                    title={`Move to Unreleased (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`}
+                                    className="flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer"
+                                  >
+                                    <span>🟢</span>
+                                    <span>Set {CREEM_CONFIG.products.unreleasedWav.priceFormatted}</span>
+                                  </button>
+                                )}
+
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    id={`edit-track-btn-${track.id}`}
+                                    onClick={() => handleOpenEditTrack(track)}
+                                    className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
+                                      isBeingEdited
+                                        ? 'border-amber-400 bg-amber-500 text-black shadow-md'
+                                        : 'border-neutral-700 bg-neutral-800 text-neutral-200 hover:text-white hover:bg-amber-500 hover:text-black hover:border-amber-400'
+                                    }`}
+                                  >
+                                    <Edit2 className="h-3 w-3" />
+                                    <span>{isBeingEdited ? 'Editing' : 'Edit'}</span>
+                                  </button>
+
+                                  {confirmDeleteTrackId === track.id ? (
+                                    <div className="flex items-center gap-1">
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeleteTrack(track.id)}
+                                        className="rounded-lg bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-500 cursor-pointer"
+                                      >
+                                        Confirm
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setConfirmDeleteTrackId(null)}
+                                        className="rounded-lg bg-neutral-800 px-2 py-1 text-[11px] font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
+                                      >
+                                        No
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => setConfirmDeleteTrackId(track.id)}
+                                      className="flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
+                                    >
+                                      <Trash2 className="h-3 w-3" />
+                                      <span>Delete</span>
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
 
-                      <div className="mt-4 flex flex-col gap-2 border-t border-neutral-800/80 pt-3">
-                        <div className="flex items-center justify-between text-[10px] text-neutral-500">
-                          <span className="font-mono truncate max-w-[140px]">ID: {track.id}</span>
-                          <span className="text-neutral-400">
-                            MP3 {CREEM_CONFIG.products.releasedMp3.priceFormatted} / WAV {CREEM_CONFIG.products.unreleasedWav.priceFormatted}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center justify-between gap-1.5 pt-1">
-                          {isUnreleased ? (
-                            <button
-                              type="button"
-                              onClick={() => handleQuickSwitchCase(track, 'released')}
-                              title={`Move to Released (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`}
-                              className="flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500/25 transition-all cursor-pointer"
-                            >
-                              <span>🔴</span>
-                              <span>Set {CREEM_CONFIG.products.releasedMp3.priceFormatted}</span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleQuickSwitchCase(track, 'unreleased')}
-                              title={`Move to Unreleased (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`}
-                              className="flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer"
-                            >
-                              <span>🟢</span>
-                              <span>Set {CREEM_CONFIG.products.unreleasedWav.priceFormatted}</span>
-                            </button>
+                          {/* Render the full Track Editor directly below the track card being edited */}
+                          {isBeingEdited && (
+                            <div className="col-span-1 md:col-span-2 lg:col-span-3">
+                              {renderTrackEditor()}
+                            </div>
                           )}
-
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEditTrack(track)}
-                              className="flex items-center gap-1 rounded-lg border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-xs font-semibold text-neutral-300 hover:text-white hover:bg-neutral-700 transition-all cursor-pointer"
-                            >
-                              <Edit2 className="h-3 w-3" />
-                              <span>Edit</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteTrack(track.id)}
-                              className="flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
-                            >
-                              <Trash2 className="h-3 w-3" />
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </>
+              );
+            })()}
           </div>
         )}
 

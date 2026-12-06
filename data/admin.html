@@ -475,10 +475,27 @@ async function loadClips() {
   } catch(e) { console.error(e); }
 }
 
+function filterList() {
+  const q = (document.getElementById('search')?.value || '').toLowerCase().trim();
+  if (!q) {
+    renderAdminTracks(allTracks);
+    return;
+  }
+  const filtered = allTracks.filter(t =>
+    (t.title || '').toLowerCase().includes(q) ||
+    (t.slug || '').toLowerCase().includes(q) ||
+    (t.category || '').toLowerCase().includes(q) ||
+    (t.description || '').toLowerCase().includes(q)
+  );
+  renderAdminTracks(filtered);
+}
+
 function renderAdminTracks(tracks) {
   const el = document.getElementById('adminList');
   if(!el) return;
-  el.innerHTML = tracks.map((t, i) => {
+  el.innerHTML = tracks.map((t) => {
+    const masterIdx = allTracks.indexOf(t);
+    const trackKey = String(t.id || t.slug || masterIdx).replace(/'/g, "\\'");
     const isUnreleased = (t.status === 'unreleased') || (t.price >= 2 && t.status !== 'released');
     const isHidden = (t.status === 'hidden');
     let statusBadge = `<span class="badge" style="background:rgba(239,68,68,0.2);color:#f87171;font-size:10px">🔴 Released</span>`;
@@ -494,17 +511,17 @@ function renderAdminTracks(tracks) {
         <b>${t.title}</b> ${statusBadge}<br>
         <small style="color:#94a3b8">${t.slug} • ${t.category || 'non classé'}</small>
       </div>
-      <div style="color:#f59e0b;font-weight:700">${(t.price || 0.99).toFixed(2)} $</div>
+      <div style="color:#f59e0b;font-weight:700">${(t.price || 1.00).toFixed(2)} $</div>
       <div style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.audioPreviewUrl || 'Aucun audio'}</div>
       <div style="font-size:11px">❤️ ${t.likes || 0} | 🎧 ${t.views || 0}</div>
       <div style="display:flex;gap:6px;align-items:center">
         ${isUnreleased ? `
-          <button class="btn btn-sm" style="background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.3);font-size:11px" onclick="quickSwitchAdminTrack('${t.id || t.slug}', 'released')" title="Déplacer vers la case Released ($0.99 USD)">🔴 $0.99</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.3);font-size:11px" onclick="quickSwitchAdminTrack('${trackKey}', 'released')" title="Déplacer vers la case Released ($1.00 USD)">🔴 $1.00</button>
         ` : `
-          <button class="btn btn-sm" style="background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(34,197,94,0.3);font-size:11px" onclick="quickSwitchAdminTrack('${t.id || t.slug}', 'unreleased')" title="Déplacer vers la case Inédite ($2.49 USD)">🟢 $2.49</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(34,197,94,0.2);color:#4ade80;border:1px solid rgba(34,197,94,0.3);font-size:11px" onclick="quickSwitchAdminTrack('${trackKey}', 'unreleased')" title="Déplacer vers la case Inédite ($2.45 USD)">🟢 $2.45</button>
         `}
-        <button class="btn btn-sm btn-dark" onclick="openTrackEditor(${i})">✏️ Éditer</button>
-        <button class="btn btn-sm btn-red" onclick="deleteTrack('${t.id || t.slug}')">🗑️</button>
+        <button type="button" class="btn btn-sm btn-dark" onclick="openTrackEditor('${trackKey}')">✏️ Éditer</button>
+        <button type="button" class="btn btn-sm btn-red" onclick="deleteTrack('${trackKey}')">🗑️</button>
       </div>
     </div>
   `;}).join('') || '<div style="padding:12px;opacity:.6">Aucun morceau.</div>';
@@ -512,11 +529,11 @@ function renderAdminTracks(tracks) {
 
 async function quickSwitchAdminTrack(id, targetCase) {
   const pass = getAdminPass();
-  const price = (targetCase === 'unreleased') ? 2.49 : 0.99;
+  const price = (targetCase === 'unreleased') ? 2.45 : 1.00;
   const res = await fetch('/api/tracks/' + encodeURIComponent(id), {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', 'x-admin-pass': pass },
-    body: JSON.stringify({ price: price, status: targetCase, category: targetCase })
+    body: JSON.stringify({ price: price, status: targetCase })
   });
   if(res.ok) {
     loadTracks();
@@ -541,32 +558,81 @@ function renderAdminClips(clips) {
   `).join('') || '<div style="padding:12px;opacity:.6">Aucun clip.</div>';
 }
 
-function openTrackEditor(idx) {
-  const t = allTracks[idx];
-  if(!t) return;
-  document.getElementById('modal_t_id').value = t.id || t.slug;
+function openTrackEditor(idxOrId) {
+  let t = null;
+  if (typeof idxOrId === 'number' || (!isNaN(Number(idxOrId)) && allTracks[Number(idxOrId)] && String(allTracks[Number(idxOrId)].id) !== String(idxOrId))) {
+    t = allTracks[Number(idxOrId)];
+  }
+  if (!t) {
+    t = allTracks.find(item => String(item.id) === String(idxOrId) || String(item.slug) === String(idxOrId));
+  }
+  if (!t && typeof idxOrId === 'number') {
+    t = allTracks[idxOrId];
+  }
+  if (!t) return;
+
+  const trackId = t.id || t.slug;
+  const initialPrice = t.price || 1.00;
+  const resolvedStatus = t.status || (initialPrice >= 2.45 ? 'unreleased' : 'released');
+  const resolvedCategory = t.category || 'francais';
+
+  // Populate modal fields
+  document.getElementById('modal_t_id').value = trackId;
   document.getElementById('modal_t_title').value = t.title || '';
-  const initialPrice = t.price || 0.99;
   document.getElementById('modal_t_price').value = initialPrice;
-  document.getElementById('modal_t_category').value = t.category || 'francais';
-  document.getElementById('modal_t_status').value = t.status || (initialPrice >= 2.49 ? 'unreleased' : 'released');
+  document.getElementById('modal_t_category').value = resolvedCategory;
+  document.getElementById('modal_t_status').value = resolvedStatus;
   document.getElementById('modal_t_slug').value = t.slug || '';
   document.getElementById('modal_t_url').value = t.audioPreviewUrl || '';
   document.getElementById('modal_t_cover').value = t.coverImage || t.cover || '';
   document.getElementById('modal_t_desc').value = t.description || '';
-  document.getElementById('trackEditModal').classList.add('open');
+  const headerEl = document.getElementById('modal_t_header');
+  if (headerEl) headerEl.textContent = '🎵 Édition : ' + (t.title || trackId);
+
+  // Also populate the top inline form so switching tracks while editing always updates both
+  const fId = document.getElementById('f_id');
+  if (fId) fId.value = trackId;
+  const fTitle = document.getElementById('f_title');
+  if (fTitle) fTitle.value = t.title || '';
+  const fPrice = document.getElementById('f_price');
+  if (fPrice) fPrice.value = initialPrice;
+  const fCategory = document.getElementById('f_category');
+  if (fCategory) fCategory.value = resolvedCategory;
+  const fStatus = document.getElementById('f_status');
+  if (fStatus) fStatus.value = resolvedStatus;
+  const fUrl = document.getElementById('f_url');
+  if (fUrl) fUrl.value = t.audioPreviewUrl || '';
+  const fCover = document.getElementById('f_cover');
+  if (fCover) fCover.value = t.coverImage || t.cover || '';
+  const fDesc = document.getElementById('f_desc');
+  if (fDesc) fDesc.value = t.description || '';
+  const fSlug = document.getElementById('f_slug');
+  if (fSlug) fSlug.value = t.slug || '';
+  const formTitle = document.getElementById('trackFormTitle');
+  if (formTitle) formTitle.textContent = '✏️ Édition du Morceau : ' + (t.title || trackId);
+  const modeBadge = document.getElementById('trackModeBadge');
+  if (modeBadge) modeBadge.textContent = 'Mode Édition (' + (t.title || trackId) + ')';
+
+  const modal = document.getElementById('trackEditModal');
+  if (modal) {
+    modal.classList.add('open');
+    modal.style.display = 'flex';
+  }
 }
 
 function closeTrackModal() {
-  document.getElementById('trackEditModal').classList.remove('open');
+  const modal = document.getElementById('trackEditModal');
+  if (modal) {
+    modal.classList.remove('open');
+    modal.style.display = '';
+  }
 }
 
 async function saveTrackModal() {
   const pass = getAdminPass();
   const id = document.getElementById('modal_t_id').value;
-  const inputPrice = parseFloat(document.getElementById('modal_t_price').value) || 0.99;
-  // Règle stricte : dès qu'un prix est mis, le morceau rejoint automatiquement sa case
-  const autoStatus = inputPrice >= 2.49 ? 'unreleased' : (document.getElementById('modal_t_status').value || 'released');
+  const inputPrice = parseFloat(document.getElementById('modal_t_price').value) || 1.00;
+  const autoStatus = inputPrice >= 2.45 ? 'unreleased' : (document.getElementById('modal_t_status').value || 'released');
   const payload = {
     title: document.getElementById('modal_t_title').value.trim(),
     slug: document.getElementById('modal_t_slug').value.trim(),
@@ -583,8 +649,8 @@ async function saveTrackModal() {
     body: JSON.stringify(payload)
   });
   if(res.ok) {
-    alert(`✅ Morceau enregistré dans la case ${autoStatus === 'unreleased' ? 'INÉDITE ($2.49)' : 'RELEASED ($0.99)'} !`);
     closeTrackModal();
+    clearForm();
     loadTracks();
   } else {
     alert('Erreur enregistrement');
@@ -599,7 +665,6 @@ async function deleteTrack(id) {
     headers: { 'x-admin-pass': pass }
   });
   if(res.ok) {
-    alert('Morceau supprimé.');
     loadTracks();
   }
 }
@@ -620,7 +685,7 @@ function newTrackMode() {
 function clearForm() {
   document.getElementById('f_id').value = '';
   document.getElementById('f_title').value = '';
-  document.getElementById('f_price').value = '2.49';
+  document.getElementById('f_price').value = '2.45';
   document.getElementById('f_category').value = 'francais';
   const fStat = document.getElementById('f_status');
   if(fStat) fStat.value = 'released';
@@ -628,34 +693,40 @@ function clearForm() {
   document.getElementById('f_cover').value = '';
   document.getElementById('f_desc').value = '';
   document.getElementById('f_slug').value = '';
+  const formTitle = document.getElementById('trackFormTitle');
+  if (formTitle) formTitle.textContent = '➕ Ajouter ou Éditer un Morceau MP3';
+  const modeBadge = document.getElementById('trackModeBadge');
+  if (modeBadge) modeBadge.textContent = 'Mode Création';
 }
 
 async function saveTrack() {
   const pass = getAdminPass();
+  const existingId = (document.getElementById('f_id')?.value || '').trim();
   const title = document.getElementById('f_title').value.trim();
   if(!title) { alert('Titre requis'); return; }
   const fStat = document.getElementById('f_status');
   const payload = {
     title,
     slug: document.getElementById('f_slug').value.trim() || title.toLowerCase().replace(/[^a-z0-9]/g, '-'),
-    price: parseFloat(document.getElementById('f_price').value) || 2.49,
+    price: parseFloat(document.getElementById('f_price').value) || 2.45,
     category: document.getElementById('f_category').value,
     status: fStat ? fStat.value : 'released',
     audioPreviewUrl: document.getElementById('f_url').value.trim(),
     coverImage: document.getElementById('f_cover').value.trim(),
     description: document.getElementById('f_desc').value.trim()
   };
-  const res = await fetch('/api/tracks', {
-    method: 'POST',
+  const url = existingId ? ('/api/tracks/' + encodeURIComponent(existingId)) : '/api/tracks';
+  const method = existingId ? 'PUT' : 'POST';
+  const res = await fetch(url, {
+    method,
     headers: { 'Content-Type': 'application/json', 'x-admin-pass': pass },
     body: JSON.stringify(payload)
   });
   if(res.ok) {
-    alert('✅ Morceau créé !');
     clearForm();
     loadTracks();
   } else {
-    alert('Erreur création morceau');
+    alert('Erreur sauvegarde morceau');
   }
 }
 

@@ -173,9 +173,15 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
           )}
 
           <button
-            onClick={onClose}
-            className="p-1 text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer"
+            type="button"
+            id="close-bottom-player-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-900/80 text-neutral-400 hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-300 transition-all cursor-pointer"
             title="Close player"
+            aria-label="Close player"
           >
             <X className="h-4 w-4" />
           </button>
