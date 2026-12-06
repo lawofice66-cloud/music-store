@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
+import { execFileSync } from 'child_process';
 import cors from 'cors';
 import multer from 'multer';
 import { createServer as createViteServer } from 'vite';
@@ -299,6 +300,15 @@ async function startServer() {
 
   // --- CLOUDFLARE PAGES EXPORT & ZIP DOWNLOAD ENDPOINTS ---
   app.get('/api/download/cloudflare-zip', (_req, res) => {
+    try {
+      execFileSync('python3', ['scripts/package_cloudflare.py', '--quick-zip-only'], {
+        cwd: process.cwd(),
+        timeout: 30000,
+      });
+    } catch (e) {
+      console.warn('Quick ZIP sync warning:', e);
+    }
+
     const primaryPath = path.join(process.cwd(), 'public', 'fallen75france-cloudflare-pages.zip');
     const fallbackPath = path.join(process.cwd(), 'dist', 'fallen75france-cloudflare-pages.zip');
     const zipPath = fs.existsSync(primaryPath) ? primaryPath : fallbackPath;
@@ -316,6 +326,15 @@ async function startServer() {
   });
 
   app.get('/api/download/source-zip', (_req, res) => {
+    try {
+      execFileSync('python3', ['scripts/package_cloudflare.py', '--quick-zip-only'], {
+        cwd: process.cwd(),
+        timeout: 30000,
+      });
+    } catch (e) {
+      console.warn('Quick source ZIP sync warning:', e);
+    }
+
     const primaryPath = path.join(process.cwd(), 'public', 'fallen75france-full-source.zip');
     const fallbackPath = path.join(process.cwd(), 'dist', 'fallen75france-full-source.zip');
     const zipPath = fs.existsSync(primaryPath) ? primaryPath : fallbackPath;
