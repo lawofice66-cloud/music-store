@@ -25,6 +25,7 @@ export interface Track {
   featured?: boolean;
   creemUrl?: string;
   creemLabel?: string;
+  adminModified?: boolean;
 }
 
 export interface SocialLinks {

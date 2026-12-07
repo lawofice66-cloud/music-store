@@ -122,9 +122,13 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
 
           <button
+            type="button"
             id={`play-btn-${track.id}`}
-            onClick={() => onTogglePlay(track)}
-            className="absolute inset-0 flex items-center justify-center bg-black/30 backdrop-blur-[2px] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 focus:opacity-100 focus:outline-none cursor-pointer"
+            onClick={(e) => {
+              e.stopPropagation();
+              onTogglePlay(track);
+            }}
+            className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-all duration-200 focus:outline-none cursor-pointer"
             aria-label={isPlaying ? 'Pause' : 'Play preview'}
           >
             <div
@@ -187,18 +191,38 @@ export const TrackCard: React.FC<TrackCardProps> = ({
 
       {/* Audio Player Preview Bar & Clean Buy Button */}
       <div className="mt-5 space-y-3 pt-3 border-t border-neutral-800/80">
-        <div className="rounded-xl bg-[#090a0f] p-2.5 border border-neutral-800">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={(e) => {
+            e.stopPropagation();
+            onTogglePlay(track);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              e.stopPropagation();
+              onTogglePlay(track);
+            }
+          }}
+          className="rounded-xl bg-[#090a0f] hover:bg-[#11131c] p-2.5 border border-neutral-800 hover:border-amber-500/40 transition-colors cursor-pointer"
+        >
           <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1.5">
-            <span className="flex items-center gap-1 text-amber-400/90 font-semibold">
+            <span className="flex items-center gap-1.5 text-amber-400/90 font-semibold">
+              {isPlaying ? (
+                <Pause className="h-3.5 w-3.5 fill-current text-amber-400" />
+              ) : (
+                <Play className="h-3.5 w-3.5 fill-current text-amber-400" />
+              )}
               <Disc className={`h-3 w-3 ${isPlaying ? 'animate-spin' : ''}`} />
-              Audio Preview
+              {isPlaying ? 'Playing Preview' : 'Audio Preview'}
             </span>
             <span>
               {isPlaying ? formatTime(currentTime) : '0:00'} / {formatTime(duration || 30)}
             </span>
           </div>
 
-          <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800 cursor-pointer">
+          <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800">
             <div
               className="h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-100"
               style={{ width: `${isPlaying ? progressPercent : 0}%` }}

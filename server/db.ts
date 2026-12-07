@@ -45,8 +45,8 @@ function loadDatabase(): DatabaseSchema {
 
         const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
 
-        // On schema upgrade to v7, sync canonical status, category, tags, titles, and newly added tracks
-        if (currentVersion < 7) {
+        // On schema upgrade to v8, sync canonical status, category, tags, titles, and newly added tracks
+        if (currentVersion < 8) {
           const existingIds = new Set(data.tracks.map((t: Track) => t.id));
           for (const catalogTrack of INITIAL_TRACKS) {
             if (!existingIds.has(catalogTrack.id) && !deletedIds.has(catalogTrack.id)) {
@@ -57,7 +57,7 @@ function loadDatabase(): DatabaseSchema {
           for (const t of data.tracks) {
             const cat = catalogMap.get(t.id);
             if (cat) {
-              if (t.title !== cat.title) {
+              if (!(t as any).adminModified && t.title !== cat.title) {
                 t.title = cat.title;
                 changed = true;
               }
@@ -75,7 +75,7 @@ function loadDatabase(): DatabaseSchema {
                   changed = true;
                 }
               }
-              if (t.id === 'track_a7836fe7') {
+              if (t.id === 'track_a7836fe7' && !(t as any).adminModified) {
                 t.coverImage = cat.coverImage;
                 changed = true;
               }
@@ -93,11 +93,13 @@ function loadDatabase(): DatabaseSchema {
           }
           const isUnrel = t.status === 'unreleased';
           const expectedPrice = isUnrel ? CREEM_CONFIG.products.unreleasedWav.price : CREEM_CONFIG.products.releasedMp3.price;
-          if (t.price !== expectedPrice || t.mp3Price !== CREEM_CONFIG.products.releasedMp3.price || t.wavPrice !== CREEM_CONFIG.products.unreleasedWav.price) {
-            t.price = expectedPrice;
-            t.mp3Price = CREEM_CONFIG.products.releasedMp3.price;
-            t.wavPrice = CREEM_CONFIG.products.unreleasedWav.price;
-            changed = true;
+          if (!(t as any).adminModified) {
+            if (t.price !== expectedPrice || t.mp3Price !== CREEM_CONFIG.products.releasedMp3.price || t.wavPrice !== CREEM_CONFIG.products.unreleasedWav.price) {
+              t.price = expectedPrice;
+              t.mp3Price = CREEM_CONFIG.products.releasedMp3.price;
+              t.wavPrice = CREEM_CONFIG.products.unreleasedWav.price;
+              changed = true;
+            }
           }
           const officialCover = getR2CoverForTrack(t.title, t.coverImage);
           if (t.coverImage !== officialCover) {
@@ -137,8 +139,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || currentVersion < 7) {
-          data.version = 7;
+        if (changed || currentVersion < 8) {
+          data.version = 8;
           data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
@@ -154,7 +156,7 @@ function loadDatabase(): DatabaseSchema {
     deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 7,
+    version: 8,
   };
   saveDatabase(initialDb);
   return initialDb;

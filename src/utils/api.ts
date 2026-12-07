@@ -1,5 +1,6 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_PAYMENT_CONFIG } from '../data/initialData';
+import { normalizeTrackTitle } from '../config/creem';
 import {
   getStoredTracks,
   saveStoredTracks,
@@ -9,6 +10,8 @@ import {
   saveStoredOrders,
   normalizeTrackCatalog,
   addDeletedTrackId,
+  getAdminTrackOverrides,
+  saveAdminTrackOverride,
 } from './storage';
 
 export const ADMIN_TOKEN_KEY = 'fallen75_admin_token';
@@ -48,19 +51,42 @@ export async function apiFetchTracks(): Promise<Track[]> {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         const localTracks = getStoredTracks();
-        const localAdminModified = new Map(
-          localTracks
-            .filter((t) => Boolean((t as any).adminModified))
-            .map((t) => [t.id, t])
-        );
+        const adminOverrides = getAdminTrackOverrides();
+        const localAdminModified = new Map<string, Track>();
+        for (const t of localTracks) {
+          if (Boolean((t as any).adminModified)) {
+            localAdminModified.set(t.id, t);
+            const norm = normalizeTrackTitle(t.title);
+            if (norm) localAdminModified.set(`title:${norm}`, t);
+          }
+        }
         const mergedRaw = data.map((track: any) => {
-          const localOverride = localAdminModified.get(track.id);
-          if (localOverride && !track.adminModified) {
+          const normTitle = normalizeTrackTitle(track.title);
+          const storedOverride =
+            adminOverrides[track.id] ||
+            (normTitle ? adminOverrides[`title:${normTitle}`] : undefined);
+          const localOverride =
+            localAdminModified.get(track.id) ||
+            (normTitle ? localAdminModified.get(`title:${normTitle}`) : undefined);
+          const effectiveOverride = storedOverride || localOverride;
+          if (effectiveOverride) {
             return {
               ...track,
-              ...localOverride,
-              plays: Math.max(track.plays || 0, localOverride.plays || 0),
-              likes: Math.max(track.likes || 0, localOverride.likes || 0),
+              ...effectiveOverride,
+              id: track.id,
+              coverImage:
+                (effectiveOverride.coverImage && !effectiveOverride.coverImage.startsWith('blob:')
+                  ? effectiveOverride.coverImage
+                  : undefined) ||
+                track.coverImage ||
+                track.cover,
+              creemUrl:
+                effectiveOverride.creemUrl !== undefined
+                  ? effectiveOverride.creemUrl
+                  : track.creemUrl,
+              plays: Math.max(track.plays || 0, (effectiveOverride as any).plays || 0),
+              likes: Math.max(track.likes || 0, (effectiveOverride as any).likes || 0),
+              adminModified: true,
             };
           }
           return track;
@@ -86,7 +112,10 @@ export async function apiSaveTrack(
   const token = getAdminToken();
   const url = isEdit ? `/api/tracks/${track.id}` : '/api/tracks';
   const method = isEdit ? 'PUT' : 'POST';
-  const payload = { ...track, adminModified: true };
+  const payload: Track = { ...track, adminModified: true };
+
+  // Immediately persist in dedicated Admin overrides store so Refresh (F5) never loses changes
+  saveAdminTrackOverride(payload);
 
   try {
     const res = await fetch(url, {
@@ -100,14 +129,25 @@ export async function apiSaveTrack(
 
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({ error: 'Server error' }));
-      return { success: false, error: errorData.error || `HTTP error ${res.status}` };
+      return { success: false, track: payload, error: errorData.error || `HTTP error ${res.status}` };
     }
 
     const saved = await res.json();
-    return { success: true, track: { ...saved, adminModified: true } };
+    const mergedSaved: Track = {
+      ...payload,
+      ...saved,
+      coverImage:
+        payload.coverImage && !payload.coverImage.startsWith('blob:')
+          ? payload.coverImage
+          : saved.coverImage,
+      creemUrl: payload.creemUrl !== undefined ? payload.creemUrl : saved.creemUrl,
+      adminModified: true,
+    };
+    saveAdminTrackOverride(mergedSaved);
+    return { success: true, track: mergedSaved };
   } catch (err: any) {
     console.error('Error saving track via API:', err);
-    return { success: false, error: err.message || 'Network error while saving.' };
+    return { success: false, track: payload, error: err.message || 'Network error while saving.' };
   }
 }
 

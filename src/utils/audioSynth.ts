@@ -110,6 +110,8 @@ class AudioEngine {
   private audioElement: HTMLAudioElement | null = null;
   private candidateQueue: string[] = [];
   private candidateIndex = 0;
+  private lastFailedIndex = -1;
+  private playRequestNonce = 0;
 
   public subscribe(
     fn: (state: {
@@ -165,6 +167,20 @@ class AudioEngine {
         if (audio.duration && isFinite(audio.duration)) {
           this.duration = audio.duration;
         }
+        if (!audio.paused && !this.isPlaying) {
+          this.isPlaying = true;
+        }
+        this.notify();
+      };
+
+      audio.onplaying = () => {
+        this.isPlaying = true;
+        this.notify();
+      };
+
+      audio.onpause = () => {
+        if (audio.ended) return;
+        this.isPlaying = false;
         this.notify();
       };
 
@@ -175,6 +191,8 @@ class AudioEngine {
       };
 
       audio.onerror = () => {
+        if (this.lastFailedIndex === this.candidateIndex) return;
+        this.lastFailedIndex = this.candidateIndex;
         this.tryNextCandidate();
       };
 
@@ -183,20 +201,47 @@ class AudioEngine {
     return this.audioElement;
   }
 
+  private startCurrentCandidate(nonce: number) {
+    if (!this.currentTrackId || nonce !== this.playRequestNonce) return;
+    const url = this.candidateQueue[this.candidateIndex];
+    if (!url) {
+      this.isPlaying = false;
+      this.notify();
+      return;
+    }
+    const audio = this.ensureAudioElement();
+    audio.volume = this.volume;
+    audio.src = url;
+    this.isPlaying = true;
+    this.notify();
+
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        if (nonce !== this.playRequestNonce) return;
+        if (err && err.name === 'AbortError') {
+          // On desktop browsers, setting audio.src can briefly interrupt play(); retry once ready
+          const retryOnCanPlay = () => {
+            audio.removeEventListener('canplay', retryOnCanPlay);
+            if (nonce === this.playRequestNonce && this.currentTrackId && audio.paused) {
+              audio.play().catch(() => {});
+            }
+          };
+          audio.addEventListener('canplay', retryOnCanPlay, { once: true });
+          return;
+        }
+        if (this.lastFailedIndex === this.candidateIndex) return;
+        this.lastFailedIndex = this.candidateIndex;
+        this.tryNextCandidate();
+      });
+    }
+  }
+
   private tryNextCandidate() {
     if (!this.currentTrackId) return;
     this.candidateIndex += 1;
     if (this.candidateIndex < this.candidateQueue.length) {
-      const nextUrl = this.candidateQueue[this.candidateIndex];
-      const audio = this.ensureAudioElement();
-      audio.src = nextUrl;
-      audio.load();
-      this.isPlaying = true;
-      this.notify();
-      audio.play().catch((err) => {
-        if (err && err.name === 'AbortError') return;
-        this.tryNextCandidate();
-      });
+      this.startCurrentCandidate(this.playRequestNonce);
     } else {
       this.isPlaying = false;
       this.notify();
@@ -211,18 +256,25 @@ class AudioEngine {
     bpm?: number;
     audioPreset?: string;
   }) {
+    const isSameTrack = this.currentTrackId === track.id;
+    const isActuallyPlaying =
+      isSameTrack &&
+      this.isPlaying &&
+      this.audioElement !== null &&
+      !this.audioElement.paused;
+
     // If clicking play on the currently playing track, pause it
-    if (this.currentTrackId === track.id && this.isPlaying) {
+    if (isActuallyPlaying) {
       this.pause();
       return;
     }
 
-    // If clicking play on the currently paused track, resume it
+    // If clicking play on the currently selected but paused track, resume it immediately
     if (
-      this.currentTrackId === track.id &&
-      !this.isPlaying &&
+      isSameTrack &&
       this.audioElement &&
-      this.audioElement.src
+      this.audioElement.src &&
+      this.candidateQueue.length > 0
     ) {
       this.resume();
       return;
@@ -235,34 +287,21 @@ class AudioEngine {
       return;
     }
 
+    this.playRequestNonce += 1;
+    const currentNonce = this.playRequestNonce;
+
     this.currentTrackId = track.id;
     this.currentTime = 0;
     this.duration = 30;
     this.candidateQueue = candidates;
     this.candidateIndex = 0;
+    this.lastFailedIndex = -1;
 
-    const audio = this.ensureAudioElement();
-    try {
-      audio.pause();
-    } catch {}
-
-    audio.volume = this.volume;
-    audio.src = this.candidateQueue[0];
-    audio.load();
-
-    this.isPlaying = true;
-    this.notify();
-
-    audio.play().catch((err) => {
-      if (err && err.name === 'AbortError') {
-        return;
-      }
-      console.warn('Primary audio source failed, trying fallback:', err);
-      this.tryNextCandidate();
-    });
+    this.startCurrentCandidate(currentNonce);
   }
 
   public pause() {
+    this.playRequestNonce += 1;
     if (this.audioElement) {
       try {
         this.audioElement.pause();
@@ -274,12 +313,17 @@ class AudioEngine {
 
   public resume() {
     if (!this.currentTrackId || !this.audioElement) return;
+    const currentNonce = ++this.playRequestNonce;
     this.isPlaying = true;
     this.notify();
     this.audioElement.play().catch((err) => {
+      if (currentNonce !== this.playRequestNonce) return;
       if (err && err.name === 'AbortError') return;
       console.warn('Resume error, trying next candidate:', err);
-      this.tryNextCandidate();
+      if (this.lastFailedIndex !== this.candidateIndex) {
+        this.lastFailedIndex = this.candidateIndex;
+        this.tryNextCandidate();
+      }
     });
   }
 

@@ -3444,18 +3444,17 @@
       "id": "7654c940-09bc-494b-bb07-171a70164719",
       "title": "Now you came back",
       "description": "HQ Studio Master • 320kbps",
-      "status": "unreleased",
+      "status": "released",
       "category": "anglais",
       "type": "vocal",
-      "price": 2.45,
+      "price": 1,
       "mp3Price": 1,
       "wavPrice": 2.45,
       "currency": "$",
       "bpm": 131,
       "key": "D Minor",
       "tags": [
-        "Inédite",
-        "Unreleased",
+        "Released",
         "Anglais",
         "Studio Master"
       ],
@@ -3466,7 +3465,9 @@
       "fileSize": "35 MB",
       "featured": false,
       "likes": 309,
-      "plays": 942
+      "plays": 942,
+      "creemUrl": "https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg",
+      "creemLabel": "MP3 License"
     },
     {
       "id": "028221cf-370d-4d06-8932-071705145ddd",

@@ -644,7 +644,21 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
     label: 'WAV License',
   },
+  '7654c940-09bc-494b-bb07-171a70164719': {
+    url: 'https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg',
+    label: 'MP3 License',
+  },
 };
+
+export function normalizeTrackTitle(str?: string): string {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export const R2_COVER_MAP: Record<string, string> = {
   'after the last dance': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_150715.jpg',
@@ -769,49 +783,39 @@ export function resolveEmbeddedCover(url?: string): string | undefined {
 }
 
 export function getR2CoverForTrack(title: string, currentCover?: string): string {
-  // 1. Always preserve inline base64 data URLs uploaded by Admin
-  if (currentCover && currentCover.startsWith('data:image/')) {
-    return currentCover;
+  // Never persist temporary blob: URLs that vanish after Refresh
+  const cleanCover = currentCover && !currentCover.startsWith('blob:') ? currentCover.trim() : '';
+
+  // 1. Always give #1 priority to any cover chosen in Admin / Edition (inline base64, embedded cover, or custom R2/media URL)
+  if (cleanCover.startsWith('data:image/')) {
+    return cleanCover;
   }
 
-  // 2. If currentCover matches one of our embedded covers, return the embedded base64 data URL directly
-  const embeddedFromCurrent = resolveEmbeddedCover(currentCover);
+  const embeddedFromCurrent = resolveEmbeddedCover(cleanCover);
   if (embeddedFromCurrent) {
     return embeddedFromCurrent;
   }
 
-  // 3. Check canonical R2_COVER_MAP by normalized title (overrides any stale placeholder cover in D1 or localStorage)
-  const normalizedTitle = (title || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/-/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  for (const [key, url] of Object.entries(R2_COVER_MAP)) {
-    const normalizedKey = key
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (normalizedTitle.includes(normalizedKey)) {
-      return resolveEmbeddedCover(url) || url;
-    }
+  if (
+    cleanCover &&
+    (cleanCover.startsWith('/covers/') ||
+      cleanCover.startsWith('/api/media/') ||
+      cleanCover.startsWith('/uploads/') ||
+      (cleanCover.startsWith('https://') &&
+        !cleanCover.includes('unsplash.com') &&
+        cleanCover !== DEFAULT_FALLBACK_COVER))
+  ) {
+    return resolveEmbeddedCover(cleanCover) || cleanCover;
   }
 
-  // 4. Preserve other custom admin covers
-  if (
-    currentCover &&
-    (currentCover.startsWith('/covers/') ||
-      currentCover.startsWith('/api/media/') ||
-      currentCover.startsWith('/uploads/') ||
-      (currentCover.startsWith('https://') &&
-        !currentCover.includes('unsplash.com') &&
-        currentCover !== DEFAULT_FALLBACK_COVER))
-  ) {
-    return resolveEmbeddedCover(currentCover) || currentCover;
+  // 2. Fallback to canonical R2_COVER_MAP by accent-normalized, lowercase title
+  const normalizedTitle = normalizeTrackTitle(title);
+
+  for (const [key, url] of Object.entries(R2_COVER_MAP)) {
+    const normalizedKey = normalizeTrackTitle(key);
+    if (normalizedKey && normalizedTitle.includes(normalizedKey)) {
+      return resolveEmbeddedCover(url) || url;
+    }
   }
 
   return DEFAULT_FALLBACK_COVER;
@@ -865,11 +869,9 @@ export function getTrackCreemLink(track: {
   if (
     track.id === 'track_e8cec7af' ||
     track.id === '4cb8afc8-349b-4d6f-b391-2d01c13d7442' ||
-    track.id === '7654c940-09bc-494b-bb07-171a70164719' ||
     (track.title &&
       (track.title.toLowerCase().includes('tu as rougi') ||
-        track.title.toLowerCase().includes('sous les toits') ||
-        track.title.toLowerCase().includes('now you came back')))
+        track.title.toLowerCase().includes('sous les toits')))
   ) {
     if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
       return {
@@ -884,13 +886,10 @@ export function getTrackCreemLink(track: {
     return TRACK_CREEM_LINKS[track.id];
   }
   if (track.title) {
-    const t = track.title
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/-/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const t = normalizeTrackTitle(track.title);
+    if (t.includes('now you came back')) {
+      return { url: 'https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg', label: 'MP3 License' };
+    }
     if (t.includes('sous les ponts')) {
       return { url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe', label: 'WAV License' };
     }

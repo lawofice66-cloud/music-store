@@ -259,6 +259,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       price: newPrice,
       mp3Price: CREEM_CONFIG.products.releasedMp3.price,
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
+      creemLabel: targetCase === 'unreleased' ? 'WAV License' : 'MP3 License',
+      adminModified: true,
     };
 
     const result = await apiSaveTrack(updatedTrack, true);
@@ -309,6 +311,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         ? trackForm.category
         : 'anglais';
 
+    const cleanFormCover =
+      trackForm.coverImage && !trackForm.coverImage.startsWith('blob:')
+        ? trackForm.coverImage
+        : existingTrack?.coverImage && !existingTrack.coverImage.startsWith('blob:')
+        ? existingTrack.coverImage
+        : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
+
     const trackToSave: Track = {
       ...(existingTrack || {}),
       id: editingTrackId || `track-${Date.now()}`,
@@ -323,17 +332,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       bpm: Number(trackForm.bpm) || 140,
       key: trackForm.key || 'D Minor',
       tags: Array.isArray(trackForm.tags) ? trackForm.tags : ['Beat', 'Trap'],
-      coverImage:
-        trackForm.coverImage ||
-        existingTrack?.coverImage ||
-        'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+      coverImage: cleanFormCover,
       audioPreviewUrl: trackForm.audioPreviewUrl || existingTrack?.audioPreviewUrl || '',
       audioPreset: trackForm.audioPreset || 'drill_dark',
       downloadFileName: trackForm.downloadFileName || `${trackForm.title?.replace(/\s+/g, '_')}_Master.zip`,
       creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
+      creemLabel: targetStatus === 'unreleased' ? 'WAV License' : 'MP3 License',
       featured: !!trackForm.featured,
       likes: existingTrack?.likes ?? 0,
       plays: existingTrack?.plays ?? 0,
+      adminModified: true,
     };
 
     const result = await apiSaveTrack(trackToSave, isEdit);
@@ -407,11 +415,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         apiUploadMedia(file, (p) => setCoverUploadProgress(p)),
         fileToCompressedDataUrl(file, 500, 0.8).catch(() => ''),
       ]);
-      if (result.success && result.url) {
-        const permanentCoverUrl =
-          result.storage === 'r2' && result.url.startsWith('https://')
-            ? result.url
-            : inlineDataUrl || result.url;
+      const validServerUrl =
+        result.success &&
+        result.url &&
+        !result.url.startsWith('blob:') &&
+        (result.url.startsWith('https://') ||
+          result.url.startsWith('/api/media/') ||
+          result.url.startsWith('/covers/') ||
+          result.url.startsWith('data:image/'))
+          ? result.url
+          : '';
+      const permanentCoverUrl =
+        result.storage === 'r2' && validServerUrl.startsWith('https://')
+          ? validServerUrl
+          : inlineDataUrl || validServerUrl;
+
+      if (permanentCoverUrl) {
         setTrackForm((prev) => ({
           ...prev,
           coverImage: permanentCoverUrl,

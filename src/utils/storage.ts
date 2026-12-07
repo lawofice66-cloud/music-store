@@ -1,17 +1,34 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
+import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack, normalizeTrackTitle } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v21';
+const TRACKS_KEY = 'fallen75_tracks_v22';
+const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v1';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
 const ORDERS_KEY = 'fallen75_orders_v1';
+
+// Clean up legacy track storage keys so localStorage never hits QuotaExceededError
+function cleanLegacyStorageKeys(): void {
+  try {
+    for (let i = 1; i <= 21; i++) {
+      localStorage.removeItem(`fallen75_tracks_v${i}`);
+    }
+  } catch {}
+}
+cleanLegacyStorageKeys();
 
 export const DELETED_DUPLICATE_IDS = new Set([
   'track_16',
   'track_3a488fcd',
   'track_ef6e6d60',
   'track_2cb6f2f2',
+]);
+
+// Protected canonical tracks that must NEVER be hidden from catalog or Edition
+export const PROTECTED_TRACK_IDS = new Set([
+  '7654c940-09bc-494b-bb07-171a70164719', // Now you came back
+  'f9e98d32-f785-4bbb-94d7-011e73ccd67c', // Aux caraibes avec toi
 ]);
 
 export const CANONICAL_STATUS_BY_ID = new Map(
@@ -28,17 +45,77 @@ export const CANONICAL_STATUS_BY_ID = new Map(
   ])
 );
 
+export function getAdminTrackOverrides(): Record<string, Partial<Track>> {
+  try {
+    const raw = localStorage.getItem(ADMIN_OVERRIDES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): void {
+  if (!track || !track.id) return;
+  try {
+    const overrides = getAdminTrackOverrides();
+    const cleanCover =
+      track.coverImage && !track.coverImage.startsWith('blob:')
+        ? track.coverImage
+        : undefined;
+    const entry: Partial<Track> = {
+      ...(overrides[track.id] || {}),
+      id: track.id,
+      title: track.title,
+      description: track.description,
+      status: track.status,
+      category: track.category,
+      price: track.price,
+      mp3Price: track.mp3Price,
+      wavPrice: track.wavPrice,
+      bpm: track.bpm,
+      key: track.key,
+      tags: track.tags,
+      creemUrl: track.creemUrl,
+      creemLabel: track.creemLabel,
+      featured: track.featured,
+      adminModified: true,
+    };
+    if (cleanCover) {
+      entry.coverImage = cleanCover;
+    }
+    if (track.audioPreviewUrl && !track.audioPreviewUrl.startsWith('blob:')) {
+      entry.audioPreviewUrl = track.audioPreviewUrl;
+    }
+    overrides[track.id] = entry;
+    const normTitle = normalizeTrackTitle(track.title);
+    if (normTitle) {
+      overrides[`title:${normTitle}`] = entry;
+    }
+    localStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(overrides));
+  } catch (e) {
+    console.warn('Could not save admin override:', e);
+  }
+}
+
 export function getDeletedTrackIds(): Set<string> {
   try {
     const raw = localStorage.getItem(DELETED_IDS_KEY);
     if (!raw) return new Set();
-    return new Set(JSON.parse(raw));
+    const arr: string[] = JSON.parse(raw);
+    const filtered = arr.filter((id) => !PROTECTED_TRACK_IDS.has(id));
+    if (filtered.length !== arr.length) {
+      localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(filtered));
+    }
+    return new Set(filtered);
   } catch {
     return new Set();
   }
 }
 
 export function addDeletedTrackId(id: string): void {
+  if (PROTECTED_TRACK_IDS.has(id)) return;
   try {
     const set = getDeletedTrackIds();
     set.add(id);
@@ -48,6 +125,17 @@ export function addDeletedTrackId(id: string): void {
 
 export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
   const deletedSet = getDeletedTrackIds();
+  const overrides = getAdminTrackOverrides();
+
+  // Migrate any adminModified tracks from legacy v21 if present
+  try {
+    for (const t of rawTracks) {
+      if (t && t.id && Boolean(t.adminModified)) {
+        saveAdminTrackOverride(t);
+      }
+    }
+  } catch {}
+
   const filtered = rawTracks.filter(
     (t) => t && t.id && !DELETED_DUPLICATE_IDS.has(t.id) && !deletedSet.has(t.id)
   );
@@ -60,13 +148,33 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     }
   }
 
-  return filtered.map((track) => {
-    const canonical = CANONICAL_STATUS_BY_ID.get(track.id);
-    const isAdminModified = Boolean((track as any).adminModified);
+  return filtered.map((rawTrack) => {
+    const canonical = CANONICAL_STATUS_BY_ID.get(rawTrack.id);
+    const normRawTitle = normalizeTrackTitle(rawTrack.title || canonical?.title);
+    const override =
+      overrides[rawTrack.id] ||
+      (normRawTitle ? overrides[`title:${normRawTitle}`] : undefined);
+
+    const track = override
+      ? {
+          ...rawTrack,
+          ...override,
+          id: rawTrack.id,
+          coverImage: override.coverImage || rawTrack.coverImage || (rawTrack as any).cover,
+          creemUrl: override.creemUrl !== undefined ? override.creemUrl : rawTrack.creemUrl,
+          adminModified: true,
+        }
+      : rawTrack;
+
+    const isAdminModified = Boolean((track as any).adminModified || override);
     const effectiveTitle =
-      !isAdminModified && canonical?.title ? canonical.title : track.title;
+      isAdminModified && track.title
+        ? track.title
+        : canonical?.title || track.title;
     const effectiveStatus: 'released' | 'unreleased' =
-      !isAdminModified && canonical
+      isAdminModified && (track.status === 'released' || track.status === 'unreleased')
+        ? track.status
+        : canonical
         ? canonical.status === 'unreleased'
           ? 'unreleased'
           : 'released'
@@ -75,9 +183,13 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
         : 'released';
     const isUnreleased = effectiveStatus === 'unreleased';
     const effectiveCategory =
-      !isAdminModified && canonical?.category ? canonical.category : track.category;
+      isAdminModified && track.category
+        ? track.category
+        : canonical?.category || track.category;
     const effectiveTags =
-      !isAdminModified && canonical?.tags && canonical.tags.length > 0
+      isAdminModified && Array.isArray(track.tags) && track.tags.length > 0
+        ? track.tags
+        : canonical?.tags && canonical.tags.length > 0
         ? canonical.tags
         : Array.isArray(track.tags) && track.tags.length > 0
         ? track.tags
@@ -91,10 +203,11 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       adminModified: isAdminModified,
     };
     const creemLink = getTrackCreemLink(normalizedForLink);
-    const officialCover = getR2CoverForTrack(
-      effectiveTitle,
-      track.coverImage || (track as any).cover
-    );
+    const candidateCover =
+      (override?.coverImage && !override.coverImage.startsWith('blob:') ? override.coverImage : '') ||
+      track.coverImage ||
+      (track as any).cover;
+    const officialCover = getR2CoverForTrack(effectiveTitle, candidateCover);
 
     const rawAudio = (track.audioPreviewUrl || '').trim();
     const hasCustomAdminAudio =
@@ -105,12 +218,17 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       ? rawAudio
       : canonical?.audioPreviewUrl || rawAudio;
 
+    const effectivePrice =
+      isAdminModified && typeof track.price === 'number' && track.price > 0
+        ? track.price
+        : isUnreleased
+        ? CREEM_CONFIG.products.unreleasedWav.price
+        : CREEM_CONFIG.products.releasedMp3.price;
+
     return {
       ...track,
       title: effectiveTitle,
-      price: isUnreleased
-        ? CREEM_CONFIG.products.unreleasedWav.price
-        : CREEM_CONFIG.products.releasedMp3.price,
+      price: effectivePrice,
       mp3Price: CREEM_CONFIG.products.releasedMp3.price,
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
       currency: '$',
@@ -123,6 +241,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       key: track.key || 'Am',
       coverImage: officialCover,
       audioPreviewUrl: effectiveAudioUrl,
+      adminModified: isAdminModified,
     };
   });
 }
@@ -147,6 +266,11 @@ export function getStoredTracks(): Track[] {
 
 export function saveStoredTracks(tracks: Track[]): void {
   try {
+    for (const t of tracks) {
+      if (t && t.id && Boolean((t as any).adminModified)) {
+        saveAdminTrackOverride(t);
+      }
+    }
     localStorage.setItem(TRACKS_KEY, JSON.stringify(tracks));
   } catch (e) {
     console.error('Error saving tracks to storage', e);
