@@ -364,7 +364,36 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setEditingTrackId(null);
   };
 
-  // Image Upload helper -> Sends directly to permanent storage (Cloudflare R2 / Server)
+  // Helper to compress an uploaded image file into a self-contained JPEG data URL
+  const fileToCompressedDataUrl = (file: File, maxDim = 500, quality = 0.8): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round((img.width || maxDim) * scale));
+          const h = Math.max(1, Math.round((img.height || maxDim) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(String(reader.result || ''));
+            return;
+          }
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(String(reader.result || ''));
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = (err) => reject(err);
+      reader.readAsDataURL(file);
+    });
+  };
+
+  // Image Upload helper -> Sends directly to permanent storage (Cloudflare R2 / Server + inline base64 persistence)
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -374,12 +403,32 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setCoverUploadProgress(20);
 
     try {
-      const result = await apiUploadMedia(file, (p) => setCoverUploadProgress(p));
+      const [result, inlineDataUrl] = await Promise.all([
+        apiUploadMedia(file, (p) => setCoverUploadProgress(p)),
+        fileToCompressedDataUrl(file, 500, 0.8).catch(() => ''),
+      ]);
       if (result.success && result.url) {
+        const permanentCoverUrl =
+          result.storage === 'r2' && result.url.startsWith('https://')
+            ? result.url
+            : inlineDataUrl || result.url;
         setTrackForm((prev) => ({
           ...prev,
-          coverImage: result.url,
+          coverImage: permanentCoverUrl,
         }));
+        if (editingTrackId) {
+          const existingTrack = tracks.find((t) => t.id === editingTrackId);
+          if (existingTrack) {
+            const updatedTrack: Track = {
+              ...existingTrack,
+              coverImage: permanentCoverUrl,
+              adminModified: true,
+            };
+            const saveRes = await apiSaveTrack(updatedTrack, true);
+            const finalTrack = saveRes.success && saveRes.track ? saveRes.track : updatedTrack;
+            onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
+          }
+        }
         triggerSuccessMessage('✓ Cover artwork uploaded and saved permanently!');
       } else {
         setUploadError(result.error || 'Error uploading cover artwork.');
@@ -409,6 +458,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           downloadFileName: file.name,
         }));
         setAudioStorageType(result.storage || 'r2');
+        if (editingTrackId) {
+          const existingTrack = tracks.find((t) => t.id === editingTrackId);
+          if (existingTrack) {
+            const updatedTrack: Track = {
+              ...existingTrack,
+              audioPreviewUrl: result.url,
+              downloadFileName: file.name,
+              adminModified: true,
+            };
+            const saveRes = await apiSaveTrack(updatedTrack, true);
+            const finalTrack = saveRes.success && saveRes.track ? saveRes.track : updatedTrack;
+            onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
+          }
+        }
         triggerSuccessMessage(
           result.storage === 'r2'
             ? `✓ Audio file "${file.name}" permanently stored on Cloudflare R2!`

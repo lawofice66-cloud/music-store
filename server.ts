@@ -22,6 +22,7 @@ import {
 } from './server/db';
 import { saveUploadedFile, getMediaStream, deleteMediaFile } from './server/storage';
 import { generateToken, verifyToken, requireAdmin } from './server/auth';
+import { EMBEDDED_COVERS } from './src/data/embeddedCovers';
 
 const PORT = 3000;
 
@@ -210,6 +211,34 @@ async function startServer() {
     }
   });
 
+  // Same-origin audio proxy fallback for R2 MP3 previews
+  app.get('/api/audio-proxy', async (req, res) => {
+    try {
+      const pathPart = String(req.query.path || '');
+      if (!pathPart || !pathPart.startsWith('/mp3/')) {
+        return res.status(400).send('Invalid audio path');
+      }
+      const r2Url = `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${pathPart}`;
+      const headers: Record<string, string> = {};
+      if (req.headers.range) {
+        headers['Range'] = req.headers.range;
+      }
+      const upstream = await fetch(r2Url, { headers });
+      res.status(upstream.status);
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Accept-Ranges', 'bytes');
+      const contentRange = upstream.headers.get('content-range');
+      if (contentRange) res.setHeader('Content-Range', contentRange);
+      const contentLength = upstream.headers.get('content-length');
+      if (contentLength) res.setHeader('Content-Length', contentLength);
+      const arrayBuf = await upstream.arrayBuffer();
+      res.send(Buffer.from(arrayBuf));
+    } catch (err) {
+      console.error('Audio proxy error:', err);
+      res.status(502).send('Audio proxy error');
+    }
+  });
+
   // Payment Configuration API
   app.get('/api/payment-config', (_req, res) => {
     try {
@@ -362,6 +391,22 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=86400');
     return res.sendFile(workerPath);
+  });
+
+  // Serve embedded cover images directly as JPEG from EMBEDDED_COVERS
+  app.get('/covers/:name', (req, res, next) => {
+    const rawName = String(req.params.name || '');
+    const cleanName = rawName.replace(/^\d+_/, '');
+    const dataUrl =
+      EMBEDDED_COVERS['/covers/' + rawName] || EMBEDDED_COVERS['/covers/' + cleanName];
+    if (dataUrl && dataUrl.startsWith('data:image/jpeg;base64,')) {
+      const b64 = dataUrl.slice('data:image/jpeg;base64,'.length);
+      const buf = Buffer.from(b64, 'base64');
+      res.setHeader('Content-Type', 'image/jpeg');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(buf);
+    }
+    return next();
   });
 
   // --- VITE & STATIC FILES SERVING ---

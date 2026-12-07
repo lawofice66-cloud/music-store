@@ -1,3 +1,5 @@
+import { EMBEDDED_COVERS } from '../data/embeddedCovers';
+
 export interface TrackCreemLink {
   url: string;
   label: string;
@@ -638,6 +640,10 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_32BwAGUIFpZQyqpzMHgGbx',
     label: 'MP3 License',
   },
+  'ce2b2c0f-9705-4ca9-b820-363affe400d2': {
+    url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe',
+    label: 'WAV License',
+  },
 };
 
 export const R2_COVER_MAP: Record<string, string> = {
@@ -719,26 +725,62 @@ export const R2_COVER_MAP: Record<string, string> = {
   'we own this night': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/we%20own%20this%20night.jpg',
   'no more may be': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/NO%20MORE%20MAY%20BE.jpg',
   'born for the ride': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_113743.jpg',
+  'tu es a moi': '/covers/image_20261204_132250.jpg',
+  'tu es partie sans bruit': '/covers/image_20261204_132251.jpg',
+  'tu es parti sans bruit': '/covers/image_20261204_132251.jpg',
+  'the town we left behind': '/covers/image_20261204_132252_2.jpg',
+  'ton parfum sur mon echarpe': '/covers/image_20261204_132252_1.jpg',
+  'sans me dire pourquoi': '/covers/image_20261204_132250_2.jpg',
+  "t'as du faire un choix": '/covers/image_20261204_132257.jpg',
+  'par hasard': '/covers/image_20261204_132257_1.jpg',
+  'on est bien': '/covers/image_20261204_132250_1.jpg',
+  "on dance c'est tout": '/covers/image_20261204_132251_1.jpg',
+  "on danse c'est tout": '/covers/image_20261204_132251_1.jpg',
+  'mon coeur battait pour toi': '/covers/image_20261204_132252.jpg',
+  "les mots qu'on a pas dit": '/covers/image_20261204_132256_1.jpg',
+  'midnight in paris': '/covers/image_20261204_132256.jpg',
+  "l'amour n'est qu'illusion": '/covers/image_20261204_132251_3.jpg',
+  "l'amour n'est qu'une illusion": '/covers/image_20261204_132251_3.jpg',
+  'i saw you dancing': '/covers/image_20261204_132315.jpg',
+  'dardih chawi': '/covers/image_20261204_132320.jpg',
+  'dance dance encore': '/covers/image_20261204_132314_3.jpg',
+  'cette nuit est a nous': '/covers/image_20261204_132315_2.jpg',
+  "c'est une evidence": '/covers/image_20261204_132314_1.jpg',
+  'blackboard heart': '/covers/image_20261204_132315_1.jpg',
+  "alors comme t'es partie": '/covers/image_20261204_132314_2.jpg',
 };
 
 const DEFAULT_FALLBACK_COVER = 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg';
 
-export function getR2CoverForTrack(title: string, currentCover?: string): string {
-  // Preserve custom covers uploaded by Admin (data URLs, /api/media/, /uploads/, or custom non-placeholder URLs)
+export function resolveEmbeddedCover(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (EMBEDDED_COVERS[url]) return EMBEDDED_COVERS[url];
   if (
-    currentCover &&
-    (currentCover.startsWith('data:image/') ||
-      currentCover.startsWith('/api/media/') ||
-      currentCover.startsWith('/uploads/') ||
-      (currentCover.startsWith('https://') &&
-        !currentCover.includes('unsplash.com') &&
-        currentCover !== DEFAULT_FALLBACK_COVER))
+    url.startsWith('/covers/') ||
+    url.startsWith('/api/media/') ||
+    url.startsWith('/uploads/')
   ) {
-    // Only allow R2_COVER_MAP to override if currentCover is not already a custom/specific cover
-    // Check if currentCover is one of the old generic covers when a more specific R2_COVER_MAP entry exists
+    const filename = url.split('/').pop() || '';
+    const cleanName = filename.replace(/^\d+_/, '');
+    const key = `/covers/${cleanName}`;
+    if (EMBEDDED_COVERS[key]) return EMBEDDED_COVERS[key];
+  }
+  return undefined;
+}
+
+export function getR2CoverForTrack(title: string, currentCover?: string): string {
+  // 1. Always preserve inline base64 data URLs uploaded by Admin
+  if (currentCover && currentCover.startsWith('data:image/')) {
     return currentCover;
   }
 
+  // 2. If currentCover matches one of our embedded covers, return the embedded base64 data URL directly
+  const embeddedFromCurrent = resolveEmbeddedCover(currentCover);
+  if (embeddedFromCurrent) {
+    return embeddedFromCurrent;
+  }
+
+  // 3. Check canonical R2_COVER_MAP by normalized title (overrides any stale placeholder cover in D1 or localStorage)
   const normalizedTitle = (title || '')
     .toLowerCase()
     .normalize('NFD')
@@ -755,13 +797,24 @@ export function getR2CoverForTrack(title: string, currentCover?: string): string
       .replace(/\s+/g, ' ')
       .trim();
     if (normalizedTitle.includes(normalizedKey)) {
-      return url;
+      return resolveEmbeddedCover(url) || url;
     }
   }
 
-  return currentCover && currentCover.startsWith('https://') && !currentCover.includes('unsplash')
-    ? currentCover
-    : DEFAULT_FALLBACK_COVER;
+  // 4. Preserve other custom admin covers
+  if (
+    currentCover &&
+    (currentCover.startsWith('/covers/') ||
+      currentCover.startsWith('/api/media/') ||
+      currentCover.startsWith('/uploads/') ||
+      (currentCover.startsWith('https://') &&
+        !currentCover.includes('unsplash.com') &&
+        currentCover !== DEFAULT_FALLBACK_COVER))
+  ) {
+    return resolveEmbeddedCover(currentCover) || currentCover;
+  }
+
+  return DEFAULT_FALLBACK_COVER;
 }
 
 export function getTrackCreemLink(track: {
@@ -781,7 +834,10 @@ export function getTrackCreemLink(track: {
     (track.title && track.title.toLowerCase().includes("on s'est aim"));
   const isSomewhereWeBelong =
     track.id === '74bd8109-21db-407e-b189-6aa20c918b26' ||
-    (track.title && track.title.toLowerCase().includes('somewhere we belong'));
+    track.id === 'ce2b2c0f-9705-4ca9-b820-363affe400d2' ||
+    (track.title &&
+      (track.title.toLowerCase().includes('somewhere we belong') ||
+        track.title.toLowerCase().includes('sous les ponts')));
 
   // Reject leaked fallback URLs
   const isLeakedFallback =
@@ -809,12 +865,10 @@ export function getTrackCreemLink(track: {
   if (
     track.id === 'track_e8cec7af' ||
     track.id === '4cb8afc8-349b-4d6f-b391-2d01c13d7442' ||
-    track.id === 'ce2b2c0f-9705-4ca9-b820-363affe400d2' ||
     track.id === '7654c940-09bc-494b-bb07-171a70164719' ||
     (track.title &&
       (track.title.toLowerCase().includes('tu as rougi') ||
         track.title.toLowerCase().includes('sous les toits') ||
-        track.title.toLowerCase().includes('sous les ponts') ||
         track.title.toLowerCase().includes('now you came back')))
   ) {
     if (track.creemUrl && track.creemUrl.startsWith('https://') && !isLeakedFallback) {
@@ -837,6 +891,9 @@ export function getTrackCreemLink(track: {
       .replace(/-/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
+    if (t.includes('sous les ponts')) {
+      return { url: 'https://www.creem.io/payment/prod_3s1qg9WF6BsrfLot3WXcUe', label: 'WAV License' };
+    }
     if (t.includes("alors comme t'es partie")) {
       return { url: 'https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk', label: 'MP3 License' };
     }

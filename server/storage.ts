@@ -4,8 +4,12 @@ import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } fro
 import { Readable } from 'stream';
 
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
+const PUBLIC_COVERS_DIR = path.join(process.cwd(), 'public', 'covers');
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+if (!fs.existsSync(PUBLIC_COVERS_DIR)) {
+  fs.mkdirSync(PUBLIC_COVERS_DIR, { recursive: true });
 }
 
 // Cloudflare R2 Client configuration (if environment variables are provided)
@@ -87,6 +91,23 @@ export async function saveUploadedFile(
   const filePath = path.join(UPLOADS_DIR, key);
   fs.writeFileSync(filePath, buffer);
 
+  // If image, also save into public/covers/ so it gets bundled into dist/covers/ and Cloudflare ZIPs
+  if (mimeType.startsWith('image/') || ['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext)) {
+    try {
+      const publicCoverPath = path.join(PUBLIC_COVERS_DIR, key);
+      fs.writeFileSync(publicCoverPath, buffer);
+      return {
+        url: `/covers/${key}`,
+        key,
+        size: buffer.length,
+        mimeType,
+        storage: 'local',
+      };
+    } catch (e) {
+      console.warn('Could not mirror cover to public/covers:', e);
+    }
+  }
+
   return {
     url: `/api/media/${key}`,
     key,
@@ -121,9 +142,16 @@ export async function deleteMediaFile(key: string): Promise<boolean> {
   if (fs.existsSync(localPath)) {
     try {
       fs.unlinkSync(localPath);
-      return true;
     } catch (e) {
       console.warn(`Could not delete local file (${cleanKey}):`, e);
+    }
+  }
+  const publicCoverPath = path.join(PUBLIC_COVERS_DIR, cleanKey);
+  if (fs.existsSync(publicCoverPath)) {
+    try {
+      fs.unlinkSync(publicCoverPath);
+    } catch (e) {
+      console.warn(`Could not delete public cover file (${cleanKey}):`, e);
     }
   }
 
@@ -138,13 +166,19 @@ export async function getMediaStream(
 ): Promise<{ stream: NodeJS.ReadableStream; contentType: string; contentLength?: number } | null> {
   const cleanKey = path.basename(key);
   const localPath = path.join(UPLOADS_DIR, cleanKey);
+  const publicCoverPath = path.join(PUBLIC_COVERS_DIR, cleanKey);
 
   // Check local disk first
-  if (fs.existsSync(localPath)) {
-    const stats = fs.statSync(localPath);
+  const resolvedLocal = fs.existsSync(localPath)
+    ? localPath
+    : fs.existsSync(publicCoverPath)
+    ? publicCoverPath
+    : null;
+  if (resolvedLocal) {
+    const stats = fs.statSync(resolvedLocal);
     const ext = path.extname(cleanKey).toLowerCase();
     const contentType = getContentType(ext);
-    const stream = fs.createReadStream(localPath);
+    const stream = fs.createReadStream(resolvedLocal);
     return { stream, contentType, contentLength: stats.size };
   }
 

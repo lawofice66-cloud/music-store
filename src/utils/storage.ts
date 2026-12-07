@@ -2,7 +2,7 @@ import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/initialData';
 import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v18';
+const TRACKS_KEY = 'fallen75_tracks_v21';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v1';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
 const ORDERS_KEY = 'fallen75_orders_v1';
@@ -17,7 +17,14 @@ export const DELETED_DUPLICATE_IDS = new Set([
 export const CANONICAL_STATUS_BY_ID = new Map(
   INITIAL_TRACKS.map((t) => [
     t.id,
-    { title: t.title, status: t.status, price: t.price, category: t.category, tags: t.tags },
+    {
+      title: t.title,
+      status: t.status,
+      price: t.price,
+      category: t.category,
+      tags: t.tags,
+      audioPreviewUrl: t.audioPreviewUrl,
+    },
   ])
 );
 
@@ -89,6 +96,15 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       track.coverImage || (track as any).cover
     );
 
+    const rawAudio = (track.audioPreviewUrl || '').trim();
+    const hasCustomAdminAudio =
+      rawAudio.startsWith('/api/media/') ||
+      rawAudio.startsWith('/uploads/') ||
+      (isAdminModified && rawAudio.startsWith('http'));
+    const effectiveAudioUrl = hasCustomAdminAudio
+      ? rawAudio
+      : canonical?.audioPreviewUrl || rawAudio;
+
     return {
       ...track,
       title: effectiveTitle,
@@ -106,6 +122,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       bpm: track.bpm || 120,
       key: track.key || 'Am',
       coverImage: officialCover,
+      audioPreviewUrl: effectiveAudioUrl,
     };
   });
 }

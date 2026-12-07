@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os
 import sys
+import json
+import re
 import zipfile
 import subprocess
 import shutil
@@ -8,10 +10,48 @@ import shutil
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIST_DIR = os.path.join(ROOT_DIR, 'dist')
 PUBLIC_DIR = os.path.join(ROOT_DIR, 'public')
+PUBLIC_COVERS_DIR = os.path.join(PUBLIC_DIR, 'covers')
+UPLOADS_DIR = os.path.join(ROOT_DIR, 'uploads')
 FUNCTIONS_DIR = os.path.join(ROOT_DIR, 'functions')
+DB_JSON_PATH = os.path.join(ROOT_DIR, 'data', 'db.json')
+WORKER_PATH = os.path.join(ROOT_DIR, 'worker.ts')
+
+def sync_uploads_and_db_to_static():
+    if os.path.exists(DB_JSON_PATH) and os.path.exists(WORKER_PATH):
+        print("Syncing data/db.json tracks into worker.ts CATALOG_TRACKS...")
+        try:
+            with open(DB_JSON_PATH, 'r', encoding='utf-8') as f:
+                db_tracks = json.load(f).get('tracks', [])
+            if db_tracks:
+                db_by_id = {t.get('id'): t for t in db_tracks if t.get('id')}
+                with open(WORKER_PATH, 'r', encoding='utf-8') as f:
+                    worker_content = f.read()
+                mw = re.search(r'(const CATALOG_TRACKS:\s*any\[\]\s*=\s*)(\[.*?\]);', worker_content)
+                if mw:
+                    w_arr = json.loads(mw.group(2))
+                    for wt in w_arr:
+                        tid = wt.get('id')
+                        if tid in db_by_id:
+                            src_t = db_by_id[tid]
+                            for k in ('title', 'description', 'status', 'category', 'price', 'mp3Price', 'wavPrice', 'coverImage', 'audioPreviewUrl', 'creemUrl', 'creemLabel', 'bpm', 'key', 'tags'):
+                                if k in src_t and src_t[k] is not None:
+                                    wt[k] = src_t[k]
+                            if src_t.get('coverImage'):
+                                wt['cover'] = src_t['coverImage']
+                    new_worker = (
+                        worker_content[:mw.start(2)]
+                        + json.dumps(w_arr, ensure_ascii=False, separators=(',', ':'))
+                        + worker_content[mw.end(2):]
+                    )
+                    with open(WORKER_PATH, 'w', encoding='utf-8') as f:
+                        f.write(new_worker)
+        except Exception as e:
+            print(f"Warning syncing worker.ts: {e}")
 
 def run_build():
-    print("Generating schema.sql with all 140 tracks...")
+    sync_uploads_and_db_to_static()
+
+    print("Generating schema.sql with all tracks...")
     ret_schema = subprocess.run(["python3", "scripts/generate_schema_sql.py"], cwd=ROOT_DIR)
     if ret_schema.returncode != 0:
         print("Schema generation failed!")
@@ -24,12 +64,13 @@ def run_build():
     print("Build succeeded.")
 
 def create_cloudflare_fullstack_zip():
-    print("Packaging Complete Cloudflare Full-Stack Package (Assets + Functions + D1 Schema + Bindings)...")
+    print("Packaging Compact Cloudflare Full-Stack Package (<35 files for GitHub & Cloudflare)...")
     zip_path = os.path.join(PUBLIC_DIR, 'fallen75france-cloudflare-pages.zip')
     
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
-        # 1. Add dist/ files (Frontend static assets)
+        # 1. Add dist/ files (Frontend static assets with embedded covers)
         for root, dirs, files in os.walk(DIST_DIR):
+            dirs[:] = [d for d in dirs if d not in {'covers', 'aistudio'}]
             for file in files:
                 if file.endswith('.zip') or file.endswith('.cjs') or file.endswith('.cjs.map'):
                     continue
@@ -52,7 +93,6 @@ def create_cloudflare_fullstack_zip():
             if os.path.exists(fpath):
                 zipf.write(fpath, arcname=fname)
     
-    # Also place a copy inside dist so it can be served
     dist_copy = os.path.join(DIST_DIR, 'fallen75france-cloudflare-pages.zip')
     if os.path.exists(DIST_DIR):
         with open(zip_path, 'rb') as f_in, open(dist_copy, 'wb') as f_out:
@@ -61,22 +101,24 @@ def create_cloudflare_fullstack_zip():
     print(f"Cloudflare Full-Stack ZIP created at: {zip_path} ({os.path.getsize(zip_path)} bytes)")
 
 def create_source_code_zip():
-    print("Packaging Full Source Code ZIP...")
+    print("Packaging Compact Source Code ZIP (<70 files for 1-click GitHub drag & drop)...")
     zip_path = os.path.join(PUBLIC_DIR, 'fallen75france-full-source.zip')
     
-    exclude_dirs = {'node_modules', '.git', 'dist', '.next', '.cache'}
-    exclude_extensions = {'.zip', '.log'}
+    exclude_dirs = {'node_modules', '.git', 'dist', '.next', '.cache', '.aistudio', 'uploads', 'covers', 'aistudio', 'scripts'}
+    exclude_extensions = {'.zip', '.log', '.lock'}
+    exclude_files = {'admin.html', 'storefront.html', 'fallback_140_tracks.json', 'fallback_140_tracks_seeded.json'}
     
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for root, dirs, files in os.walk(ROOT_DIR):
             dirs[:] = [d for d in dirs if d not in exclude_dirs]
             for file in files:
+                if file in exclude_files:
+                    continue
                 ext = os.path.splitext(file)[1]
                 if ext in exclude_extensions:
                     continue
                 full_path = os.path.join(root, file)
                 rel_path = os.path.relpath(full_path, ROOT_DIR)
-                # Don't include the target zip itself
                 if rel_path.startswith('public/fallen75france'):
                     continue
                 zipf.write(full_path, arcname=rel_path)
@@ -89,7 +131,13 @@ def create_source_code_zip():
     print(f"Source code ZIP created at: {zip_path} ({os.path.getsize(zip_path)} bytes)")
 
 if __name__ == '__main__':
-    run_build()
-    create_cloudflare_fullstack_zip()
-    create_source_code_zip()
+    if '--quick-zip-only' in sys.argv:
+        sync_uploads_and_db_to_static()
+        subprocess.run(["python3", "scripts/generate_schema_sql.py"], cwd=ROOT_DIR)
+        create_cloudflare_fullstack_zip()
+        create_source_code_zip()
+    else:
+        run_build()
+        create_cloudflare_fullstack_zip()
+        create_source_code_zip()
     print("All ZIP packages ready for Cloudflare deployment!")
