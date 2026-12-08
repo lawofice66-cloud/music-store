@@ -81,12 +81,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onResetData,
   onOpenStore,
 }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      return (
+        sessionStorage.getItem('fallen75_admin_auth') === 'true' ||
+        localStorage.getItem('fallen75_admin_auth') === 'true' ||
+        Boolean(sessionStorage.getItem('fallen75_admin_token') || localStorage.getItem('fallen75_admin_token'))
+      );
+    } catch {
+      return false;
+    }
+  });
   const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
   const [currentTab, setCurrentTab] = useState<AdminTab>('tracks');
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
+  const [isSavingTrack, setIsSavingTrack] = useState<boolean>(false);
 
   // Upload States for Cloudflare R2 / Permanent Server Storage
   const [isUploadingAudio, setIsUploadingAudio] = useState(false);
@@ -119,16 +130,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     featured: false,
   });
 
-  // Automatically scroll the active track editor form smoothly into view whenever opened or switched
-  useEffect(() => {
-    if (isEditingTrack && editFormRef.current) {
-      const timer = setTimeout(() => {
-        editFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
-      return () => clearTimeout(timer);
-    }
-  }, [isEditingTrack, editingTrackId, editNonce]);
-
   // Local copy of Payment Config for editing
   const [editablePaymentConfig, setEditablePaymentConfig] = useState<PaymentConfig>(paymentConfig);
 
@@ -153,7 +154,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setIsAuthenticated(true);
       sessionStorage.setItem('fallen75_admin_auth', 'true');
       localStorage.setItem('fallen75_admin_auth', 'true');
-      triggerSuccessMessage('✓ Administrator signed in successfully.');
+      triggerSuccessMessage('✓ Mode Édition connecté.');
     } else {
       setAuthError(result.error || 'Incorrect password. Default password is FALLEN2026AA.');
     }
@@ -168,11 +169,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     removeAdminToken();
     setIsAuthenticated(false);
     sessionStorage.removeItem('fallen75_admin_auth');
+    localStorage.removeItem('fallen75_admin_auth');
   };
 
   const triggerSuccessMessage = (msg: string) => {
     setSaveSuccessMsg(msg);
-    setTimeout(() => setSaveSuccessMsg(null), 4500);
+    setTimeout(() => setSaveSuccessMsg(null), 5000);
   };
 
   // Track Management
@@ -181,20 +183,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setEditNonce((n) => n + 1);
     setTrackForm({
       title: '',
-      description: '',
+      description: 'HQ Studio Master • 320kbps',
       status: 'released',
-      category: 'anglais',
+      category: 'francais',
       price: CREEM_CONFIG.products.releasedMp3.price,
       mp3Price: CREEM_CONFIG.products.releasedMp3.price,
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
       currency: '$',
       bpm: 140,
       key: 'D Minor',
-      tags: ['Trap', 'Dark'],
-      coverImage: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+      tags: ['Studio Master'],
+      coverImage: '',
       audioPreviewUrl: '',
       audioPreset: 'drill_dark',
-      downloadFileName: 'FALLEN75_NewBeat_Master_WAV.zip',
+      downloadFileName: 'FALLEN75_NewTrack_Master.zip',
       creemUrl: '',
       featured: false,
     });
@@ -209,9 +211,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     const latestTrack = tracks.find((t) => t.id === track.id) || track;
     setEditingTrackId(latestTrack.id);
     setEditNonce((n) => n + 1);
-    const numPrice = Number(latestTrack.price) || CREEM_CONFIG.products.releasedMp3.price;
+    const numPrice =
+      latestTrack.price !== undefined && !Number.isNaN(Number(latestTrack.price))
+        ? Number(latestTrack.price)
+        : CREEM_CONFIG.products.releasedMp3.price;
     const computedStatus: 'released' | 'unreleased' =
-      (latestTrack.status || '').toLowerCase() === 'unreleased' || numPrice >= CREEM_CONFIG.products.unreleasedWav.price
+      (latestTrack.status || '').toLowerCase() === 'unreleased'
+        ? 'unreleased'
+        : (latestTrack.status || '').toLowerCase() === 'released'
+        ? 'released'
+        : numPrice >= CREEM_CONFIG.products.unreleasedWav.price
         ? 'unreleased'
         : 'released';
     const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
@@ -229,12 +238,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       mp3Price:
         latestTrack.mp3Price !== undefined
           ? Number(latestTrack.mp3Price)
-          : computedStatus === 'unreleased'
-          ? CREEM_CONFIG.products.unreleasedWav.price
           : CREEM_CONFIG.products.releasedMp3.price,
-      wavPrice: latestTrack.wavPrice !== undefined ? Number(latestTrack.wavPrice) : CREEM_CONFIG.products.unreleasedWav.price,
+      wavPrice:
+        latestTrack.wavPrice !== undefined
+          ? Number(latestTrack.wavPrice)
+          : CREEM_CONFIG.products.unreleasedWav.price,
     });
-    setAudioStorageType(latestTrack.audioPreviewUrl?.startsWith('/api/media/') ? 'r2' : null);
+    setAudioStorageType(
+      latestTrack.audioPreviewUrl?.startsWith('https://') ||
+        latestTrack.audioPreviewUrl?.startsWith('/api/media/')
+        ? 'r2'
+        : null
+    );
     setUploadError(null);
     setIsUploadingAudio(false);
     setIsUploadingCover(false);
@@ -275,14 +290,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       }));
     }
     triggerSuccessMessage(
-      targetCase === 'unreleased'
-        ? `✓ "${track.title}" moved to UNRELEASED (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})!`
-        : `✓ "${track.title}" moved to RELEASED (${CREEM_CONFIG.products.releasedMp3.priceFormatted})!`
+      `✓ Enregistré ! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($2.45)' : 'Released ($1.00)'}`
     );
   };
 
-  const handleDeleteTrack = async (id: string) => {
-    await apiDeleteTrack(id);
+  const handleDeleteTrack = async (id: string, title?: string) => {
+    const targetTrack = tracks.find((t) => t.id === id);
+    const trackTitle = title || targetTrack?.title;
     const updated = tracks.filter((t) => t.id !== id);
     onUpdateTracks(updated);
     if (editingTrackId === id) {
@@ -290,89 +304,102 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setEditingTrackId(null);
     }
     setConfirmDeleteTrackId(null);
-    triggerSuccessMessage('✓ Track and media files permanently deleted from database and cloud storage.');
+    await apiDeleteTrack(id, trackTitle);
+    triggerSuccessMessage(`✓ Enregistré ! "${trackTitle || id}" supprimée définitivement.`);
   };
 
   const handleSaveTrackForm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trackForm.title?.trim()) {
-      setUploadError('Please enter a track title.');
+      setUploadError('Veuillez entrer le titre de la chanson.');
       return;
     }
 
-    const isEdit = !!editingTrackId;
-    const existingTrack = isEdit ? tracks.find((t) => t.id === editingTrackId) : undefined;
-    const numPrice = trackForm.price !== undefined ? Number(trackForm.price) : CREEM_CONFIG.products.releasedMp3.price;
-    const targetStatus: 'released' | 'unreleased' =
-      numPrice >= CREEM_CONFIG.products.unreleasedWav.price ? 'unreleased' : 'released';
-    const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
-    const targetCategory =
-      trackForm.category && validCategories.includes(trackForm.category)
-        ? trackForm.category
-        : 'anglais';
+    setIsSavingTrack(true);
+    setUploadError(null);
 
-    const cleanFormCover =
-      trackForm.coverImage && !trackForm.coverImage.startsWith('blob:')
-        ? trackForm.coverImage
-        : existingTrack?.coverImage && !existingTrack.coverImage.startsWith('blob:')
-        ? existingTrack.coverImage
-        : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
+    try {
+      const isEdit = !!editingTrackId;
+      const existingTrack = isEdit ? tracks.find((t) => t.id === editingTrackId) : undefined;
+      const parsedPrice = Number(trackForm.price);
+      const numPrice =
+        !Number.isNaN(parsedPrice) && parsedPrice > 0
+          ? parsedPrice
+          : CREEM_CONFIG.products.releasedMp3.price;
+      const targetStatus: 'released' | 'unreleased' =
+        trackForm.status === 'unreleased'
+          ? 'unreleased'
+          : trackForm.status === 'released'
+          ? 'released'
+          : numPrice >= CREEM_CONFIG.products.unreleasedWav.price
+          ? 'unreleased'
+          : 'released';
+      const validCategories = ['francais', 'anglais', 'instrumentale', 'accapella'];
+      const targetCategory =
+        trackForm.category && validCategories.includes(trackForm.category)
+          ? trackForm.category
+          : 'anglais';
 
-    const trackToSave: Track = {
-      ...(existingTrack || {}),
-      id: editingTrackId || `track-${Date.now()}`,
-      title: trackForm.title || 'New Beat',
-      description: trackForm.description || '',
-      status: targetStatus,
-      category: targetCategory,
-      price: numPrice,
-      mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-      wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-      currency: trackForm.currency || '$',
-      bpm: Number(trackForm.bpm) || 140,
-      key: trackForm.key || 'D Minor',
-      tags: Array.isArray(trackForm.tags) ? trackForm.tags : ['Beat', 'Trap'],
-      coverImage: cleanFormCover,
-      audioPreviewUrl: trackForm.audioPreviewUrl || existingTrack?.audioPreviewUrl || '',
-      audioPreset: trackForm.audioPreset || 'drill_dark',
-      downloadFileName: trackForm.downloadFileName || `${trackForm.title?.replace(/\s+/g, '_')}_Master.zip`,
-      creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
-      creemLabel: targetStatus === 'unreleased' ? 'WAV License' : 'MP3 License',
-      featured: !!trackForm.featured,
-      likes: existingTrack?.likes ?? 0,
-      plays: existingTrack?.plays ?? 0,
-      adminModified: true,
-    };
+      const cleanFormCover =
+        trackForm.coverImage && !trackForm.coverImage.startsWith('blob:')
+          ? trackForm.coverImage.trim()
+          : existingTrack?.coverImage && !existingTrack.coverImage.startsWith('blob:')
+          ? existingTrack.coverImage
+          : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
 
-    const result = await apiSaveTrack(trackToSave, isEdit);
-    const finalTrack = result.success && result.track ? result.track : trackToSave;
+      const cleanFormAudio =
+        trackForm.audioPreviewUrl && !trackForm.audioPreviewUrl.startsWith('blob:')
+          ? trackForm.audioPreviewUrl.trim()
+          : existingTrack?.audioPreviewUrl && !existingTrack.audioPreviewUrl.startsWith('blob:')
+          ? existingTrack.audioPreviewUrl
+          : '';
 
-    if (isEdit) {
-      const updated = tracks.map((t) => (t.id === editingTrackId ? finalTrack : t));
-      onUpdateTracks(updated);
-      triggerSuccessMessage(
-        `✓ Track "${finalTrack.title}" saved in ${
-          finalTrack.status === 'unreleased'
-            ? `UNRELEASED (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`
-            : `RELEASED (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`
-        }!`
-      );
-    } else {
-      onUpdateTracks([finalTrack, ...tracks]);
-      triggerSuccessMessage(
-        `✓ New track "${finalTrack.title}" added to ${
-          finalTrack.status === 'unreleased'
-            ? `UNRELEASED (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`
-            : `RELEASED (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`
-        }!`
-      );
+      const trackToSave: Track = {
+        ...(existingTrack || {}),
+        id: editingTrackId || `track_${Date.now()}`,
+        title: trackForm.title.trim(),
+        description: trackForm.description || 'HQ Studio Master • 320kbps',
+        status: targetStatus,
+        category: targetCategory,
+        price: numPrice,
+        mp3Price: CREEM_CONFIG.products.releasedMp3.price,
+        wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
+        currency: trackForm.currency || '$',
+        bpm: Number(trackForm.bpm) || 140,
+        key: trackForm.key || 'D Minor',
+        tags: Array.isArray(trackForm.tags) && trackForm.tags.length > 0 ? trackForm.tags : ['Studio Master'],
+        coverImage: cleanFormCover,
+        audioPreviewUrl: cleanFormAudio,
+        audioPreset: trackForm.audioPreset || 'drill_dark',
+        downloadFileName:
+          trackForm.downloadFileName || `${trackForm.title.trim().replace(/\s+/g, '_')}_Master.zip`,
+        creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
+        creemLabel: targetStatus === 'unreleased' ? 'WAV License' : 'MP3 License',
+        featured: !!trackForm.featured,
+        likes: existingTrack?.likes ?? 42,
+        plays: existingTrack?.plays ?? 750,
+        adminModified: true,
+      };
+
+      const result = await apiSaveTrack(trackToSave, isEdit);
+      const finalTrack = result.track ? result.track : trackToSave;
+
+      if (isEdit) {
+        const updated = tracks.map((t) => (t.id === editingTrackId ? finalTrack : t));
+        onUpdateTracks(updated);
+      } else {
+        onUpdateTracks([finalTrack, ...tracks.filter((t) => t.id !== finalTrack.id)]);
+      }
+
+      triggerSuccessMessage(`✓ Enregistré ! "${finalTrack.title}" sauvegardée ($${finalTrack.price.toFixed(2)}).`);
+      setIsEditingTrack(false);
+      setEditingTrackId(null);
+    } finally {
+      setIsSavingTrack(false);
     }
-
-    setIsEditingTrack(false);
-    setEditingTrackId(null);
   };
 
-  // Helper to compress an uploaded image file into a self-contained JPEG data URL
+  // Helper to compress an uploaded image file into a self-contained JPEG data URL fallback
   const fileToCompressedDataUrl = (file: File, maxDim = 500, quality = 0.8): Promise<string> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -401,7 +428,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     });
   };
 
-  // Image Upload helper -> Sends directly to permanent storage (Cloudflare R2 / Server + inline base64 persistence)
+  // Image Upload helper -> Sends directly to permanent storage (Cloudflare R2 public URL or /api/media/:key)
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -421,14 +448,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         !result.url.startsWith('blob:') &&
         (result.url.startsWith('https://') ||
           result.url.startsWith('/api/media/') ||
-          result.url.startsWith('/covers/') ||
-          result.url.startsWith('data:image/'))
+          result.url.startsWith('/covers/'))
           ? result.url
           : '';
-      const permanentCoverUrl =
-        result.storage === 'r2' && validServerUrl.startsWith('https://')
-          ? validServerUrl
-          : inlineDataUrl || validServerUrl;
+      // Prefer real R2 public URL (https://pub-...) or server /api/media/:key URL over inline base64
+      const permanentCoverUrl = validServerUrl || inlineDataUrl || (result.url && !result.url.startsWith('blob:') ? result.url : '');
 
       if (permanentCoverUrl) {
         setTrackForm((prev) => ({
@@ -440,20 +464,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           if (existingTrack) {
             const updatedTrack: Track = {
               ...existingTrack,
+              ...trackForm,
+              id: editingTrackId,
               coverImage: permanentCoverUrl,
               adminModified: true,
             };
             const saveRes = await apiSaveTrack(updatedTrack, true);
-            const finalTrack = saveRes.success && saveRes.track ? saveRes.track : updatedTrack;
+            const finalTrack = saveRes.track ? saveRes.track : updatedTrack;
             onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
           }
         }
-        triggerSuccessMessage('✓ Cover artwork uploaded and saved permanently!');
+        triggerSuccessMessage('✓ Enregistré ! Pochette R2 chargée et sauvegardée.');
       } else {
-        setUploadError(result.error || 'Error uploading cover artwork.');
+        setUploadError(result.error || 'Erreur lors du chargement de la pochette.');
       }
     } catch (err: any) {
-      setUploadError(err.message || 'Failed to upload image.');
+      setUploadError(err.message || 'Erreur lors du chargement de la pochette.');
     } finally {
       setIsUploadingCover(false);
     }
@@ -470,7 +496,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
     try {
       const result = await apiUploadMedia(file, (p) => setAudioUploadProgress(p));
-      if (result.success && result.url) {
+      if (result.success && result.url && !result.url.startsWith('blob:')) {
         setTrackForm((prev) => ({
           ...prev,
           audioPreviewUrl: result.url,
@@ -482,25 +508,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           if (existingTrack) {
             const updatedTrack: Track = {
               ...existingTrack,
+              ...trackForm,
+              id: editingTrackId,
               audioPreviewUrl: result.url,
               downloadFileName: file.name,
               adminModified: true,
             };
             const saveRes = await apiSaveTrack(updatedTrack, true);
-            const finalTrack = saveRes.success && saveRes.track ? saveRes.track : updatedTrack;
+            const finalTrack = saveRes.track ? saveRes.track : updatedTrack;
             onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
           }
         }
-        triggerSuccessMessage(
-          result.storage === 'r2'
-            ? `✓ Audio file "${file.name}" permanently stored on Cloudflare R2!`
-            : `✓ Audio file "${file.name}" permanently stored on server!`
-        );
+        triggerSuccessMessage(`✓ Enregistré ! Fichier MP3 "${file.name}" chargé et sauvegardé.`);
       } else {
-        setUploadError(result.error || 'Error uploading audio file.');
+        setUploadError(result.error || 'Erreur lors du chargement du fichier MP3.');
       }
     } catch (err: any) {
-      setUploadError(err.message || 'Failed to upload audio file.');
+      setUploadError(err.message || 'Erreur lors du chargement du fichier MP3.');
     } finally {
       setIsUploadingAudio(false);
     }
@@ -756,8 +780,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
       {/* Floating Success Toast */}
       {saveSuccessMsg && (
-        <div className="fixed top-20 right-4 z-50 rounded-xl bg-emerald-500/95 px-4 py-3 text-sm font-bold text-black shadow-2xl backdrop-blur-md animate-fade-in border border-emerald-400">
-          {saveSuccessMsg}
+        <div
+          id="admin-save-toast"
+          className="fixed top-20 right-4 z-[70] flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-black text-black shadow-2xl border-2 border-white/40"
+        >
+          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <span>{saveSuccessMsg}</span>
         </div>
       )}
 
@@ -768,28 +796,38 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white">Tracks & Beats Management</h2>
+                <h2 className="text-xl font-bold text-white">Mode Édition — Catalogue ({tracks.length} chansons)</h2>
                 <p className="text-xs text-neutral-400">
-                  Add, edit, or remove your instrumentals. Changes are immediately visible on the public storefront.
+                  Ajoutez un track, modifiez une chanson en 1 clic sur « Éditer », ou supprimez définitivement une chanson. Tout est sauvegardé de façon permanente.
                 </p>
               </div>
 
-              <button
-                id="add-new-track-btn"
-                onClick={handleOpenAddTrack}
-                className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-black hover:bg-amber-400 active:scale-95 transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Add New Track</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="/fallen75-cloudflare-full-deploy.zip"
+                  download="fallen75-cloudflare-full-deploy.zip"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all"
+                  title="Exporter le ZIP complet du site mis à jour"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Exporter ZIP du site</span>
+                </a>
+                <button
+                  type="button"
+                  id="add-new-track-btn"
+                  onClick={handleOpenAddTrack}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-black text-black hover:bg-amber-400 active:scale-95 transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>+ Ajouter un Nouveau Track</span>
+                </button>
+              </div>
             </div>
 
-            {/* Track Modal / Inline Editor & Track List */}
+            {/* Track Modal Editor & Track List */}
             {(() => {
               const visibleAdminTracks = tracks.filter((track) => {
-                const isUnreleased =
-                  (track.status || '').toLowerCase() === 'unreleased' ||
-                  Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
+                const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
                 if (adminTrackFilter === 'unreleased' && !isUnreleased) return false;
                 if (adminTrackFilter === 'released' && isUnreleased) return false;
                 if (adminTrackSearch.trim()) {
@@ -803,97 +841,52 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 return true;
               });
 
-              const currentEditIndex = editingTrackId
-                ? tracks.findIndex((t) => t.id === editingTrackId)
-                : -1;
-
-              const renderTrackEditor = () => (
+              const renderTrackEditorModal = () => (
                 <div
-                  ref={editFormRef}
-                  key={`${editingTrackId || 'new'}-${editNonce}`}
-                  id="admin-track-editor-panel"
-                  className="rounded-2xl border-2 border-amber-500/80 bg-[#12141f] p-5 sm:p-6 shadow-2xl shadow-amber-500/10 ring-4 ring-amber-500/15 transition-all"
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
+                  onClick={(e) => {
+                    if (e.target === e.currentTarget) {
+                      setIsEditingTrack(false);
+                      setEditingTrackId(null);
+                    }
+                  }}
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-neutral-800 pb-4 mb-4">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {trackForm.coverImage && (
-                        <img
-                          src={trackForm.coverImage}
-                          alt={trackForm.title || 'Track'}
-                          className="h-12 w-12 rounded-xl object-cover border border-amber-500/50 shrink-0"
-                        />
-                      )}
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">
-                            {editingTrackId ? 'EDIT MODE' : 'NEW TRACK'}
-                          </span>
-                          <h3 className="text-base sm:text-lg font-black text-white truncate">
-                            {editingTrackId ? `Editing: ${trackForm.title || 'Untitled'}` : 'Add New Track'}
-                          </h3>
+                  <div
+                    ref={editFormRef}
+                    key={`${editingTrackId || 'new'}-${editNonce}`}
+                    id="admin-track-editor-panel"
+                    className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border-2 border-amber-500 bg-[#12141f] p-5 sm:p-6 shadow-2xl ring-4 ring-amber-500/20"
+                  >
+                    {/* Modal Header */}
+                    <div className="flex items-center justify-between gap-3 border-b border-neutral-800 pb-4 mb-5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {trackForm.coverImage ? (
+                          <img
+                            src={trackForm.coverImage}
+                            alt={trackForm.title || 'Track'}
+                            className="h-14 w-14 rounded-xl object-cover border border-amber-500/50 shrink-0"
+                          />
+                        ) : (
+                          <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400 shrink-0">
+                            <Music className="h-6 w-6" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">
+                              {editingTrackId ? 'ÉDITION DE CHANSON' : 'NOUVELLE CHANSON'}
+                            </span>
+                            <h3 className="text-base sm:text-lg font-black text-white truncate">
+                              {editingTrackId ? trackForm.title || 'Sans titre' : 'Ajouter un nouveau track'}
+                            </h3>
+                          </div>
+                          <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
+                            {editingTrackId
+                              ? `ID: ${editingTrackId} • Modifiez les champs ci-dessous puis cliquez sur SAUVEGARDER.`
+                              : 'Remplissez les champs ci-dessous puis cliquez sur SAUVEGARDER.'}
+                          </p>
                         </div>
-                        <p className="text-[11px] text-neutral-400 mt-0.5">
-                          {editingTrackId
-                            ? `Track ID: ${editingTrackId} • Click "Edit" on any other song card or use the selector on the right to switch songs instantly.`
-                            : 'Fill in the details below to add a new beat to the catalog.'}
-                        </p>
                       </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      {/* Quick Track Switcher Dropdown */}
-                      <div className="flex items-center gap-1.5 bg-neutral-900 border border-neutral-700 rounded-xl px-2.5 py-1.5">
-                        <span className="text-[11px] font-semibold text-amber-400 whitespace-nowrap">
-                          Switch song:
-                        </span>
-                        <select
-                          value={editingTrackId || ''}
-                          onChange={(e) => {
-                            const nextId = e.target.value;
-                            if (!nextId) {
-                              handleOpenAddTrack();
-                              return;
-                            }
-                            const found = tracks.find((t) => t.id === nextId);
-                            if (found) handleOpenEditTrack(found);
-                          }}
-                          className="bg-neutral-900 text-white text-xs font-bold focus:outline-none max-w-[200px] sm:max-w-[260px] truncate cursor-pointer"
-                        >
-                          <option value="">+ Add New Track</option>
-                          {tracks.map((t, i) => (
-                            <option key={t.id} value={t.id}>
-                              #{i + 1} — {t.title} (${(Number(t.price) || 1).toFixed(2)})
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      {editingTrackId && tracks.length > 1 && (
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const prevIdx = (currentEditIndex - 1 + tracks.length) % tracks.length;
-                              handleOpenEditTrack(tracks[prevIdx]);
-                            }}
-                            title="Edit previous track"
-                            className="rounded-xl border border-neutral-700 bg-neutral-800 px-2.5 py-1.5 text-xs font-bold text-neutral-200 hover:bg-neutral-700 hover:text-white cursor-pointer"
-                          >
-                            ← Prev
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const nextIdx = (currentEditIndex + 1) % tracks.length;
-                              handleOpenEditTrack(tracks[nextIdx]);
-                            }}
-                            title="Edit next track"
-                            className="rounded-xl border border-neutral-700 bg-neutral-800 px-2.5 py-1.5 text-xs font-bold text-neutral-200 hover:bg-neutral-700 hover:text-white cursor-pointer"
-                          >
-                            Next →
-                          </button>
-                        </div>
-                      )}
 
                       <button
                         type="button"
@@ -901,537 +894,318 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           setIsEditingTrack(false);
                           setEditingTrackId(null);
                         }}
-                        className="rounded-xl border border-red-500/40 bg-red-500/15 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-500/25 hover:text-white transition-all cursor-pointer"
+                        className="rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300 hover:bg-red-500/25 hover:text-white transition-all cursor-pointer shrink-0"
                       >
-                        ✕ Close
+                        ✕ Fermer
                       </button>
                     </div>
-                  </div>
 
-                  <form onSubmit={handleSaveTrackForm} className="space-y-4">
-                  {/* Dynamic Status Indicator Banner */}
-                  <div
-                    className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all ${
-                      (trackForm.status || '').toLowerCase() === 'unreleased' || Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price
-                        ? 'bg-gradient-to-r from-emerald-950/70 to-emerald-900/30 border-emerald-500/50 text-emerald-200'
-                        : 'bg-gradient-to-r from-rose-950/70 to-rose-900/30 border-rose-500/50 text-rose-200'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black/40 text-xl border border-white/10">
-                        {(trackForm.status || '').toLowerCase() === 'unreleased' || Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price ? '🟢' : '🔴'}
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-extrabold uppercase tracking-wide text-white text-sm">
-                            {(trackForm.status || '').toLowerCase() === 'unreleased' || Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price
-                              ? 'UNRELEASED TRACK'
-                              : 'RELEASED TRACK'}
-                          </span>
-                          <span className="rounded-full bg-black/50 font-mono text-xs px-2.5 py-0.5 font-black border border-white/20 text-amber-300">
-                            ${(trackForm.price ?? CREEM_CONFIG.products.releasedMp3.price).toFixed(2)} USD
-                          </span>
+                    <form onSubmit={handleSaveTrackForm} className="space-y-4">
+                      {uploadError && (
+                        <div className="rounded-xl border border-red-500/40 bg-red-500/15 p-3 text-xs font-bold text-red-300 flex items-center gap-2">
+                          <AlertCircle className="h-4 w-4 shrink-0" />
+                          <span>{uploadError}</span>
                         </div>
-                        <p className="text-[11px] opacity-85 mt-0.5 leading-snug">
-                          {(trackForm.status || '').toLowerCase() === 'unreleased' || Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price
-                            ? CREEM_CONFIG.products.unreleasedWav.description
-                            : CREEM_CONFIG.products.releasedMp3.description}
-                        </p>
-                      </div>
-                    </div>
+                      )}
 
-                    <div className="flex items-center gap-1.5 self-start sm:self-auto shrink-0">
-                      <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-lg bg-black/50 border border-white/20 font-bold text-neutral-300">
-                        ⚡ Auto-Sync
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Manual Status Quick Selection */}
-                  <div>
-                    <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
-                      Track Status (Sets default Creem price to {CREEM_CONFIG.products.releasedMp3.priceFormatted} or {CREEM_CONFIG.products.unreleasedWav.priceFormatted})
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTrackForm({
-                            ...trackForm,
-                            status: 'released',
-                            price: CREEM_CONFIG.products.releasedMp3.price,
-                            mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-                            wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-                          });
-                        }}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          (trackForm.status || '').toLowerCase() !== 'unreleased' && Number(trackForm.price) < CREEM_CONFIG.products.unreleasedWav.price
-                            ? 'bg-rose-500/20 border-rose-400 text-rose-200 ring-2 ring-rose-400/40 shadow-lg'
-                            : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-extrabold text-xs flex items-center gap-1.5 text-white">
-                            <span>🔴</span> Released ({CREEM_CONFIG.products.releasedMp3.priceFormatted})
-                          </span>
-                          <span className="text-[10px] font-mono font-bold text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded">
-                            {CREEM_CONFIG.products.releasedMp3.priceFormatted}
-                          </span>
+                      {/* 1. TITRE & CATÉGORIE */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-white mb-1.5">
+                            1. Titre de la chanson <span className="text-amber-400">*</span>
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="Ex: Aux Caraïbes avec toi"
+                            value={trackForm.title || ''}
+                            onChange={(e) => setTrackForm({ ...trackForm, title: e.target.value })}
+                            className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none"
+                          />
                         </div>
-                        <p className="text-[11px] text-neutral-400">
-                          {CREEM_CONFIG.products.releasedMp3.description}
-                        </p>
-                      </button>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTrackForm({
-                            ...trackForm,
-                            status: 'unreleased',
-                            price: CREEM_CONFIG.products.unreleasedWav.price,
-                            mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-                            wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-                          });
-                        }}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          (trackForm.status || '').toLowerCase() === 'unreleased' || Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price
-                            ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 ring-2 ring-emerald-400/40 shadow-lg'
-                            : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-extrabold text-xs flex items-center gap-1.5 text-white">
-                            <span>🟢</span> Unreleased ({CREEM_CONFIG.products.unreleasedWav.priceFormatted})
-                          </span>
-                          <span className="text-[10px] font-mono font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded">
-                            {CREEM_CONFIG.products.unreleasedWav.priceFormatted}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-neutral-400">
-                          {CREEM_CONFIG.products.unreleasedWav.description}
-                        </p>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Track Title <span className="text-amber-400">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="e.g. 75 SHADOWS"
-                        value={trackForm.title || ''}
-                        onChange={(e) => setTrackForm({ ...trackForm, title: e.target.value })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <div>
-                        <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                          Price ($ USD) <span className="text-amber-400">*</span>
-                        </label>
-                        <input
-                          type="number"
-                          step="0.01"
-                          required
-                          min="0.1"
-                          value={trackForm.price ?? CREEM_CONFIG.products.releasedMp3.price}
-                          onChange={(e) => {
-                            const raw = e.target.value;
-                            const val = parseFloat(raw);
-                            if (isNaN(val)) {
-                              setTrackForm({ ...trackForm, price: 0 });
-                              return;
+                        <div>
+                          <label className="block text-xs font-bold text-white mb-1.5">
+                            2. Catégorie
+                          </label>
+                          <select
+                            value={
+                              trackForm.category &&
+                              ['francais', 'anglais', 'instrumentale', 'accapella'].includes(trackForm.category)
+                                ? trackForm.category
+                                : 'anglais'
                             }
-                            const autoStatus: 'released' | 'unreleased' =
-                              val >= CREEM_CONFIG.products.unreleasedWav.price ? 'unreleased' : 'released';
-                            setTrackForm({
-                              ...trackForm,
-                              price: val,
-                              mp3Price: CREEM_CONFIG.products.releasedMp3.price,
-                              status: autoStatus,
-                              wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
-                            });
-                          }}
-                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none font-mono font-bold"
-                        />
-                        <span className="text-[10px] text-neutral-400 block mt-0.5">
-                          {Number(trackForm.price) >= CREEM_CONFIG.products.unreleasedWav.price ? '→ Unreleased' : '→ Released'}
-                        </span>
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                          WAV Price <span className="text-amber-400">*</span>
-                        </label>
-                        <input
-                          type="number"
-                          step="0.01"
-                          required
-                          min="0.1"
-                          value={trackForm.wavPrice ?? CREEM_CONFIG.products.unreleasedWav.price}
-                          onChange={(e) => setTrackForm({ ...trackForm, wavPrice: parseFloat(e.target.value) })}
-                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                          Currency
-                        </label>
-                        <select
-                          value={trackForm.currency || '$'}
-                          onChange={(e) => setTrackForm({ ...trackForm, currency: e.target.value })}
-                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                        >
-                          <option value="$">$ (USD)</option>
-                          <option value="€">€ (EUR)</option>
-                          <option value="USDT">USDT</option>
-                        </select>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Category & Creem Checkout URL */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Category (Language / Type)
-                      </label>
-                      <select
-                        value={
-                          trackForm.category && ['francais', 'anglais', 'instrumentale', 'accapella'].includes(trackForm.category)
-                            ? trackForm.category
-                            : 'anglais'
-                        }
-                        onChange={(e) =>
-                          setTrackForm({
-                            ...trackForm,
-                            category: e.target.value as 'francais' | 'anglais' | 'instrumentale' | 'accapella',
-                          })
-                        }
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                      >
-                        <option value="anglais">Anglais</option>
-                        <option value="francais">Français</option>
-                        <option value="instrumentale">Instrumentale</option>
-                        <option value="accapella">Acapella</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Direct Creem Checkout Link (optional override)
-                      </label>
-                      <input
-                        type="url"
-                        placeholder="https://www.creem.io/payment/prod_..."
-                        value={trackForm.creemUrl || ''}
-                        onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none font-mono"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Tempo (BPM)
-                      </label>
-                      <input
-                        type="number"
-                        placeholder="e.g. 140"
-                        value={trackForm.bpm || 140}
-                        onChange={(e) => setTrackForm({ ...trackForm, bpm: parseInt(e.target.value) })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Key / Scale
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. D Minor, F# Minor"
-                        value={trackForm.key || ''}
-                        onChange={(e) => setTrackForm({ ...trackForm, key: e.target.value })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                        Tags (comma separated)
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="Trap, Drill, 808"
-                        value={Array.isArray(trackForm.tags) ? trackForm.tags.join(', ') : ''}
-                        onChange={(e) =>
-                          setTrackForm({
-                            ...trackForm,
-                            tags: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
-                          })
-                        }
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Description */}
-                  <div>
-                    <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                      Track Description
-                    </label>
-                    <textarea
-                      rows={2}
-                      placeholder="Describe mood, instruments, energy level..."
-                      value={trackForm.description || ''}
-                      onChange={(e) => setTrackForm({ ...trackForm, description: e.target.value })}
-                      className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none"
-                    />
-                  </div>
-
-                  {uploadError && (
-                    <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400 flex items-center gap-2">
-                      <AlertCircle className="h-4 w-4 shrink-0" />
-                      <span>{uploadError}</span>
-                    </div>
-                  )}
-
-                  {/* Cover Image */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label className="block text-xs font-semibold text-neutral-300">
-                          Cover Artwork
-                        </label>
-                        <span className="text-[10px] font-mono text-neutral-500">
-                          R2 / Permanent
-                        </span>
-                      </div>
-                      <input
-                        type="text"
-                        placeholder="https://... or upload below"
-                        value={trackForm.coverImage || ''}
-                        onChange={(e) => setTrackForm({ ...trackForm, coverImage: e.target.value })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none mb-2 font-mono"
-                      />
-
-                      {/* Upload Button & Progress */}
-                      {isUploadingCover ? (
-                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 space-y-1.5">
-                          <div className="flex items-center justify-between font-bold">
-                            <span className="flex items-center gap-1.5">
-                              <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-400" />
-                              Uploading to Cloudflare R2...
-                            </span>
-                            <span>{coverUploadProgress}%</span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-neutral-800 overflow-hidden">
-                            <div
-                              className="h-full bg-amber-400 transition-all duration-300"
-                              style={{ width: `${coverUploadProgress}%` }}
-                            />
-                          </div>
-                        </div>
-                      ) : (
-                        <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-neutral-700 bg-neutral-800/80 px-4 py-2.5 text-xs font-semibold text-amber-400 hover:bg-neutral-800 hover:text-amber-300 transition-all">
-                          <Upload className="h-4 w-4" />
-                          <span>Upload artwork to Cloudflare R2</span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleCoverUpload}
-                            className="hidden"
-                          />
-                        </label>
-                      )}
-                    </div>
-
-                    {trackForm.coverImage ? (
-                      <div className="flex items-center gap-3 bg-neutral-900/60 p-3 rounded-xl border border-neutral-800">
-                        <img
-                          src={trackForm.coverImage}
-                          alt="Preview"
-                          className="h-20 w-20 rounded-xl object-cover border border-neutral-700 shadow-md shrink-0"
-                        />
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-400">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            <span>Artwork configured</span>
-                          </div>
-                          <p className="text-[10px] text-neutral-400 truncate font-mono">
-                            {trackForm.coverImage}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => setTrackForm((p) => ({ ...p, coverImage: '' }))}
-                            className="text-[10px] text-red-400 hover:underline"
+                            onChange={(e) =>
+                              setTrackForm({
+                                ...trackForm,
+                                category: e.target.value as 'francais' | 'anglais' | 'instrumentale' | 'accapella',
+                              })
+                            }
+                            className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none cursor-pointer"
                           >
-                            Remove image
-                          </button>
+                            <option value="francais">🇫🇷 Français</option>
+                            <option value="anglais">🇬🇧 Anglais</option>
+                            <option value="instrumentale">🎹 Instrumentale</option>
+                            <option value="accapella">🎙️ Acapella</option>
+                          </select>
                         </div>
                       </div>
-                    ) : (
-                      <div className="h-20 rounded-xl border border-dashed border-neutral-800 flex items-center justify-center text-xs text-neutral-500">
-                        No image selected
-                      </div>
-                    )}
-                  </div>
 
-                  {/* Audio File / Synth Preset */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label className="block text-xs font-semibold text-neutral-300">
-                          Audio Preview File MP3 / WAV
-                        </label>
-                        <span className="rounded bg-amber-500/10 text-amber-400 text-[10px] font-bold px-2 py-0.5 border border-amber-500/20">
-                          Cloudflare R2 Permanent Storage
-                        </span>
-                      </div>
-                      <input
-                        type="text"
-                        placeholder="https://...mp3 or upload below"
-                        value={trackForm.audioPreviewUrl || ''}
-                        onChange={(e) => setTrackForm({ ...trackForm, audioPreviewUrl: e.target.value })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none mb-2 font-mono"
-                      />
-
-                      {/* Upload Button & Progress */}
-                      {isUploadingAudio ? (
-                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 space-y-1.5">
-                          <div className="flex items-center justify-between font-bold">
-                            <span className="flex items-center gap-1.5">
-                              <RefreshCw className="h-3.5 w-3.5 animate-spin text-amber-400" />
-                              Uploading MP3 file to Cloudflare R2...
-                            </span>
-                            <span>{audioUploadProgress}%</span>
-                          </div>
-                          <div className="h-1.5 w-full rounded-full bg-neutral-800 overflow-hidden">
-                            <div
-                              className="h-full bg-amber-400 transition-all duration-300"
-                              style={{ width: `${audioUploadProgress}%` }}
-                            />
-                          </div>
-                          <p className="text-[10px] text-neutral-400">
-                            The audio file is stored permanently and retained across restarts.
-                          </p>
-                        </div>
-                      ) : (
-                        <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all shadow-sm">
-                          <Upload className="h-4 w-4" />
-                          <span>Upload MP3 / WAV to Cloudflare R2</span>
-                          <input
-                            type="file"
-                            accept="audio/mp3,audio/wav,audio/mpeg,audio/*"
-                            onChange={handleAudioUpload}
-                            className="hidden"
-                          />
-                        </label>
-                      )}
-
-                      {trackForm.audioPreviewUrl && (
-                        <div className="mt-2 space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px] text-emerald-400 font-bold">
-                            <span className="flex items-center gap-1">
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              Permanent MP3 file registered
-                            </span>
+                      {/* 3. STATUT (RELEASED / UNRELEASED) & 4. PRIX ($1 / $2.45 / $20 / $49) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
+                        <div>
+                          <label className="block text-xs font-bold text-white mb-2">
+                            3. Statut (Released / Unreleased)
+                          </label>
+                          <div className="grid grid-cols-2 gap-2">
                             <button
                               type="button"
                               onClick={() =>
-                                setTrackForm((p) => ({
-                                  ...p,
-                                  audioPreviewUrl: '',
+                                setTrackForm((prev) => ({
+                                  ...prev,
+                                  status: 'released',
+                                  price:
+                                    prev.price === CREEM_CONFIG.products.unreleasedWav.price || !prev.price
+                                      ? CREEM_CONFIG.products.releasedMp3.price
+                                      : prev.price,
                                 }))
                               }
-                              className="text-[10px] text-red-400 hover:underline"
+                              className={`rounded-xl border px-3 py-2.5 text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                                (trackForm.status || '').toLowerCase() !== 'unreleased'
+                                  ? 'border-rose-400 bg-rose-500/25 text-white ring-2 ring-rose-400/40'
+                                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white'
+                              }`}
                             >
-                              Remove file
+                              <span>🔴</span>
+                              <span>Released (MP3)</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setTrackForm((prev) => ({
+                                  ...prev,
+                                  status: 'unreleased',
+                                  price:
+                                    prev.price === CREEM_CONFIG.products.releasedMp3.price || !prev.price
+                                      ? CREEM_CONFIG.products.unreleasedWav.price
+                                      : prev.price,
+                                }))
+                              }
+                              className={`rounded-xl border px-3 py-2.5 text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                                (trackForm.status || '').toLowerCase() === 'unreleased'
+                                  ? 'border-emerald-400 bg-emerald-500/25 text-white ring-2 ring-emerald-400/40'
+                                  : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white'
+                              }`}
+                            >
+                              <span>🟢</span>
+                              <span>Unreleased (WAV)</span>
                             </button>
                           </div>
-                          {/* Audio element preview */}
-                          <audio
-                            controls
-                            src={trackForm.audioPreviewUrl}
-                            className="w-full h-8 rounded-lg"
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-white mb-2">
+                            4. Prix ($ USD) — Choix rapide ou personnalisé
+                          </label>
+                          <div className="flex items-center gap-2 mb-2">
+                            {[
+                              { label: '$1.00', val: 1.0, status: 'released' as const },
+                              { label: '$2.45', val: 2.45, status: 'unreleased' as const },
+                              { label: '$20.00', val: 20.0 },
+                              { label: '$49.00', val: 49.0 },
+                            ].map((preset) => (
+                              <button
+                                key={preset.label}
+                                type="button"
+                                onClick={() =>
+                                  setTrackForm((prev) => ({
+                                    ...prev,
+                                    price: preset.val,
+                                    status: preset.status ? preset.status : prev.status || 'released',
+                                  }))
+                                }
+                                className={`flex-1 rounded-lg border py-1.5 text-xs font-mono font-black transition-all cursor-pointer ${
+                                  Number(trackForm.price) === preset.val
+                                    ? 'border-amber-400 bg-amber-500 text-black'
+                                    : 'border-neutral-700 bg-neutral-900 text-neutral-300 hover:border-amber-400/50'
+                                }`}
+                              >
+                                {preset.label}
+                              </button>
+                            ))}
+                          </div>
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            required
+                            value={trackForm.price ?? 1.0}
+                            onChange={(e) => {
+                              const val = parseFloat(e.target.value);
+                              setTrackForm((prev) => ({
+                                ...prev,
+                                price: Number.isNaN(val) ? 0 : val,
+                              }));
+                            }}
+                            className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none"
                           />
                         </div>
-                      )}
-                    </div>
+                      </div>
 
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
-                        Fallback Web Synthesizer Preset
-                      </label>
-                      <select
-                        value={trackForm.audioPreset || 'trap_808'}
-                        onChange={(e) => setTrackForm({ ...trackForm, audioPreset: e.target.value as any })}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
-                      >
-                        <option value="drill_dark">French Drill / 808 Glides (Dark & Aggressive)</option>
-                        <option value="trap_808">Modern Trap / Flute & Heavy Sub</option>
-                        <option value="cinematic_noir">Cinematic Noir / Brass Orchestra</option>
-                        <option value="ambient_dusk">Ambient Dusk / Vintage Rhodes</option>
-                        <option value="boombap_gritty">Boom Bap Bastille / Jazz Piano & Breakbeat</option>
-                      </select>
-                      <p className="mt-2 text-[11px] text-neutral-400 leading-relaxed">
-                        If no MP3 file is uploaded, the web player will generate this procedural soundscape. If an MP3 is uploaded, it takes full precedence.
-                      </p>
-                    </div>
-                  </div>
+                      {/* 5. LIEN CREEM */}
+                      <div className="rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
+                        <label className="block text-xs font-bold text-white mb-1.5">
+                          5. Lien de paiement Creem (URL Creem directe)
+                        </label>
+                        <input
+                          type="url"
+                          placeholder="https://www.creem.io/payment/prod_..."
+                          value={trackForm.creemUrl || ''}
+                          onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
+                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
+                        />
+                        <p className="text-[11px] text-neutral-400 mt-1">
+                          Collez le lien Creem officiel (ex: <code className="text-amber-300">https://www.creem.io/payment/prod_...</code>).
+                        </p>
+                      </div>
 
-                  {/* Master Download Package Name */}
-                  <div>
-                    <label className="block text-xs font-semibold text-neutral-300 mb-1">
-                      Delivered Package Filename (After Payment Confirmation)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Fallen75_75_SHADOWS_Master_WAV.zip"
-                      value={trackForm.downloadFileName || ''}
-                      onChange={(e) => setTrackForm({ ...trackForm, downloadFileName: e.target.value })}
-                      className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none font-mono"
-                    />
-                  </div>
+                      {/* 6. POCHETTE (LIEN R2 OU UPLOAD R2) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
+                        <div className="sm:col-span-2 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <label className="block text-xs font-bold text-white">
+                              6. Pochette (Lien public R2 ou Upload R2)
+                            </label>
+                            <span className="text-[10px] font-mono text-emerald-400">Permanent R2</span>
+                          </div>
+                          <input
+                            type="text"
+                            placeholder="https://pub-...r2.dev/covers/..."
+                            value={trackForm.coverImage || ''}
+                            onChange={(e) => setTrackForm({ ...trackForm, coverImage: e.target.value })}
+                            className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
+                          />
 
-                  {/* Submit buttons */}
-                  <div className="flex justify-end gap-3 pt-3 border-t border-neutral-800">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsEditingTrack(false);
-                        setEditingTrackId(null);
-                      }}
-                      className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-5 py-2 text-xs font-bold text-black hover:bg-amber-400 cursor-pointer"
-                    >
-                      <Save className="h-4 w-4" />
-                      <span>{editingTrackId ? 'Save Changes' : 'Create Track'}</span>
-                    </button>
+                          {isUploadingCover ? (
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
+                              <span className="flex items-center gap-2 font-bold">
+                                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                Chargement de la pochette vers R2...
+                              </span>
+                              <span>{coverUploadProgress}%</span>
+                            </div>
+                          ) : (
+                            <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
+                              <Upload className="h-4 w-4" />
+                              <span>Charger une image (Upload R2)</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                onChange={handleCoverUpload}
+                                className="hidden"
+                              />
+                            </label>
+                          )}
+                        </div>
+
+                        <div className="flex flex-col items-center justify-center">
+                          {trackForm.coverImage ? (
+                            <div className="text-center space-y-1">
+                              <img
+                                src={trackForm.coverImage}
+                                alt="Aperçu pochette"
+                                className="h-24 w-24 rounded-xl object-cover border border-amber-500/50 shadow-lg mx-auto"
+                              />
+                              <span className="block text-[10px] text-emerald-400 font-bold">✓ Pochette active</span>
+                            </div>
+                          ) : (
+                            <div className="h-24 w-24 rounded-xl border border-dashed border-neutral-700 flex items-center justify-center text-[11px] text-neutral-500">
+                              Aucune image
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* 7. FICHIER MP3 / AUDIO (LIEN R2 OU UPLOAD R2) */}
+                      <div className="rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <label className="block text-xs font-bold text-white">
+                            7. Audio MP3 / WAV (Lien public R2 ou Upload R2)
+                          </label>
+                          <span className="text-[10px] font-mono text-emerald-400">Permanent R2</span>
+                        </div>
+                        <input
+                          type="text"
+                          placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/..."
+                          value={trackForm.audioPreviewUrl || ''}
+                          onChange={(e) => setTrackForm({ ...trackForm, audioPreviewUrl: e.target.value })}
+                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
+                        />
+
+                        {isUploadingAudio ? (
+                          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
+                            <span className="flex items-center gap-2 font-bold">
+                              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                              Chargement du MP3 vers R2...
+                            </span>
+                            <span>{audioUploadProgress}%</span>
+                          </div>
+                        ) : (
+                          <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
+                            <Upload className="h-4 w-4" />
+                            <span>Charger un fichier MP3 / WAV (Upload R2)</span>
+                            <input
+                              type="file"
+                              accept="audio/mp3,audio/wav,audio/mpeg,audio/*"
+                              onChange={handleAudioUpload}
+                              className="hidden"
+                            />
+                          </label>
+                        )}
+
+                        {trackForm.audioPreviewUrl && (
+                          <div className="pt-1">
+                            <audio
+                              controls
+                              src={trackForm.audioPreviewUrl}
+                              className="w-full h-8 rounded-lg"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* SINGLE MAIN SAVE BUTTON */}
+                      <div className="flex items-center justify-between gap-3 pt-4 border-t border-neutral-800">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsEditingTrack(false);
+                            setEditingTrackId(null);
+                          }}
+                          className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-3 text-xs font-bold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
+                        >
+                          Annuler
+                        </button>
+
+                        <button
+                          type="submit"
+                          id="save-track-submit-btn"
+                          disabled={isSavingTrack}
+                          className="flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 py-3 text-sm font-black text-black hover:bg-emerald-400 active:scale-95 transition-all shadow-lg shadow-emerald-500/25 cursor-pointer disabled:opacity-50"
+                        >
+                          <Save className="h-4 w-4" />
+                          <span>{isSavingTrack ? 'Enregistrement...' : 'SAUVEGARDER'}</span>
+                        </button>
+                      </div>
+                    </form>
                   </div>
-                </form>
-              </div>
+                </div>
               );
-
-              const shouldRenderEditorAtTop =
-                isEditingTrack &&
-                (!editingTrackId || !visibleAdminTracks.some((t) => t.id === editingTrackId));
 
               return (
                 <>
-                  {shouldRenderEditorAtTop && renderTrackEditor()}
+                  {isEditingTrack && renderTrackEditorModal()}
 
                   {/* Track Filter Tabs & Search Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0b12] p-4 rounded-2xl border border-neutral-800">
@@ -1445,7 +1219,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
                         }`}
                       >
-                        All Tracks ({tracks.length})
+                        Toutes ({tracks.length})
                       </button>
                       <button
                         type="button"
@@ -1457,7 +1231,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         }`}
                       >
                         <span>🟢</span>
-                        <span>Unreleased ({CREEM_CONFIG.products.unreleasedWav.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased' || Number(t.price) >= CREEM_CONFIG.products.unreleasedWav.price).length})</span>
+                        <span>
+                          Unreleased ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased').length})
+                        </span>
                       </button>
                       <button
                         type="button"
@@ -1469,17 +1245,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         }`}
                       >
                         <span>🔴</span>
-                        <span>Released ({CREEM_CONFIG.products.releasedMp3.priceFormatted}) ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased' && Number(t.price) < CREEM_CONFIG.products.unreleasedWav.price).length})</span>
+                        <span>
+                          Released ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased').length})
+                        </span>
                       </button>
                     </div>
 
-                    <div className="w-full sm:w-64">
+                    <div className="w-full sm:w-72">
                       <input
                         type="text"
-                        placeholder="Search a track..."
+                        placeholder="Rechercher une chanson..."
                         value={adminTrackSearch}
                         onChange={(e) => setAdminTrackSearch(e.target.value)}
-                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-xs text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1487,158 +1265,104 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   {/* List of existing tracks in admin */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {visibleAdminTracks.map((track) => {
-                      const isUnreleased =
-                        (track.status || '').toLowerCase() === 'unreleased' ||
-                        Number(track.price) >= CREEM_CONFIG.products.unreleasedWav.price;
+                      const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
                       const isBeingEdited = isEditingTrack && editingTrackId === track.id;
 
                       return (
-                        <React.Fragment key={track.id}>
-                          <div
-                            id={`admin-track-card-${track.id}`}
-                            className={`flex flex-col justify-between rounded-2xl border p-4 transition-all ${
-                              isBeingEdited
-                                ? 'border-amber-400 bg-[#1a1812] ring-2 ring-amber-400/60 shadow-xl shadow-amber-500/10'
-                                : isUnreleased
-                                ? 'border-emerald-500/30 bg-[#0c1318] hover:border-emerald-500/60'
-                                : 'border-rose-500/20 bg-[#120f14] hover:border-rose-500/50'
-                            }`}
-                          >
-                            <div>
-                              {/* Status Badge Header */}
-                              <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/5">
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span
-                                    className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                                      isUnreleased
-                                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                        : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                                    }`}
-                                  >
-                                    <span>{isUnreleased ? '🟢' : '🔴'}</span>
-                                    <span>{isUnreleased ? 'UNRELEASED' : 'RELEASED'}</span>
-                                  </span>
-
-                                  {isBeingEdited && (
-                                    <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-black">
-                                      ✏️ EDITING
-                                    </span>
-                                  )}
-                                </div>
-
-                                <span className="font-mono font-black text-amber-300 text-sm">
-                                  ${(Number(track.price) || CREEM_CONFIG.products.releasedMp3.price).toFixed(2)} {track.currency || '$'}
+                        <div
+                          key={track.id}
+                          id={`admin-track-card-${track.id}`}
+                          className={`flex flex-col justify-between rounded-2xl border p-4 transition-all ${
+                            isBeingEdited
+                              ? 'border-amber-400 bg-[#1a1812] ring-2 ring-amber-400/60 shadow-xl shadow-amber-500/10'
+                              : isUnreleased
+                              ? 'border-emerald-500/30 bg-[#0c1318] hover:border-emerald-500/60'
+                              : 'border-rose-500/20 bg-[#120f14] hover:border-rose-500/50'
+                          }`}
+                        >
+                          <div>
+                            {/* Status Badge Header */}
+                            <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/5">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span
+                                  className={`inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                                    isUnreleased
+                                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                      : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                                  }`}
+                                >
+                                  <span>{isUnreleased ? '🟢' : '🔴'}</span>
+                                  <span>{isUnreleased ? 'UNRELEASED' : 'RELEASED'}</span>
                                 </span>
                               </div>
 
-                              <div className="flex gap-3">
-                                <img
-                                  src={track.coverImage}
-                                  alt={track.title}
-                                  className="h-16 w-16 rounded-xl object-cover border border-neutral-700 shrink-0"
-                                />
-                                <div className="min-w-0 flex-1">
-                                  <h4 className="font-bold text-white truncate text-sm">
-                                    {track.title}
-                                  </h4>
-                                  <p className="text-xs text-neutral-400 mt-1 line-clamp-1">
-                                    {track.bpm} BPM • {track.key}
-                                  </p>
-                                  <p className="text-[11px] text-neutral-500 line-clamp-2 mt-1">
-                                    {track.description ||
-                                      (isUnreleased
-                                        ? `Unreleased 24-bit WAV (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`
-                                        : `Released MP3 (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`)}
-                                  </p>
-                                </div>
-                              </div>
+                              <span className="font-mono font-black text-amber-300 text-sm">
+                                ${(Number(track.price) || CREEM_CONFIG.products.releasedMp3.price).toFixed(2)} {track.currency || '$'}
+                              </span>
                             </div>
 
-                            <div className="mt-4 flex flex-col gap-2 border-t border-neutral-800/80 pt-3">
-                              <div className="flex items-center justify-between text-[10px] text-neutral-500">
-                                <span className="font-mono truncate max-w-[140px]">ID: {track.id}</span>
-                                <span className="text-neutral-400">
-                                  MP3 {CREEM_CONFIG.products.releasedMp3.priceFormatted} / WAV {CREEM_CONFIG.products.unreleasedWav.priceFormatted}
-                                </span>
-                              </div>
-
-                              <div className="flex items-center justify-between gap-1.5 pt-1">
-                                {isUnreleased ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleQuickSwitchCase(track, 'released')}
-                                    title={`Move to Released (${CREEM_CONFIG.products.releasedMp3.priceFormatted})`}
-                                    className="flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-1 text-[11px] font-bold text-rose-300 hover:bg-rose-500/25 transition-all cursor-pointer"
-                                  >
-                                    <span>🔴</span>
-                                    <span>Set {CREEM_CONFIG.products.releasedMp3.priceFormatted}</span>
-                                  </button>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    onClick={() => handleQuickSwitchCase(track, 'unreleased')}
-                                    title={`Move to Unreleased (${CREEM_CONFIG.products.unreleasedWav.priceFormatted})`}
-                                    className="flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all cursor-pointer"
-                                  >
-                                    <span>🟢</span>
-                                    <span>Set {CREEM_CONFIG.products.unreleasedWav.priceFormatted}</span>
-                                  </button>
-                                )}
-
-                                <div className="flex items-center gap-1.5">
-                                  <button
-                                    type="button"
-                                    id={`edit-track-btn-${track.id}`}
-                                    onClick={() => handleOpenEditTrack(track)}
-                                    className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition-all cursor-pointer ${
-                                      isBeingEdited
-                                        ? 'border-amber-400 bg-amber-500 text-black shadow-md'
-                                        : 'border-neutral-700 bg-neutral-800 text-neutral-200 hover:text-white hover:bg-amber-500 hover:text-black hover:border-amber-400'
-                                    }`}
-                                  >
-                                    <Edit2 className="h-3 w-3" />
-                                    <span>{isBeingEdited ? 'Editing' : 'Edit'}</span>
-                                  </button>
-
-                                  {confirmDeleteTrackId === track.id ? (
-                                    <div className="flex items-center gap-1">
-                                      <button
-                                        type="button"
-                                        onClick={() => handleDeleteTrack(track.id)}
-                                        className="rounded-lg bg-red-600 px-2 py-1 text-[11px] font-bold text-white hover:bg-red-500 cursor-pointer"
-                                      >
-                                        Confirm
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => setConfirmDeleteTrackId(null)}
-                                        className="rounded-lg bg-neutral-800 px-2 py-1 text-[11px] font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
-                                      >
-                                        No
-                                      </button>
-                                    </div>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() => setConfirmDeleteTrackId(track.id)}
-                                      className="flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
-                                    >
-                                      <Trash2 className="h-3 w-3" />
-                                      <span>Delete</span>
-                                    </button>
-                                  )}
-                                </div>
+                            <div className="flex gap-3">
+                              <img
+                                src={track.coverImage}
+                                alt={track.title}
+                                className="h-16 w-16 rounded-xl object-cover border border-neutral-700 shrink-0"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <h4 className="font-bold text-white truncate text-sm">
+                                  {track.title}
+                                </h4>
+                                <p className="text-xs text-neutral-400 mt-1 truncate">
+                                  Catégorie: {track.category || 'anglais'}
+                                </p>
+                                <p className="text-[11px] text-emerald-400/90 truncate mt-1 font-mono">
+                                  {track.creemUrl ? '✓ Lien Creem actif' : '⏳ Sans lien Creem'}
+                                </p>
                               </div>
                             </div>
                           </div>
 
-                          {/* Render the full Track Editor directly below the track card being edited */}
-                          {isBeingEdited && (
-                            <div className="col-span-1 md:col-span-2 lg:col-span-3">
-                              {renderTrackEditor()}
+                          <div className="mt-4 flex flex-col gap-2 border-t border-neutral-800/80 pt-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <button
+                                type="button"
+                                id={`edit-track-btn-${track.id}`}
+                                onClick={() => handleOpenEditTrack(track)}
+                                className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-500 px-3 py-2 text-xs font-black text-black hover:bg-amber-400 transition-all cursor-pointer shadow-sm"
+                              >
+                                <Edit2 className="h-3.5 w-3.5" />
+                                <span>Éditer</span>
+                              </button>
+
+                              {confirmDeleteTrackId === track.id ? (
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteTrack(track.id, track.title)}
+                                    className="rounded-xl bg-red-600 px-3 py-2 text-xs font-black text-white hover:bg-red-500 cursor-pointer"
+                                  >
+                                    Confirmer
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteTrackId(null)}
+                                    className="rounded-xl bg-neutral-800 px-2.5 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
+                                  >
+                                    Non
+                                  </button>
+                                </div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteTrackId(track.id)}
+                                  className="flex items-center gap-1 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                  <span>Supprimer</span>
+                                </button>
+                              )}
                             </div>
-                          )}
-                        </React.Fragment>
+                          </div>
+                        </div>
                       );
                     })}
                   </div>

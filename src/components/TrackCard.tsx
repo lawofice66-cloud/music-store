@@ -1,11 +1,12 @@
 import React from 'react';
-import { Play, Pause, ShoppingCart, Disc, Sparkles, Heart, Headphones, ExternalLink, FileText, Clock } from 'lucide-react';
+import { Play, Pause, ShoppingCart, Disc, Sparkles, Heart, Headphones, ExternalLink, FileText, Clock, Loader2 } from 'lucide-react';
 import { Track } from '../types';
 import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
 
 interface TrackCardProps {
   track: Track;
   isPlaying: boolean;
+  isLoading?: boolean;
   currentTime: number;
   duration: number;
   isLiked?: boolean;
@@ -19,6 +20,7 @@ interface TrackCardProps {
 export const TrackCard: React.FC<TrackCardProps> = ({
   track,
   isPlaying,
+  isLoading = false,
   currentTime,
   duration,
   isLiked = false,
@@ -133,12 +135,14 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           >
             <div
               className={`flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition-transform hover:scale-110 active:scale-95 ${
-                isPlaying
+                isPlaying || isLoading
                   ? 'bg-amber-500 text-black ring-4 ring-amber-500/40'
                   : 'bg-white/90 text-black hover:bg-amber-400'
               }`}
             >
-              {isPlaying ? (
+              {isLoading ? (
+                <Loader2 className="h-6 w-6 animate-spin text-black" />
+              ) : isPlaying ? (
                 <Pause className="h-6 w-6 fill-current" />
               ) : (
                 <Play className="h-6 w-6 fill-current ml-1" />
@@ -151,13 +155,15 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             <span>{formatPlays(track.plays || 0)} plays</span>
           </div>
 
-          {isPlaying && (
+          {(isPlaying || isLoading) && (
             <div className="absolute bottom-3 right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40">
               <span className="h-3 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.1s]" />
               <span className="h-5 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.3s]" />
               <span className="h-2 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]" />
               <span className="h-4 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.4s]" />
-              <span className="text-[10px] font-mono text-amber-300 ml-1">PLAYING</span>
+              <span className="text-[10px] font-mono text-amber-300 ml-1">
+                {isLoading ? 'LOADING...' : 'PLAYING'}
+              </span>
             </div>
           )}
         </div>
@@ -209,23 +215,29 @@ export const TrackCard: React.FC<TrackCardProps> = ({
         >
           <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1.5">
             <span className="flex items-center gap-1.5 text-amber-400/90 font-semibold">
-              {isPlaying ? (
+              {isLoading ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-400" />
+              ) : isPlaying ? (
                 <Pause className="h-3.5 w-3.5 fill-current text-amber-400" />
               ) : (
                 <Play className="h-3.5 w-3.5 fill-current text-amber-400" />
               )}
-              <Disc className={`h-3 w-3 ${isPlaying ? 'animate-spin' : ''}`} />
-              {isPlaying ? 'Playing Preview' : 'Audio Preview'}
+              <Disc className={`h-3 w-3 ${isPlaying || isLoading ? 'animate-spin' : ''}`} />
+              {isLoading ? 'Loading...' : isPlaying ? 'Playing Preview' : 'Audio Preview'}
             </span>
             <span>
-              {isPlaying ? formatTime(currentTime) : '0:00'} / {formatTime(duration || 30)}
+              {isLoading && currentTime === 0
+                ? 'Loading...'
+                : `${isPlaying ? formatTime(currentTime) : '0:00'} / ${formatTime(duration || 30)}`}
             </span>
           </div>
 
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800">
             <div
-              className="h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-100"
-              style={{ width: `${isPlaying ? progressPercent : 0}%` }}
+              className={`h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-100 ${
+                isLoading && currentTime === 0 ? 'w-1/3 animate-pulse' : ''
+              }`}
+              style={isLoading && currentTime === 0 ? undefined : { width: `${isPlaying ? progressPercent : 0}%` }}
             />
           </div>
         </div>

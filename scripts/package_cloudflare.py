@@ -18,29 +18,37 @@ WORKER_PATH = os.path.join(ROOT_DIR, 'worker.ts')
 
 def sync_uploads_and_db_to_static():
     if os.path.exists(DB_JSON_PATH) and os.path.exists(WORKER_PATH):
-        print("Syncing data/db.json tracks into worker.ts CATALOG_TRACKS...")
+        print("Syncing data/db.json tracks (additions, edits, deletions) into worker.ts CATALOG_TRACKS...")
         try:
             with open(DB_JSON_PATH, 'r', encoding='utf-8') as f:
-                db_tracks = json.load(f).get('tracks', [])
+                db_data = json.load(f)
+                db_tracks = db_data.get('tracks', [])
+                deleted_ids = set(db_data.get('deletedTrackIds', []) or [])
             if db_tracks:
-                db_by_id = {t.get('id'): t for t in db_tracks if t.get('id')}
+                db_by_id = {t.get('id'): t for t in db_tracks if t.get('id') and t.get('id') not in deleted_ids}
                 with open(WORKER_PATH, 'r', encoding='utf-8') as f:
                     worker_content = f.read()
                 mw = re.search(r'(const CATALOG_TRACKS:\s*any\[\]\s*=\s*)(\[.*?\]);', worker_content)
                 if mw:
                     w_arr = json.loads(mw.group(2))
-                    for wt in w_arr:
-                        tid = wt.get('id')
-                        if tid in db_by_id:
-                            src_t = db_by_id[tid]
-                            for k in ('title', 'description', 'status', 'category', 'price', 'mp3Price', 'wavPrice', 'coverImage', 'audioPreviewUrl', 'creemUrl', 'creemLabel', 'bpm', 'key', 'tags'):
-                                if k in src_t and src_t[k] is not None:
-                                    wt[k] = src_t[k]
-                            if src_t.get('coverImage'):
-                                wt['cover'] = src_t['coverImage']
+                    existing_w_by_id = {wt.get('id'): wt for wt in w_arr if wt.get('id')}
+                    synced_arr = []
+                    for src_t in db_tracks:
+                        tid = src_t.get('id')
+                        if not tid or tid in deleted_ids:
+                            continue
+                        wt = dict(existing_w_by_id.get(tid, {}))
+                        wt.update(src_t)
+                        if src_t.get('coverImage'):
+                            wt['cover'] = src_t['coverImage']
+                        if 'artist' not in wt:
+                            wt['artist'] = 'FALLEN 75 FRANCE'
+                        if 'views' not in wt:
+                            wt['views'] = src_t.get('plays', 750)
+                        synced_arr.append(wt)
                     new_worker = (
                         worker_content[:mw.start(2)]
-                        + json.dumps(w_arr, ensure_ascii=False, separators=(',', ':'))
+                        + json.dumps(synced_arr, ensure_ascii=False, separators=(',', ':'))
                         + worker_content[mw.end(2):]
                     )
                     with open(WORKER_PATH, 'w', encoding='utf-8') as f:
@@ -93,12 +101,14 @@ def create_cloudflare_fullstack_zip():
             if os.path.exists(fpath):
                 zipf.write(fpath, arcname=fname)
     
-    dist_copy = os.path.join(DIST_DIR, 'fallen75france-cloudflare-pages.zip')
+    full_deploy_zip = os.path.join(PUBLIC_DIR, 'fallen75-cloudflare-full-deploy.zip')
+    shutil.copyfile(zip_path, full_deploy_zip)
+
     if os.path.exists(DIST_DIR):
-        with open(zip_path, 'rb') as f_in, open(dist_copy, 'wb') as f_out:
-            f_out.write(f_in.read())
+        shutil.copyfile(zip_path, os.path.join(DIST_DIR, 'fallen75france-cloudflare-pages.zip'))
+        shutil.copyfile(zip_path, os.path.join(DIST_DIR, 'fallen75-cloudflare-full-deploy.zip'))
             
-    print(f"Cloudflare Full-Stack ZIP created at: {zip_path} ({os.path.getsize(zip_path)} bytes)")
+    print(f"Cloudflare Full-Stack ZIP created at: {zip_path} & {full_deploy_zip} ({os.path.getsize(zip_path)} bytes)")
 
 def create_source_code_zip():
     print("Packaging Compact Source Code ZIP (<70 files for 1-click GitHub drag & drop)...")

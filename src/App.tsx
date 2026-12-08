@@ -118,6 +118,7 @@ function StoreApp() {
   // Audio Playback Engine State
   const [audioState, setAudioState] = useState({
     isPlaying: false,
+    isLoading: false,
     currentTime: 0,
     duration: 30,
     trackId: null as string | null,
@@ -271,14 +272,18 @@ function StoreApp() {
 
   // Audio Handlers with Play count recording
   const handleTogglePlay = (track: Track) => {
-    const isSameTrack = audioState.trackId === track.id;
-    if (!isSameTrack || !audioState.isPlaying) {
-      setTracks((prev) =>
-        prev.map((t) => (t.id === track.id ? { ...t, plays: (t.plays || 0) + 1 } : t))
-      );
-      apiRecordPlay(track.id).catch(() => {});
-    }
+    const wasSameAndPlaying = audioState.trackId === track.id && audioState.isPlaying;
+    // Call audioEngine.playTrack FIRST synchronously inside the user click gesture for instant Chrome PC playback
     audioEngine.playTrack(track);
+
+    if (!wasSameAndPlaying) {
+      setTimeout(() => {
+        setTracks((prev) =>
+          prev.map((t) => (t.id === track.id ? { ...t, plays: (t.plays || 0) + 1 } : t))
+        );
+        apiRecordPlay(track.id).catch(() => {});
+      }, 0);
+    }
   };
 
   const handleSeek = (seconds: number) => {
@@ -517,6 +522,7 @@ function StoreApp() {
                         key={track.id}
                         track={track}
                         isPlaying={audioState.isPlaying && audioState.trackId === track.id}
+                        isLoading={audioState.isLoading && audioState.trackId === track.id}
                         currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
                         duration={audioState.trackId === track.id ? audioState.duration : 30}
                         isLiked={likedTrackIds.has(track.id)}
@@ -574,6 +580,7 @@ function StoreApp() {
                         key={track.id}
                         track={track}
                         isPlaying={audioState.isPlaying && audioState.trackId === track.id}
+                        isLoading={audioState.isLoading && audioState.trackId === track.id}
                         currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
                         duration={audioState.trackId === track.id ? audioState.duration : 30}
                         isLiked={likedTrackIds.has(track.id)}
@@ -593,6 +600,7 @@ function StoreApp() {
                     key={track.id}
                     track={track}
                     isPlaying={audioState.isPlaying && audioState.trackId === track.id}
+                    isLoading={audioState.isLoading && audioState.trackId === track.id}
                     currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
                     duration={audioState.trackId === track.id ? audioState.duration : 30}
                     isLiked={likedTrackIds.has(track.id)}
@@ -626,18 +634,13 @@ function StoreApp() {
         <BottomPlayer
           track={currentPlayingTrack}
           isPlaying={audioState.isPlaying}
+          isLoading={audioState.isLoading}
           currentTime={audioState.currentTime}
           duration={audioState.duration}
           volume={volume}
           isLiked={likedTrackIds.has(currentPlayingTrack.id)}
           onToggleLike={handleToggleLike}
-          onTogglePlay={() => {
-            if (audioState.isPlaying) {
-              audioEngine.pause();
-            } else {
-              audioEngine.resume();
-            }
-          }}
+          onTogglePlay={() => audioEngine.toggleCurrent()}
           onSeek={handleSeek}
           onVolumeChange={handleVolumeChange}
           onBuy={(t) => setSelectedTrackForBuy(t)}

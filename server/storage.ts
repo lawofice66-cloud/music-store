@@ -3,8 +3,12 @@ import path from 'path';
 import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { Readable } from 'stream';
 
+const DATA_UPLOADS_DIR = path.join(process.cwd(), 'data', 'uploads');
 const UPLOADS_DIR = path.join(process.cwd(), 'uploads');
 const PUBLIC_COVERS_DIR = path.join(process.cwd(), 'public', 'covers');
+if (!fs.existsSync(DATA_UPLOADS_DIR)) {
+  fs.mkdirSync(DATA_UPLOADS_DIR, { recursive: true });
+}
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
@@ -18,7 +22,8 @@ function getR2Client(): { client: S3Client; bucket: string; publicUrl?: string }
   const accessKeyId = process.env.CF_R2_ACCESS_KEY_ID;
   const secretAccessKey = process.env.CF_R2_SECRET_ACCESS_KEY;
   const bucket = process.env.CF_R2_BUCKET_NAME || 'music-2026';
-  const publicUrl = process.env.CF_R2_PUBLIC_URL || '';
+  const publicUrl =
+    process.env.CF_R2_PUBLIC_URL || 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev';
 
   if (accountId && accessKeyId && secretAccessKey) {
     const client = new S3Client({
@@ -43,7 +48,7 @@ export interface UploadResult {
 }
 
 /**
- * Save file buffer either to Cloudflare R2 or to local persistent storage
+ * Save file buffer either to Cloudflare R2 or to local persistent storage (/data/uploads)
  */
 export async function saveUploadedFile(
   buffer: Buffer,
@@ -87,22 +92,19 @@ export async function saveUploadedFile(
     }
   }
 
-  // Fallback: Save to local persistent uploads directory
-  const filePath = path.join(UPLOADS_DIR, key);
-  fs.writeFileSync(filePath, buffer);
+  // Fallback: Save to /data/uploads (and mirror to /uploads) served by /api/media/:key
+  const dataFilePath = path.join(DATA_UPLOADS_DIR, key);
+  fs.writeFileSync(dataFilePath, buffer);
+  try {
+    const legacyFilePath = path.join(UPLOADS_DIR, key);
+    fs.writeFileSync(legacyFilePath, buffer);
+  } catch {}
 
-  // If image, also save into public/covers/ so it gets bundled into dist/covers/ and Cloudflare ZIPs
+  // If image, also mirror into public/covers/ so it gets bundled into dist/covers/ and Cloudflare ZIPs
   if (mimeType.startsWith('image/') || ['.jpg', '.jpeg', '.png', '.webp', '.svg'].includes(ext)) {
     try {
       const publicCoverPath = path.join(PUBLIC_COVERS_DIR, key);
       fs.writeFileSync(publicCoverPath, buffer);
-      return {
-        url: `/covers/${key}`,
-        key,
-        size: buffer.length,
-        mimeType,
-        storage: 'local',
-      };
     } catch (e) {
       console.warn('Could not mirror cover to public/covers:', e);
     }
@@ -137,21 +139,15 @@ export async function deleteMediaFile(key: string): Promise<boolean> {
     }
   }
 
-  // Also remove local copy if it exists
-  const localPath = path.join(UPLOADS_DIR, cleanKey);
-  if (fs.existsSync(localPath)) {
-    try {
-      fs.unlinkSync(localPath);
-    } catch (e) {
-      console.warn(`Could not delete local file (${cleanKey}):`, e);
-    }
-  }
-  const publicCoverPath = path.join(PUBLIC_COVERS_DIR, cleanKey);
-  if (fs.existsSync(publicCoverPath)) {
-    try {
-      fs.unlinkSync(publicCoverPath);
-    } catch (e) {
-      console.warn(`Could not delete public cover file (${cleanKey}):`, e);
+  // Also remove local copies if they exist
+  for (const dir of [DATA_UPLOADS_DIR, UPLOADS_DIR, PUBLIC_COVERS_DIR]) {
+    const p = path.join(dir, cleanKey);
+    if (fs.existsSync(p)) {
+      try {
+        fs.unlinkSync(p);
+      } catch (e) {
+        console.warn(`Could not delete local file (${p}):`, e);
+      }
     }
   }
 
@@ -165,11 +161,14 @@ export async function getMediaStream(
   key: string
 ): Promise<{ stream: NodeJS.ReadableStream; contentType: string; contentLength?: number } | null> {
   const cleanKey = path.basename(key);
+  const dataUploadPath = path.join(DATA_UPLOADS_DIR, cleanKey);
   const localPath = path.join(UPLOADS_DIR, cleanKey);
   const publicCoverPath = path.join(PUBLIC_COVERS_DIR, cleanKey);
 
-  // Check local disk first
-  const resolvedLocal = fs.existsSync(localPath)
+  // Check local disk first (/data/uploads -> /uploads -> /public/covers)
+  const resolvedLocal = fs.existsSync(dataUploadPath)
+    ? dataUploadPath
+    : fs.existsSync(localPath)
     ? localPath
     : fs.existsSync(publicCoverPath)
     ? publicCoverPath

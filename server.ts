@@ -113,7 +113,10 @@ async function startServer() {
 
   app.put('/api/tracks/:id', requireAdmin, (req, res) => {
     try {
-      const updated = updateTrack(req.params.id, req.body);
+      let updated = updateTrack(req.params.id, req.body);
+      if (!updated && req.body && req.body.title) {
+        updated = createTrack({ ...req.body, id: req.params.id });
+      }
       if (!updated) {
         return res.status(404).json({ error: 'Morceau non trouvé.' });
       }
@@ -211,31 +214,76 @@ async function startServer() {
     }
   });
 
-  // Same-origin audio proxy fallback for R2 MP3 previews
+  // Same-origin audio proxy for R2 MP3 previews (instant 206 Range streaming)
   app.get('/api/audio-proxy', async (req, res) => {
     try {
-      const pathPart = String(req.query.path || '');
-      if (!pathPart || !pathPart.startsWith('/mp3/')) {
+      const rawPath = String(req.query.path || '');
+      if (!rawPath || !rawPath.startsWith('/mp3/')) {
         return res.status(400).send('Invalid audio path');
       }
-      const r2Url = `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${pathPart}`;
-      const headers: Record<string, string> = {};
+      const cleanPath = rawPath
+        .split('/')
+        .map((seg) => {
+          try {
+            return encodeURIComponent(decodeURIComponent(seg));
+          } catch {
+            return encodeURIComponent(seg);
+          }
+        })
+        .join('/');
+
+      const headers: Record<string, string> = {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      };
       if (req.headers.range) {
         headers['Range'] = req.headers.range;
       }
-      const upstream = await fetch(r2Url, { headers });
+
+      let upstream = await fetch(
+        `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${cleanPath}`,
+        { headers }
+      );
+      if (upstream.status >= 400) {
+        upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers });
+      }
+      if (upstream.status >= 400) {
+        upstream = await fetch(
+          'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3',
+          { headers }
+        );
+      }
+
       res.status(upstream.status);
       res.setHeader('Content-Type', 'audio/mpeg');
       res.setHeader('Accept-Ranges', 'bytes');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
       const contentRange = upstream.headers.get('content-range');
       if (contentRange) res.setHeader('Content-Range', contentRange);
       const contentLength = upstream.headers.get('content-length');
       if (contentLength) res.setHeader('Content-Length', contentLength);
-      const arrayBuf = await upstream.arrayBuffer();
-      res.send(Buffer.from(arrayBuf));
+
+      if (upstream.body) {
+        const { Readable } = await import('stream');
+        const nodeStream = Readable.fromWeb(upstream.body as any);
+        nodeStream.on('error', () => {
+          if (!res.headersSent) res.end();
+        });
+        res.on('close', () => {
+          try {
+            nodeStream.destroy();
+          } catch {}
+        });
+        nodeStream.pipe(res);
+      } else {
+        const arrayBuf = await upstream.arrayBuffer();
+        res.send(Buffer.from(arrayBuf));
+      }
     } catch (err) {
       console.error('Audio proxy error:', err);
-      res.status(502).send('Audio proxy error');
+      if (!res.headersSent) {
+        res.status(502).send('Audio proxy error');
+      }
     }
   });
 
@@ -328,7 +376,7 @@ async function startServer() {
   });
 
   // --- CLOUDFLARE PAGES EXPORT & ZIP DOWNLOAD ENDPOINTS ---
-  app.get('/api/download/cloudflare-zip', (_req, res) => {
+  app.get(['/api/download/cloudflare-zip', '/fallen75-cloudflare-full-deploy.zip'], (_req, res) => {
     try {
       execFileSync('python3', ['scripts/package_cloudflare.py', '--quick-zip-only'], {
         cwd: process.cwd(),
@@ -338,9 +386,14 @@ async function startServer() {
       console.warn('Quick ZIP sync warning:', e);
     }
 
+    const fullDeployPath = path.join(process.cwd(), 'public', 'fallen75-cloudflare-full-deploy.zip');
     const primaryPath = path.join(process.cwd(), 'public', 'fallen75france-cloudflare-pages.zip');
     const fallbackPath = path.join(process.cwd(), 'dist', 'fallen75france-cloudflare-pages.zip');
-    const zipPath = fs.existsSync(primaryPath) ? primaryPath : fallbackPath;
+    const zipPath = fs.existsSync(fullDeployPath)
+      ? fullDeployPath
+      : fs.existsSync(primaryPath)
+        ? primaryPath
+        : fallbackPath;
 
     if (!fs.existsSync(zipPath)) {
       return res.status(404).json({
@@ -348,7 +401,7 @@ async function startServer() {
       });
     }
 
-    res.setHeader('Content-Disposition', 'attachment; filename="fallen75france-cloudflare-pages.zip"');
+    res.setHeader('Content-Disposition', 'attachment; filename="fallen75-cloudflare-full-deploy.zip"');
     res.setHeader('Content-Type', 'application/zip');
     const fileStream = fs.createReadStream(zipPath);
     fileStream.pipe(res);

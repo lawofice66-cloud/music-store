@@ -1,7 +1,7 @@
 /**
  * Real Studio MP3 Audio Engine for FALLEN75 (fallen75.com)
- * Plays actual studio MP3/WAV previews via HTML5 Audio with multi-origin R2 fallback
- * (Direct R2 bucket -> music.fallen75.com -> same-origin /api/audio-proxy).
+ * Plays lightweight studio MP3 previews via HTML5 Audio with same-origin /api/audio-proxy
+ * primary streaming + multi-origin Cloudflare R2 fallback (music.fallen75.com & pub-*.r2.dev).
  */
 import { GLOBAL_TRACKS_CATALOG } from '../data/tracksData';
 
@@ -29,37 +29,82 @@ const CANONICAL_AUDIO_BY_TITLE = new Map<string, string>(
   GLOBAL_TRACKS_CATALOG.map((t) => [(t.title || '').toLowerCase().trim(), t.audioPreviewUrl || ''])
 );
 
+/**
+ * Ensures any preview URL always points to a lightweight MP3 stream (never a heavy 24-bit WAV file).
+ */
+function toLightweightMp3Url(rawUrl: string): string {
+  let u = (rawUrl || '').trim();
+  if (!u) return '';
+  if (u.startsWith('data:') || u.startsWith('/api/') || u.startsWith('/uploads/')) {
+    return u;
+  }
+  if (/\.wav(\?.*)?$/i.test(u) || u.includes('/wav/')) {
+    u = u.replace('/wav/', '/mp3/').replace(/\.wav(\?.*)?$/i, '.mp3');
+  }
+  return u;
+}
+
+function extractMp3Path(url: string): string | null {
+  if (url.startsWith(R2_DIRECT_BASE)) {
+    const p = url.slice(R2_DIRECT_BASE.length);
+    return p.startsWith('/mp3/') ? p : null;
+  }
+  if (url.startsWith(MUSIC_DOMAIN_BASE)) {
+    const p = url.slice(MUSIC_DOMAIN_BASE.length);
+    return p.startsWith('/mp3/') ? p : null;
+  }
+  return null;
+}
+
 function buildCandidateUrls(rawUrl?: string, title?: string, id?: string): string[] {
   const candidates: string[] = [];
   const addCandidate = (u?: string) => {
-    const clean = (u || '').trim();
+    const clean = toLightweightMp3Url(u || '');
     if (clean && !candidates.includes(clean)) {
       candidates.push(clean);
     }
   };
 
+  const addR2WithSameOriginProxyFirst = (fullUrl: string) => {
+    const clean = toLightweightMp3Url(fullUrl);
+    const mp3Path = extractMp3Path(clean);
+    if (mp3Path) {
+      // 1. Same-origin /api/audio-proxy first: 0 CORS/DNS/ISP blocks on PC & preview, instant 206 streaming
+      addCandidate(`/api/audio-proxy?path=${encodeURIComponent(mp3Path)}`);
+      // 2. Custom Cloudflare CDN domain music.fallen75.com
+      addCandidate(`${MUSIC_DOMAIN_BASE}${mp3Path}`);
+      // 3. Direct R2 bucket URL
+      addCandidate(`${R2_DIRECT_BASE}${mp3Path}`);
+    } else {
+      addCandidate(clean);
+    }
+  };
+
   if (id && STUDIO_MP3_FALLBACKS[id]) {
-    const fb = STUDIO_MP3_FALLBACKS[id];
-    addCandidate(fb);
-    addCandidate(fb.replace(R2_DIRECT_BASE, MUSIC_DOMAIN_BASE));
+    addR2WithSameOriginProxyFirst(STUDIO_MP3_FALLBACKS[id]);
   }
 
-  const trimmed = (rawUrl || '').trim();
+  const trimmed = toLightweightMp3Url(rawUrl || '');
   const isCustomUpload =
     trimmed.startsWith('/api/media/') ||
     trimmed.startsWith('/uploads/') ||
-    trimmed.startsWith('blob:') ||
     trimmed.startsWith('data:');
 
   if (isCustomUpload) {
     addCandidate(trimmed);
   }
 
-  // Resolve canonical R2 URL from catalog by ID or title
-  const canonicalUrl =
+  // If the track has an explicit http(s) audioPreviewUrl (including custom R2 URL set in Edition), prioritize it
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+    addR2WithSameOriginProxyFirst(trimmed);
+  }
+
+  // Resolve canonical R2 URL from catalog by ID or title as fallback
+  const canonicalUrl = toLightweightMp3Url(
     (id && CANONICAL_AUDIO_BY_ID.get(id)) ||
-    (title && CANONICAL_AUDIO_BY_TITLE.get(title.toLowerCase().trim())) ||
-    (trimmed.startsWith('http') ? trimmed : '');
+      (title && CANONICAL_AUDIO_BY_TITLE.get(title.toLowerCase().trim())) ||
+      (trimmed.startsWith('http') ? trimmed : '')
+  );
 
   const primaryHttp =
     canonicalUrl && canonicalUrl.startsWith('http')
@@ -71,56 +116,40 @@ function buildCandidateUrls(rawUrl?: string, title?: string, id?: string): strin
       : '';
 
   if (primaryHttp) {
-    // 1. Direct Cloudflare R2 public URL (pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev)
-    if (primaryHttp.startsWith(MUSIC_DOMAIN_BASE)) {
-      const r2Url = primaryHttp.replace(MUSIC_DOMAIN_BASE, R2_DIRECT_BASE);
-      addCandidate(r2Url);
-      addCandidate(primaryHttp);
-      const pathPart = primaryHttp.slice(MUSIC_DOMAIN_BASE.length);
-      addCandidate(`/api/audio-proxy?path=${encodeURIComponent(pathPart)}`);
-    } else if (primaryHttp.startsWith(R2_DIRECT_BASE)) {
-      addCandidate(primaryHttp);
-      addCandidate(primaryHttp.replace(R2_DIRECT_BASE, MUSIC_DOMAIN_BASE));
-      const pathPart = primaryHttp.slice(R2_DIRECT_BASE.length);
-      addCandidate(`/api/audio-proxy?path=${encodeURIComponent(pathPart)}`);
-    } else {
-      addCandidate(primaryHttp);
-    }
+    addR2WithSameOriginProxyFirst(primaryHttp);
   }
 
   // Final safety net studio MP3
-  addCandidate(`${R2_DIRECT_BASE}/mp3/Tu%20es%20ma%20chanson.mp3`);
-  addCandidate(`${MUSIC_DOMAIN_BASE}/mp3/Tu%20es%20ma%20chanson.mp3`);
+  addR2WithSameOriginProxyFirst(`${R2_DIRECT_BASE}/mp3/Tu%20es%20ma%20chanson.mp3`);
 
   return candidates;
 }
 
+export interface AudioEngineState {
+  isPlaying: boolean;
+  isLoading: boolean;
+  currentTime: number;
+  duration: number;
+  trackId: string | null;
+}
+
 class AudioEngine {
   private isPlaying = false;
+  private isLoading = false;
   private currentTrackId: string | null = null;
   private currentTime = 0;
   private duration = 30;
   private volume = 0.8;
-  private listeners: ((state: {
-    isPlaying: boolean;
-    currentTime: number;
-    duration: number;
-    trackId: string | null;
-  }) => void)[] = [];
+  private listeners: ((state: AudioEngineState) => void)[] = [];
   private audioElement: HTMLAudioElement | null = null;
   private candidateQueue: string[] = [];
   private candidateIndex = 0;
   private lastFailedIndex = -1;
   private playRequestNonce = 0;
+  private lastSourceSwitchTime = 0;
+  private loadWatchdog: ReturnType<typeof setTimeout> | null = null;
 
-  public subscribe(
-    fn: (state: {
-      isPlaying: boolean;
-      currentTime: number;
-      duration: number;
-      trackId: string | null;
-    }) => void
-  ) {
+  public subscribe(fn: (state: AudioEngineState) => void) {
     this.listeners.push(fn);
     fn(this.getState());
     return () => {
@@ -133,9 +162,10 @@ class AudioEngine {
     this.listeners.forEach((l) => l(state));
   }
 
-  public getState() {
+  public getState(): AudioEngineState {
     return {
       isPlaying: this.isPlaying,
+      isLoading: this.isLoading,
       currentTime: this.currentTime,
       duration: this.duration,
       trackId: this.currentTrackId,
@@ -146,6 +176,13 @@ class AudioEngine {
     this.volume = Math.max(0, Math.min(1, val));
     if (this.audioElement) {
       this.audioElement.volume = this.volume;
+    }
+  }
+
+  private clearWatchdog() {
+    if (this.loadWatchdog) {
+      clearTimeout(this.loadWatchdog);
+      this.loadWatchdog = null;
     }
   }
 
@@ -162,35 +199,63 @@ class AudioEngine {
         }
       };
 
+      audio.oncanplay = () => {
+        this.clearWatchdog();
+        if (this.isLoading) {
+          this.isLoading = false;
+          this.notify();
+        }
+      };
+
       audio.ontimeupdate = () => {
         this.currentTime = audio.currentTime;
         if (audio.duration && isFinite(audio.duration)) {
           this.duration = audio.duration;
         }
-        if (!audio.paused && !this.isPlaying) {
+        if (!audio.paused) {
           this.isPlaying = true;
+          if (audio.currentTime > 0) {
+            this.isLoading = false;
+          }
         }
         this.notify();
       };
 
       audio.onplaying = () => {
+        this.clearWatchdog();
+        this.isLoading = false;
         this.isPlaying = true;
         this.notify();
       };
 
+      audio.onwaiting = () => {
+        if (!audio.paused && this.currentTrackId) {
+          this.isLoading = true;
+          this.notify();
+        }
+      };
+
       audio.onpause = () => {
         if (audio.ended) return;
+        // Ignore synthetic pause fired by browser during the first 350ms of switching audio.src
+        if (Date.now() - this.lastSourceSwitchTime < 350 && this.isLoading) {
+          return;
+        }
         this.isPlaying = false;
+        this.isLoading = false;
         this.notify();
       };
 
       audio.onended = () => {
+        this.clearWatchdog();
         this.isPlaying = false;
+        this.isLoading = false;
         this.currentTime = 0;
         this.notify();
       };
 
       audio.onerror = () => {
+        this.clearWatchdog();
         if (this.lastFailedIndex === this.candidateIndex) return;
         this.lastFailedIndex = this.candidateIndex;
         this.tryNextCandidate();
@@ -203,37 +268,70 @@ class AudioEngine {
 
   private startCurrentCandidate(nonce: number) {
     if (!this.currentTrackId || nonce !== this.playRequestNonce) return;
+    this.clearWatchdog();
     const url = this.candidateQueue[this.candidateIndex];
     if (!url) {
       this.isPlaying = false;
+      this.isLoading = false;
       this.notify();
       return;
     }
+
     const audio = this.ensureAudioElement();
+    this.lastSourceSwitchTime = Date.now();
     audio.volume = this.volume;
     audio.src = url;
+    this.isLoading = true;
     this.isPlaying = true;
     this.notify();
 
+    // Watchdog: if candidate hangs for > 3.5s without buffering, try next fallback candidate
+    this.loadWatchdog = setTimeout(() => {
+      if (
+        nonce === this.playRequestNonce &&
+        this.currentTrackId &&
+        audio.readyState < 2 &&
+        audio.paused
+      ) {
+        if (this.lastFailedIndex !== this.candidateIndex) {
+          this.lastFailedIndex = this.candidateIndex;
+          this.tryNextCandidate();
+        }
+      }
+    }, 3500);
+
     const playPromise = audio.play();
     if (playPromise !== undefined) {
-      playPromise.catch((err) => {
-        if (nonce !== this.playRequestNonce) return;
-        if (err && err.name === 'AbortError') {
-          // On desktop browsers, setting audio.src can briefly interrupt play(); retry once ready
-          const retryOnCanPlay = () => {
-            audio.removeEventListener('canplay', retryOnCanPlay);
-            if (nonce === this.playRequestNonce && this.currentTrackId && audio.paused) {
+      playPromise
+        .then(() => {
+          if (nonce !== this.playRequestNonce) return;
+          this.clearWatchdog();
+          this.isLoading = false;
+          this.isPlaying = true;
+          this.notify();
+        })
+        .catch((err) => {
+          if (nonce !== this.playRequestNonce) return;
+          if (err && err.name === 'AbortError') {
+            // On desktop browsers, setting audio.src can briefly interrupt play(); retry once ready
+            if (audio.readyState >= 2 && audio.paused) {
               audio.play().catch(() => {});
+            } else {
+              const retryOnCanPlay = () => {
+                audio.removeEventListener('canplay', retryOnCanPlay);
+                if (nonce === this.playRequestNonce && this.currentTrackId && audio.paused) {
+                  audio.play().catch(() => {});
+                }
+              };
+              audio.addEventListener('canplay', retryOnCanPlay, { once: true });
             }
-          };
-          audio.addEventListener('canplay', retryOnCanPlay, { once: true });
-          return;
-        }
-        if (this.lastFailedIndex === this.candidateIndex) return;
-        this.lastFailedIndex = this.candidateIndex;
-        this.tryNextCandidate();
-      });
+            return;
+          }
+          this.clearWatchdog();
+          if (this.lastFailedIndex === this.candidateIndex) return;
+          this.lastFailedIndex = this.candidateIndex;
+          this.tryNextCandidate();
+        });
     }
   }
 
@@ -243,7 +341,9 @@ class AudioEngine {
     if (this.candidateIndex < this.candidateQueue.length) {
       this.startCurrentCandidate(this.playRequestNonce);
     } else {
+      this.clearWatchdog();
       this.isPlaying = false;
+      this.isLoading = false;
       this.notify();
     }
   }
@@ -283,6 +383,7 @@ class AudioEngine {
     const candidates = buildCandidateUrls(track.audioPreviewUrl, track.title, track.id);
     if (candidates.length === 0) {
       this.isPlaying = false;
+      this.isLoading = false;
       this.notify();
       return;
     }
@@ -300,7 +401,17 @@ class AudioEngine {
     this.startCurrentCandidate(currentNonce);
   }
 
+  public toggleCurrent() {
+    if (!this.currentTrackId || !this.audioElement) return;
+    if (this.isPlaying && !this.audioElement.paused) {
+      this.pause();
+    } else {
+      this.resume();
+    }
+  }
+
   public pause() {
+    this.clearWatchdog();
     this.playRequestNonce += 1;
     if (this.audioElement) {
       try {
@@ -308,6 +419,7 @@ class AudioEngine {
       } catch {}
     }
     this.isPlaying = false;
+    this.isLoading = false;
     this.notify();
   }
 
@@ -315,23 +427,34 @@ class AudioEngine {
     if (!this.currentTrackId || !this.audioElement) return;
     const currentNonce = ++this.playRequestNonce;
     this.isPlaying = true;
+    this.isLoading = this.audioElement.readyState < 2;
     this.notify();
-    this.audioElement.play().catch((err) => {
-      if (currentNonce !== this.playRequestNonce) return;
-      if (err && err.name === 'AbortError') return;
-      console.warn('Resume error, trying next candidate:', err);
-      if (this.lastFailedIndex !== this.candidateIndex) {
-        this.lastFailedIndex = this.candidateIndex;
-        this.tryNextCandidate();
-      }
-    });
+    this.audioElement
+      .play()
+      .then(() => {
+        if (currentNonce !== this.playRequestNonce) return;
+        this.isLoading = false;
+        this.isPlaying = true;
+        this.notify();
+      })
+      .catch((err) => {
+        if (currentNonce !== this.playRequestNonce) return;
+        if (err && err.name === 'AbortError') return;
+        if (this.lastFailedIndex !== this.candidateIndex) {
+          this.lastFailedIndex = this.candidateIndex;
+          this.tryNextCandidate();
+        }
+      });
   }
 
   public stop() {
+    this.clearWatchdog();
+    this.playRequestNonce += 1;
     this.currentTrackId = null;
     this.candidateQueue = [];
     this.candidateIndex = 0;
     this.isPlaying = false;
+    this.isLoading = false;
     this.currentTime = 0;
     if (this.audioElement) {
       try {

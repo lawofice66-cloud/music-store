@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { Track, PaymentConfig, Order } from '../src/types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../src/data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../src/config/creem';
+import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack, normalizeTrackTitle } from '../src/config/creem';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
@@ -36,52 +36,19 @@ function loadDatabase(): DatabaseSchema {
         const currentVersion = data.version || 1;
         const deletedIds = new Set<string>(Array.isArray(data.deletedTrackIds) ? data.deletedTrackIds : []);
 
-        // Remove the 4 duplicate tracks if still present
+        // Remove duplicate tracks and any tracks explicitly deleted by Admin
         const beforeFilterCount = data.tracks.length;
-        data.tracks = data.tracks.filter((t: Track) => !REMOVED_DUPLICATE_IDS.has(t.id));
+        data.tracks = data.tracks.filter((t: Track) => {
+          if (REMOVED_DUPLICATE_IDS.has(t.id)) return false;
+          const normTitle = normalizeTrackTitle(t.title || '');
+          if (deletedIds.has(t.id) || (normTitle && deletedIds.has(`title:${normTitle}`))) return false;
+          return true;
+        });
         if (data.tracks.length !== beforeFilterCount) {
           changed = true;
         }
 
         const catalogMap = new Map(INITIAL_TRACKS.map((t) => [t.id, t]));
-
-        // On schema upgrade to v8, sync canonical status, category, tags, titles, and newly added tracks
-        if (currentVersion < 8) {
-          const existingIds = new Set(data.tracks.map((t: Track) => t.id));
-          for (const catalogTrack of INITIAL_TRACKS) {
-            if (!existingIds.has(catalogTrack.id) && !deletedIds.has(catalogTrack.id)) {
-              data.tracks.push(catalogTrack);
-              changed = true;
-            }
-          }
-          for (const t of data.tracks) {
-            const cat = catalogMap.get(t.id);
-            if (cat) {
-              if (!(t as any).adminModified && t.title !== cat.title) {
-                t.title = cat.title;
-                changed = true;
-              }
-              if (!(t as any).adminModified) {
-                if (t.status !== cat.status) {
-                  t.status = cat.status;
-                  changed = true;
-                }
-                if (t.category !== cat.category) {
-                  t.category = cat.category;
-                  changed = true;
-                }
-                if (Array.isArray(cat.tags) && cat.tags.length > 0) {
-                  t.tags = cat.tags;
-                  changed = true;
-                }
-              }
-              if (t.id === 'track_a7836fe7' && !(t as any).adminModified) {
-                t.coverImage = cat.coverImage;
-                changed = true;
-              }
-            }
-          }
-        }
 
         // Ensure every track has likes, plays, Creem prices, and official R2 cover defined
         for (const t of data.tracks) {
@@ -139,8 +106,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || currentVersion < 8) {
-          data.version = 8;
+        if (changed || currentVersion < 9) {
+          data.version = 9;
           data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
@@ -156,7 +123,7 @@ function loadDatabase(): DatabaseSchema {
     deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 8,
+    version: 9,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -201,12 +168,12 @@ export function getTrackById(id: string): Track | undefined {
 
 export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Track {
   const db = loadDatabase();
-  const id = trackData.id || `track-${Date.now()}`;
+  const id = trackData.id || `track_${Date.now()}`;
   const defaultMp3 = CREEM_CONFIG.products.releasedMp3.price;
   const defaultWav = CREEM_CONFIG.products.unreleasedWav.price;
-  const numPrice = trackData.price !== undefined ? Number(trackData.price) : defaultMp3;
+  const numPrice = trackData.price !== undefined && !Number.isNaN(Number(trackData.price)) ? Number(trackData.price) : defaultMp3;
   const autoStatus: 'released' | 'unreleased' =
-    trackData.status === 'unreleased' || numPrice >= defaultWav ? 'unreleased' : 'released';
+    trackData.status === 'unreleased' ? 'unreleased' : trackData.status === 'released' ? 'released' : (numPrice >= defaultWav ? 'unreleased' : 'released');
   const validCategories = new Set(['francais', 'anglais', 'instrumentale', 'accapella']);
   const autoCategory =
     trackData.category && validCategories.has(trackData.category) ? trackData.category : 'anglais';
@@ -216,14 +183,23 @@ export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Tra
     id,
     status: autoStatus,
     category: autoCategory,
-    price: autoStatus === 'unreleased' ? defaultWav : defaultMp3,
-    mp3Price: defaultMp3,
-    wavPrice: defaultWav,
+    price: numPrice,
+    mp3Price: trackData.mp3Price !== undefined ? Number(trackData.mp3Price) : defaultMp3,
+    wavPrice: trackData.wavPrice !== undefined ? Number(trackData.wavPrice) : defaultWav,
     tags: Array.isArray(trackData.tags) ? trackData.tags : ['Beat', 'Trap'],
     currency: trackData.currency || '$',
+    adminModified: true,
   };
 
-  db.tracks = [newTrack, ...db.tracks];
+  // Remove from deletedIds if re-created
+  if (Array.isArray(db.deletedTrackIds)) {
+    const normTitle = normalizeTrackTitle(newTrack.title || '');
+    db.deletedTrackIds = db.deletedTrackIds.filter(
+      (d) => d !== id && (!normTitle || d !== `title:${normTitle}`)
+    );
+  }
+
+  db.tracks = [newTrack, ...db.tracks.filter((t) => t.id !== id)];
   saveDatabase(db);
   return newTrack;
 }
@@ -236,9 +212,13 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
   const prev = db.tracks[index];
   const defaultMp3 = CREEM_CONFIG.products.releasedMp3.price;
   const defaultWav = CREEM_CONFIG.products.unreleasedWav.price;
-  const newPrice = updates.price !== undefined ? Number(updates.price) : prev.price;
+  const newPrice = updates.price !== undefined && !Number.isNaN(Number(updates.price)) ? Number(updates.price) : prev.price;
   const newStatus: 'released' | 'unreleased' =
-    updates.status ? updates.status : (newPrice >= defaultWav ? 'unreleased' : 'released');
+    updates.status === 'unreleased'
+      ? 'unreleased'
+      : updates.status === 'released'
+      ? 'released'
+      : prev.status || (newPrice >= defaultWav ? 'unreleased' : 'released');
   const validCategories = new Set(['francais', 'anglais', 'instrumentale', 'accapella']);
   const newCategory =
     updates.category && validCategories.has(updates.category)
@@ -254,8 +234,8 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
     status: newStatus,
     category: newCategory,
     price: newPrice,
-    mp3Price: updates.mp3Price !== undefined ? Number(updates.mp3Price) : defaultMp3,
-    wavPrice: updates.wavPrice !== undefined ? Number(updates.wavPrice) : defaultWav,
+    mp3Price: updates.mp3Price !== undefined ? Number(updates.mp3Price) : (prev.mp3Price ?? defaultMp3),
+    wavPrice: updates.wavPrice !== undefined ? Number(updates.wavPrice) : (prev.wavPrice ?? defaultWav),
     adminModified: true,
   } as Track;
   saveDatabase(db);
@@ -264,16 +244,18 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
 
 export function deleteTrack(id: string): boolean {
   const db = loadDatabase();
+  const target = db.tracks.find((t) => t.id === id);
   const initialLength = db.tracks.length;
   db.tracks = db.tracks.filter((t) => t.id !== id);
-  if (db.tracks.length !== initialLength) {
-    const deletedSet = new Set<string>(Array.isArray(db.deletedTrackIds) ? db.deletedTrackIds : []);
-    deletedSet.add(id);
-    db.deletedTrackIds = Array.from(deletedSet);
-    saveDatabase(db);
-    return true;
+  const deletedSet = new Set<string>(Array.isArray(db.deletedTrackIds) ? db.deletedTrackIds : []);
+  deletedSet.add(id);
+  if (target?.title) {
+    const normTitle = normalizeTrackTitle(target.title);
+    if (normTitle) deletedSet.add(`title:${normTitle}`);
   }
-  return false;
+  db.deletedTrackIds = Array.from(deletedSet);
+  saveDatabase(db);
+  return db.tracks.length !== initialLength || true;
 }
 
 export function likeTrack(id: string, delta = 1): Track | null {

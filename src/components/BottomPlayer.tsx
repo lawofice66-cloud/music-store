@@ -1,11 +1,12 @@
 import React from 'react';
-import { Play, Pause, Volume2, VolumeX, ShoppingCart, Music, X, Heart, Headphones, ExternalLink, Clock } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, ShoppingCart, Music, X, Heart, Headphones, ExternalLink, Clock, Loader2 } from 'lucide-react';
 import { Track } from '../types';
 import { getTrackCreemLink } from '../config/creem';
 
 interface BottomPlayerProps {
   track: Track | null;
   isPlaying: boolean;
+  isLoading?: boolean;
   currentTime: number;
   duration: number;
   volume: number;
@@ -21,6 +22,7 @@ interface BottomPlayerProps {
 export const BottomPlayer: React.FC<BottomPlayerProps> = ({
   track,
   isPlaying,
+  isLoading = false,
   currentTime,
   duration,
   volume,
@@ -64,9 +66,13 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
         <div className="flex items-center gap-3 min-w-0 max-w-[200px] sm:max-w-[280px]">
           <div className="relative h-12 w-12 rounded-lg overflow-hidden shrink-0 border border-neutral-700 bg-neutral-900">
             <img src={cover} alt={track.title} className="h-full w-full object-cover" />
-            {isPlaying && (
+            {(isPlaying || isLoading) && (
               <span className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                <Music className="h-4 w-4 text-amber-400 animate-pulse" />
+                {isLoading ? (
+                  <Loader2 className="h-4 w-4 text-amber-400 animate-spin" />
+                ) : (
+                  <Music className="h-4 w-4 text-amber-400 animate-pulse" />
+                )}
               </span>
             )}
           </div>
@@ -78,7 +84,11 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-2 mt-0.5 text-xs text-neutral-400">
-              <span className="truncate">{trackKey}</span>
+              {isLoading ? (
+                <span className="text-amber-400 font-semibold animate-pulse">Loading...</span>
+              ) : (
+                <span className="truncate">{trackKey}</span>
+              )}
               <span className="text-neutral-600">•</span>
               <span className="flex items-center gap-0.5 text-[11px] font-mono text-neutral-400 shrink-0">
                 <Headphones className="h-3 w-3 text-amber-400" />
@@ -105,30 +115,40 @@ export const BottomPlayer: React.FC<BottomPlayerProps> = ({
 
         {/* Center: Play controls & Seek bar */}
         <div className="flex flex-1 flex-col items-center max-w-md px-2">
-          <div className="flex items-center gap-4 mb-1.5">
+          <div className="flex items-center gap-3 mb-1.5">
             <button
+              type="button"
               onClick={onTogglePlay}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-black hover:bg-amber-400 active:scale-95 transition-all shadow-md shadow-amber-500/20 cursor-pointer"
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
-              {isPlaying ? (
+              {isLoading ? (
+                <Loader2 className="h-5 w-5 animate-spin text-black" />
+              ) : isPlaying ? (
                 <Pause className="h-5 w-5 fill-current" />
               ) : (
                 <Play className="h-5 w-5 fill-current ml-0.5" />
               )}
             </button>
+            {isLoading && (
+              <span className="text-xs font-mono font-bold text-amber-400 animate-pulse">
+                Loading...
+              </span>
+            )}
           </div>
 
           {/* Progress bar */}
           <div className="flex w-full items-center gap-2 text-[11px] font-mono text-neutral-400">
-            <span>{formatTime(currentTime)}</span>
+            <span>{isLoading && currentTime === 0 ? 'Loading...' : formatTime(currentTime)}</span>
             <div
               onClick={handleSliderClick}
               className="group relative h-2 flex-1 rounded-full bg-neutral-800 cursor-pointer overflow-hidden"
             >
               <div
-                className="h-full bg-gradient-to-r from-amber-500 to-amber-300"
-                style={{ width: `${progressPercent}%` }}
+                className={`h-full bg-gradient-to-r from-amber-500 to-amber-300 ${
+                  isLoading && currentTime === 0 ? 'w-1/3 animate-pulse' : ''
+                }`}
+                style={isLoading && currentTime === 0 ? undefined : { width: `${progressPercent}%` }}
               />
             </div>
             <span>{formatTime(duration)}</span>
