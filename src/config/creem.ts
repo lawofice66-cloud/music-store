@@ -1070,3 +1070,356 @@ export const CREEM_PRODUCTS_LIST = [
   CREEM_CONFIG.products.pack,
   CREEM_CONFIG.products.permanent,
 ];
+
+const TYPO_BASE_KEY_MAP: Record<string, string> = {
+  'what the rood took': 'what the road took',
+  'evry little thing': 'every little thing',
+  'tonight feel like forever': 'tonight feels like forever',
+  "on guette l'horizon": 'chasing the horizon',
+};
+
+const CANONICAL_DISPLAY_TITLES: Record<string, string> = {
+  'what the road took': 'What the road took',
+  'every little thing': 'Every little thing',
+  'tonight feels like forever': 'Tonight feels like forever',
+};
+
+export function detectStemAndBaseTitle(
+  rawTitle?: string,
+  category?: string
+): {
+  baseKey: string;
+  cleanTitle: string;
+  stemType: 'chanson' | 'instrumental' | 'acapella';
+  stemLabel: 'Song' | 'Instrumental' | 'Acapella';
+} {
+  const title = (rawTitle || '').trim();
+  const low = normalizeTrackTitle(title);
+  const cat = (category || '').toLowerCase().trim();
+
+  let stemType: 'chanson' | 'instrumental' | 'acapella' = 'chanson';
+  let stemLabel: 'Song' | 'Instrumental' | 'Acapella' = 'Song';
+
+  if (
+    /\b(acapella|acapulca|acapila|accapella|acapela)\b/i.test(low) ||
+    cat === 'accapella' ||
+    cat === 'acapella'
+  ) {
+    stemType = 'acapella';
+    stemLabel = 'Acapella';
+  } else if (
+    /\b(instrumental|intrumental|instrumentale|instru)\b/i.test(low) ||
+    cat === 'instrumentale' ||
+    cat === 'instrumental'
+  ) {
+    stemType = 'instrumental';
+    stemLabel = 'Instrumental';
+  }
+
+  let cleanTitle = title
+    .replace(
+      /\s*[\(\-\[]\s*(?:instrumental|intrumental|instrumentale|instru|acapella|acapulca|acapila|accapella|acapela|vocal)s?\s*[\)\]]?\s*$/i,
+      ''
+    )
+    .replace(
+      /\s+(?:instrumental|intrumental|instrumentale|acapella|acapulca|acapila|accapella|acapela)\s*$/i,
+      ''
+    )
+    .replace(/[\s\-]+$/, '')
+    .trim();
+
+  if (!cleanTitle) {
+    cleanTitle = title || 'Untitled Track';
+  }
+
+  const rawKey = normalizeTrackTitle(cleanTitle);
+  const baseKey = TYPO_BASE_KEY_MAP[rawKey] || rawKey;
+  if (CANONICAL_DISPLAY_TITLES[baseKey]) {
+    cleanTitle = CANONICAL_DISPLAY_TITLES[baseKey];
+  }
+
+  return {
+    baseKey,
+    cleanTitle,
+    stemType,
+    stemLabel,
+  };
+}
+
+export const CANONICAL_SONG_STEM_LINKS: Record<
+  string,
+  { chanson?: string; instrumental?: string; acapella?: string }
+> = {
+  'best part of my day': {
+    chanson: 'https://www.creem.io/payment/prod_6yyQFVIsDhHAxG3OijMfCi',
+    instrumental: 'https://www.creem.io/payment/prod_nF6NguEyJlRYGXNTjKEt5',
+    acapella: 'https://www.creem.io/payment/prod_3BNCDLWnSNBj5w05Idhg82',
+  },
+  'beyond the city lights': {
+    chanson: 'https://www.creem.io/payment/prod_5trCQL3divQ3ahOTd9HJQg',
+    instrumental: 'https://www.creem.io/payment/prod_4lrwXmXupHeGwGxnBYPqCO',
+  },
+  'born for the ride': {
+    chanson: 'https://www.creem.io/payment/prod_2ZIIEXB3kYRZmPDa21UZPw',
+    instrumental: 'https://www.creem.io/payment/prod_tbiT9odo2V4ci4mdars8u',
+  },
+  'chasing the horizon': {
+    chanson: 'https://www.creem.io/payment/prod_32JNc7EYTnZJMFKHzAq3vp',
+    instrumental: 'https://www.creem.io/payment/prod_45iMn8YvC2Cg9QPpahzv3n',
+  },
+  'dancing into your heart': {
+    chanson: 'https://www.creem.io/payment/prod_4iSYrP97aT5OQqC3mRFcnw',
+    instrumental: 'https://www.creem.io/payment/prod_6aFYPtt2YbdTimyCJEXuQk',
+    acapella: 'https://www.creem.io/payment/prod_16eBgXCJDxQwawiPPKPn5K',
+  },
+  'dardih chawi': {
+    instrumental: 'https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5',
+  },
+  'drive me home tonight': {
+    chanson: 'https://www.creem.io/payment/prod_4TipesmgYFHYVCmquUiVUJ',
+    instrumental: 'https://www.creem.io/payment/prod_3t9vQLgf4SayOQ9mXbI1tK',
+    acapella: 'https://www.creem.io/payment/prod_1tqByFquue6bXAyd88Cwih',
+  },
+  'electric hearts': {
+    chanson: 'https://www.creem.io/payment/prod_6PzFnKh0leI4PQX7663lZq',
+    instrumental: 'https://www.creem.io/payment/prod_3GaFMJZ46S9Kl3eHRaae5J',
+  },
+  'electric tonight': {
+    chanson: 'https://www.creem.io/payment/prod_3rYv26WZqOyRMnEKdvCsVi',
+    instrumental: 'https://www.creem.io/payment/prod_5gzo8WwEVnO8HlTlccDFd0',
+  },
+  'every little thing': {
+    chanson: 'https://www.creem.io/payment/prod_BcDGlJLAXecaxjZSgYBTU',
+    instrumental: 'https://www.creem.io/payment/prod_7JWelQPiyqqRriF7EYBQE3',
+    acapella: 'https://www.creem.io/payment/prod_6dObHFVdXcO1gtJOua4LX8',
+  },
+  'fire in the night': {
+    chanson: 'https://www.creem.io/payment/prod_7arEvjXPThXEnb605ilDHW',
+    instrumental: 'https://www.creem.io/payment/prod_10wPthlw0zQWwMIkBzaVON',
+  },
+  'golden skies': {
+    chanson: 'https://www.creem.io/payment/prod_4FtzdqkqZILdgYgY6XPCSw',
+    instrumental: 'https://www.creem.io/payment/prod_2uVMbTiOiTTJT0sPYataP8',
+  },
+  'into the wild': {
+    chanson: 'https://www.creem.io/payment/prod_29jAlNTxGEFa8fU9a817gL',
+    instrumental: 'https://www.creem.io/payment/prod_3B61QXlqYOJybLiXW5E0OZ',
+  },
+  'lost in the lights': {
+    chanson: 'https://www.creem.io/payment/prod_4Qa6g1VKKAhnLicBA2XGCe',
+    instrumental: 'https://www.creem.io/payment/prod_269zohYamYmaYu8DMVbW85',
+    acapella: 'https://www.creem.io/payment/prod_4IKWjdLjuvpnrVZRy0ZNJ0',
+  },
+  'love found us dancing': {
+    chanson: 'https://www.creem.io/payment/prod_6xA2WsTIhhzGeV4FAdXrAL',
+    instrumental: 'https://www.creem.io/payment/prod_5j3zd52GR4t99r7YGOOaGZ',
+    acapella: 'https://www.creem.io/payment/prod_5Xd9XnW0eic8ITLkNu0Gj9',
+  },
+  'love looks good on us': {
+    chanson: 'https://www.creem.io/payment/prod_2QDmBwChn0vXnYz2ztkxHr',
+    instrumental: 'https://www.creem.io/payment/prod_X65MGwY4CpFhoLflsgxQN',
+    acapella: 'https://www.creem.io/payment/prod_5RlaqkD68WiSbH9D8pbY9J',
+  },
+  'make our own sunshine': {
+    chanson: 'https://www.creem.io/payment/prod_4j6DpSyPzzlOzRQSXbmXDG',
+    instrumental: 'https://www.creem.io/payment/prod_mEGEmZGxenEH32DoU3T6C',
+    acapella: 'https://www.creem.io/payment/prod_1hwKIKh9VTWzAbyhEOGCG1',
+  },
+  'monday feels like friday': {
+    chanson: 'https://www.creem.io/payment/prod_3hRsNPo6WM5Mv8eTgsKm9h',
+    instrumental: 'https://www.creem.io/payment/prod_Nfu7VZS4jSld0m16oQsmp',
+    acapella: 'https://www.creem.io/payment/prod_DfAL2jOWPcC0D25iH2sAD',
+  },
+  'no sleep tonight': {
+    chanson: 'https://www.creem.io/payment/prod_3LzXbD08HUgyiJEIXR5QLT',
+    instrumental: 'https://www.creem.io/payment/prod_4wHv2qEWMJMShwy755PBbs',
+    acapella: 'https://www.creem.io/payment/prod_3jTj29LFIJejjrq5RSrtZw',
+  },
+  'one more song': {
+    chanson: 'https://www.creem.io/payment/prod_35Q7aIjGGww5fGLNnPIpRT',
+    instrumental: 'https://www.creem.io/payment/prod_4Vu0ljV8Rm4LHmsmjDHz3h',
+    acapella: 'https://www.creem.io/payment/prod_44DxyiLsv1xpyVoM1Ux0Tn',
+  },
+  'the world is still awake': {
+    chanson: 'https://www.creem.io/payment/prod_7UPvFSeDS45rXAhDtHfBJt',
+    instrumental: 'https://www.creem.io/payment/prod_4XjN7xEn2tf1Ztp858Jd0E',
+    acapella: 'https://www.creem.io/payment/prod_6vHd9ioGAjIhB2XoqonYOc',
+  },
+  'tonight feels like forever': {
+    chanson: 'https://www.creem.io/payment/prod_2B1SY3w1KerFM8XfP4eIu9',
+    instrumental: 'https://www.creem.io/payment/prod_5ECxJc7PXPT3mzy1EIGZzU',
+    acapella: 'https://www.creem.io/payment/prod_7UKFp1VPqPPYgYEeYB0PJU',
+  },
+  'tonight we run': {
+    instrumental: 'https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy',
+  },
+  'under the city lights': {
+    chanson: 'https://www.creem.io/payment/prod_h3VWaz1MSktrWWhm8KTKC',
+    instrumental: 'https://www.creem.io/payment/prod_7h9PGl0ji9lcaW3XytcFQS',
+    acapella: 'https://www.creem.io/payment/prod_6FkNgsvIgtkbAMuptXaZTV',
+  },
+  'we own this night': {
+    chanson: 'https://www.creem.io/payment/prod_3bqYoNNSwimGyr5TUww9cf',
+    instrumental: 'https://www.creem.io/payment/prod_2tFrQ0LUW7xWaRQEU9zSZY',
+    acapella: 'https://www.creem.io/payment/prod_442T1MYMaKQqJNgcH1Iyvu',
+  },
+  'what the road took': {
+    chanson: 'https://www.creem.io/payment/prod_KL0VR0dyEp9CO5PPzKiQq',
+    instrumental: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M',
+    acapella: 'https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm',
+  },
+  'where love leads': {
+    chanson: 'https://www.creem.io/payment/prod_QGL2gJJn76bGiJQYv8CWD',
+    instrumental: 'https://www.creem.io/payment/prod_7bXEcxvNHMrhk820FPZzW0',
+    acapella: 'https://www.creem.io/payment/prod_1baZvjiV7NTVuuoAPDFvpa',
+  },
+  'where the dust meet the sky': {
+    chanson: 'https://www.creem.io/payment/prod_1I6bbhXAfo9KEf1rYHsVVE',
+    instrumental: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
+  },
+  'you turned my world around': {
+    chanson: 'https://www.creem.io/payment/prod_uNqRGkNlaldl1Iln67dn2',
+    instrumental: 'https://www.creem.io/payment/prod_2sSwQ2Ez1QJkiaZimD6fMl',
+    acapella: 'https://www.creem.io/payment/prod_12ZkQNdRlEyNR3CLGhTgmS',
+  },
+};
+
+export interface ResolvedTrackStemButton {
+  type: 'chanson' | 'instrumental' | 'acapella';
+  label: 'Song' | 'Instrumental' | 'Acapella';
+  url: string;
+  price: number;
+  status: 'released' | 'unreleased';
+}
+
+export function getTrackStemButtons(track: {
+  id?: string;
+  title?: string;
+  status?: 'released' | 'unreleased' | string;
+  category?: string;
+  price?: number;
+  creemUrl?: string;
+  creemInstrumentalUrl?: string;
+  creemAcapellaUrl?: string;
+  creemLabel?: string;
+  stems?: Array<{
+    type: 'chanson' | 'instrumental' | 'acapella';
+    label: 'Song' | 'Chanson' | 'Instrumental' | 'Acapella';
+    url: string;
+    price: number;
+    status: 'released' | 'unreleased';
+  }>;
+  adminModified?: boolean;
+}): ResolvedTrackStemButton[] {
+  const { baseKey, stemType } = detectStemAndBaseTitle(track.title, track.category);
+  const canonicalStems = CANONICAL_SONG_STEM_LINKS[baseKey];
+  const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
+  const defaultPrice =
+    typeof track.price === 'number' && !Number.isNaN(track.price) && track.price > 0
+      ? track.price
+      : isUnreleased
+      ? CREEM_CONFIG.products.unreleasedWav.price
+      : CREEM_CONFIG.products.releasedMp3.price;
+  const defaultStatus: 'released' | 'unreleased' = isUnreleased ? 'unreleased' : 'released';
+
+  const stemPriceByType: Partial<Record<'chanson' | 'instrumental' | 'acapella', number>> = {};
+  const stemStatusByType: Partial<
+    Record<'chanson' | 'instrumental' | 'acapella', 'released' | 'unreleased'>
+  > = {};
+  const stemUrlFromArray: Partial<Record<'chanson' | 'instrumental' | 'acapella', string>> = {};
+
+  if (Array.isArray(track.stems)) {
+    for (const s of track.stems) {
+      if (s && s.type && s.url && s.url.startsWith('https://')) {
+        stemUrlFromArray[s.type] = s.url.trim();
+        if (typeof s.price === 'number' && s.price > 0) {
+          stemPriceByType[s.type] = s.price;
+        }
+        if (s.status === 'released' || s.status === 'unreleased') {
+          stemStatusByType[s.type] = s.status;
+        }
+      }
+    }
+  }
+
+  const primaryCreem = getTrackCreemLink(track)?.url || '';
+
+  // Resolve Chanson URL
+  let chansonUrl = '';
+  if (track.creemUrl !== undefined && track.adminModified) {
+    chansonUrl = track.creemUrl.trim();
+  } else if (track.creemUrl && track.creemUrl.startsWith('https://')) {
+    // Only use track.creemUrl as chansonUrl if this isn't an instrumental-only track
+    if (canonicalStems && !canonicalStems.chanson && stemType !== 'chanson') {
+      chansonUrl = '';
+    } else {
+      chansonUrl = track.creemUrl.trim();
+    }
+  } else if (stemUrlFromArray.chanson) {
+    chansonUrl = stemUrlFromArray.chanson;
+  } else if (canonicalStems?.chanson) {
+    chansonUrl = canonicalStems.chanson;
+  } else if (stemType === 'chanson' && primaryCreem) {
+    chansonUrl = primaryCreem;
+  }
+
+  // Resolve Instrumental URL
+  let instrumentalUrl = '';
+  if (track.creemInstrumentalUrl !== undefined && track.adminModified) {
+    instrumentalUrl = track.creemInstrumentalUrl.trim();
+  } else if (track.creemInstrumentalUrl && track.creemInstrumentalUrl.startsWith('https://')) {
+    instrumentalUrl = track.creemInstrumentalUrl.trim();
+  } else if (stemUrlFromArray.instrumental) {
+    instrumentalUrl = stemUrlFromArray.instrumental;
+  } else if (canonicalStems?.instrumental) {
+    instrumentalUrl = canonicalStems.instrumental;
+  } else if (stemType === 'instrumental' && primaryCreem && !chansonUrl) {
+    instrumentalUrl = primaryCreem;
+  }
+
+  // Resolve Acapella URL
+  let acapellaUrl = '';
+  if (track.creemAcapellaUrl !== undefined && track.adminModified) {
+    acapellaUrl = track.creemAcapellaUrl.trim();
+  } else if (track.creemAcapellaUrl && track.creemAcapellaUrl.startsWith('https://')) {
+    acapellaUrl = track.creemAcapellaUrl.trim();
+  } else if (stemUrlFromArray.acapella) {
+    acapellaUrl = stemUrlFromArray.acapella;
+  } else if (canonicalStems?.acapella) {
+    acapellaUrl = canonicalStems.acapella;
+  } else if (stemType === 'acapella' && primaryCreem && !chansonUrl) {
+    acapellaUrl = primaryCreem;
+  }
+
+  const buttons: ResolvedTrackStemButton[] = [];
+  if (chansonUrl && chansonUrl.startsWith('https://')) {
+    buttons.push({
+      type: 'chanson',
+      label: 'Song',
+      url: chansonUrl,
+      price: stemPriceByType.chanson ?? defaultPrice,
+      status: stemStatusByType.chanson ?? defaultStatus,
+    });
+  }
+  if (instrumentalUrl && instrumentalUrl.startsWith('https://')) {
+    buttons.push({
+      type: 'instrumental',
+      label: 'Instrumental',
+      url: instrumentalUrl,
+      price: stemPriceByType.instrumental ?? defaultPrice,
+      status: stemStatusByType.instrumental ?? defaultStatus,
+    });
+  }
+  if (acapellaUrl && acapellaUrl.startsWith('https://')) {
+    buttons.push({
+      type: 'acapella',
+      label: 'Acapella',
+      url: acapellaUrl,
+      price: stemPriceByType.acapella ?? defaultPrice,
+      status: stemStatusByType.acapella ?? defaultStatus,
+    });
+  }
+
+  return buttons;
+}
+

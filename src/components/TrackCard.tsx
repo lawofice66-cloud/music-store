@@ -1,7 +1,7 @@
 import React from 'react';
-import { Play, Pause, ShoppingCart, Disc, Sparkles, Heart, Headphones, ExternalLink, FileText, Clock, Loader2 } from 'lucide-react';
+import { Play, Pause, Disc, Sparkles, Heart, Headphones, Link2, FileText, Clock, Loader2 } from 'lucide-react';
 import { Track } from '../types';
-import { CREEM_CONFIG, getTrackCreemLink } from '../config/creem';
+import { CREEM_CONFIG, getTrackStemButtons } from '../config/creem';
 
 interface TrackCardProps {
   track: Track;
@@ -26,8 +26,6 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   isLiked = false,
   onTogglePlay,
   onToggleLike,
-  onBuy,
-  onOpenPdf,
 }) => {
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const cover =
@@ -36,13 +34,21 @@ export const TrackCard: React.FC<TrackCardProps> = ({
     'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80';
   const trackBpm = track.bpm || 120;
   const trackKey = track.key || 'Am';
-  const trackTags =
-    Array.isArray(track.tags) && track.tags.length > 0
-      ? track.tags
-      : [track.category || 'Beat', 'Studio Master'];
 
   const { releasedMp3, wavUnreleased } = CREEM_CONFIG.products;
-  const creemLink = getTrackCreemLink(track);
+  const stemButtons = getTrackStemButtons(track);
+  const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
+  const cardPrice =
+    typeof track.price === 'number' && !Number.isNaN(track.price) && track.price > 0
+      ? track.price
+      : isUnreleased
+      ? wavUnreleased.price
+      : releasedMp3.price;
+
+  // Check if stem versions have mixed prices (e.g. one is $1.00 Released and another is $2.45 Unreleased)
+  const hasMixedPrices =
+    stemButtons.length > 1 &&
+    new Set(stemButtons.map((b) => Number(b.price).toFixed(2))).size > 1;
 
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -60,7 +66,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   return (
     <div
       id={`track-card-${track.id}`}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#12141d] to-[#0c0d14] p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#131521] to-[#0c0d14] p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
     >
       <div>
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-900 border border-neutral-800">
@@ -74,14 +80,14 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
-            {track.status === 'unreleased' ? (
+            {isUnreleased ? (
               <span className="rounded-md bg-emerald-500 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
-                UNRELEASED ({wavUnreleased.priceFormatted})
+                UNRELEASED
               </span>
             ) : (
               <span className="rounded-md bg-rose-500 text-white px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1">
-                RELEASED ({releasedMp3.priceFormatted})
+                RELEASED
               </span>
             )}
             <span className="rounded-md bg-black/75 backdrop-blur-md px-2 py-0.5 text-xs font-mono font-bold text-amber-400 border border-amber-500/30">
@@ -168,35 +174,22 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           )}
         </div>
 
-        <div className="mt-4">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors tracking-wide">
-              {track.title}
-            </h3>
-            <span className="text-xs font-mono text-neutral-400 shrink-0">
-              {CREEM_CONFIG.brandName}
-            </span>
-          </div>
-
-          <p className="mt-1.5 text-xs text-neutral-400 line-clamp-2 leading-relaxed min-h-[32px]">
-            {track.description}
+        {/* Clean Title, Brand Subtitle & Single Price Display */}
+        <div className="mt-4 text-center">
+          <h3 className="text-lg sm:text-xl font-black text-white group-hover:text-amber-400 transition-colors tracking-wide uppercase">
+            {track.title}
+          </h3>
+          <p className="mt-1 text-xs font-mono tracking-[0.22em] text-amber-400/90 uppercase">
+            {CREEM_CONFIG.brandName}
           </p>
-
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {trackTags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="rounded bg-neutral-800/80 px-2 py-0.5 text-[11px] font-medium text-neutral-300 border border-neutral-700/60"
-              >
-                #{tag}
-              </span>
-            ))}
+          <div className="mt-2 text-2xl font-black text-amber-400 tracking-tight">
+            ${cardPrice.toFixed(2)}
           </div>
         </div>
       </div>
 
-      {/* Audio Player Preview Bar & Clean Buy Button */}
-      <div className="mt-5 space-y-3 pt-3 border-t border-neutral-800/80">
+      {/* Audio Preview Bar + 1 to 3 Creem Version Buttons */}
+      <div className="mt-4 space-y-3 pt-3 border-t border-neutral-800/80">
         <div
           role="button"
           tabIndex={0}
@@ -242,19 +235,35 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
         </div>
 
-        {/* Direct Creem Store Link or Coming Soon */}
-        {creemLink ? (
-          <a
-            href={creemLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            id={`buy-track-btn-${track.id}`}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
+        {/* Creem Stem Buttons (Chanson / Instrumental / Acapella) */}
+        {stemButtons.length > 0 ? (
+          <div
+            className={`grid gap-2 ${
+              stemButtons.length === 3
+                ? 'grid-cols-3'
+                : stemButtons.length === 2
+                ? 'grid-cols-2'
+                : 'grid-cols-1'
+            }`}
           >
-            <ShoppingCart className="h-4 w-4 fill-black/20" />
-            <span>Buy on Creem</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+            {stemButtons.map((stem) => (
+              <a
+                key={stem.type}
+                href={stem.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`buy-stem-${stem.type}-${track.id}`}
+                title={`${track.title} — ${stem.label} ($${stem.price.toFixed(2)})`}
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/60 bg-[#151722] hover:bg-amber-500 hover:text-black hover:border-amber-400 px-2.5 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400 shadow-md transition-all active:scale-95 cursor-pointer"
+              >
+                <Link2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">
+                  {stem.label.toUpperCase()}
+                  {hasMixedPrices ? ` ($${stem.price.toFixed(2)})` : ''}
+                </span>
+              </a>
+            ))}
+          </div>
         ) : (
           <div
             id={`buy-track-btn-${track.id}`}
@@ -268,8 +277,10 @@ export const TrackCard: React.FC<TrackCardProps> = ({
 
         {/* Quick Footer Link */}
         <div className="flex items-center justify-between gap-2 text-[10px] pt-1 border-t border-neutral-800/60 font-mono">
-          <span className={creemLink ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
-            {creemLink ? creemLink.label : 'Coming Soon on Creem'}
+          <span className={stemButtons.length > 0 ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
+            {stemButtons.length > 0
+              ? `${stemButtons.map((s) => s.label).join(' • ')} • ${isUnreleased ? 'WAV License' : 'MP3 License'}`
+              : 'Coming Soon on Creem'}
           </span>
           <a
             href="/?view=licenses"
@@ -285,3 +296,4 @@ export const TrackCard: React.FC<TrackCardProps> = ({
     </div>
   );
 };
+

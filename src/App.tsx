@@ -191,8 +191,28 @@ function StoreApp() {
   // Specific counts for Inédites (Unreleased) vs Released and categories
   const unreleasedTracks = useMemo(() => tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased'), [tracks]);
   const releasedTracks = useMemo(() => tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased'), [tracks]);
-  const instrumentalsTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'instrumentale' || t.tags?.some(tag => tag.toLowerCase().includes('instrument'))), [tracks]);
-  const acapellaTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'accapella' || t.tags?.some(tag => tag.toLowerCase().includes('acap') || tag.toLowerCase().includes('accap'))), [tracks]);
+  const instrumentalsTracks = useMemo(
+    () =>
+      tracks.filter(
+        (t) =>
+          Boolean(t.creemInstrumentalUrl) ||
+          t.stems?.some((s) => s.type === 'instrumental') ||
+          (t.category || '').toLowerCase() === 'instrumentale' ||
+          t.tags?.some((tag) => tag.toLowerCase().includes('instrument'))
+      ),
+    [tracks]
+  );
+  const acapellaTracks = useMemo(
+    () =>
+      tracks.filter(
+        (t) =>
+          Boolean(t.creemAcapellaUrl) ||
+          t.stems?.some((s) => s.type === 'acapella') ||
+          (t.category || '').toLowerCase() === 'accapella' ||
+          t.tags?.some((tag) => tag.toLowerCase().includes('acap') || tag.toLowerCase().includes('accap'))
+      ),
+    [tracks]
+  );
   const frenchTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'francais' || t.tags?.some(tag => tag.toLowerCase().includes('francais') || tag.toLowerCase().includes('french'))), [tracks]);
   const englishTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'anglais' || t.tags?.some(tag => tag.toLowerCase().includes('anglais') || tag.toLowerCase().includes('english'))), [tracks]);
 
@@ -209,9 +229,17 @@ function StoreApp() {
       } else if (selectedTag === 'released') {
         matchesTag = (t.status || '').toLowerCase() !== 'unreleased';
       } else if (selectedTag === 'instrumentals') {
-        matchesTag = (t.category || '').toLowerCase() === 'instrumentale' || t.tags?.some(tag => tag.toLowerCase().includes('instrument'));
+        matchesTag =
+          Boolean(t.creemInstrumentalUrl) ||
+          Boolean(t.stems?.some((s) => s.type === 'instrumental')) ||
+          (t.category || '').toLowerCase() === 'instrumentale' ||
+          Boolean(t.tags?.some((tag) => tag.toLowerCase().includes('instrument')));
       } else if (selectedTag === 'acapella') {
-        matchesTag = (t.category || '').toLowerCase() === 'accapella' || t.tags?.some(tag => tag.toLowerCase().includes('acap') || tag.toLowerCase().includes('accap'));
+        matchesTag =
+          Boolean(t.creemAcapellaUrl) ||
+          Boolean(t.stems?.some((s) => s.type === 'acapella')) ||
+          (t.category || '').toLowerCase() === 'accapella' ||
+          Boolean(t.tags?.some((tag) => tag.toLowerCase().includes('acap') || tag.toLowerCase().includes('accap')));
       } else if (selectedTag === 'french') {
         matchesTag = (t.category || '').toLowerCase() === 'francais' || t.tags?.some(tag => tag.toLowerCase().includes('francais') || tag.toLowerCase().includes('french'));
       } else if (selectedTag === 'english') {

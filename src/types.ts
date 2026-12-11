@@ -1,3 +1,13 @@
+export interface TrackStemVersion {
+  type: 'chanson' | 'instrumental' | 'acapella';
+  label: 'Song' | 'Instrumental' | 'Acapella';
+  url: string;
+  price: number;
+  status: 'released' | 'unreleased';
+  trackId?: string;
+  audioPreviewUrl?: string;
+}
+
 export interface Track {
   id: string;
   title: string;
@@ -24,7 +34,11 @@ export interface Track {
   exclusivePrice?: number;
   featured?: boolean;
   creemUrl?: string;
+  creemInstrumentalUrl?: string;
+  creemAcapellaUrl?: string;
   creemLabel?: string;
+  stems?: TrackStemVersion[];
+  stemTrackIds?: string[];
   adminModified?: boolean;
 }
 

@@ -52,7 +52,7 @@ import {
   apiSavePaymentConfig,
   apiUpdateOrderStatus,
 } from '../utils/api';
-import { CREEM_CONFIG, TRACK_CREEM_LINKS, getTrackCreemLink } from '../config/creem';
+import { CREEM_CONFIG, TRACK_CREEM_LINKS, getTrackCreemLink, getTrackStemButtons } from '../config/creem';
 
 interface AdminPanelProps {
   tracks: Track[];
@@ -198,6 +198,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       audioPreset: 'drill_dark',
       downloadFileName: 'FALLEN75_NewTrack_Master.zip',
       creemUrl: '',
+      creemInstrumentalUrl: '',
+      creemAcapellaUrl: '',
       featured: false,
     });
     setAudioStorageType(null);
@@ -228,13 +230,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       latestTrack.category && validCategories.includes(latestTrack.category)
         ? latestTrack.category
         : 'anglais';
-    const resolvedCreem = latestTrack.creemUrl || getTrackCreemLink(latestTrack)?.url || '';
+    const stemButtons = getTrackStemButtons(latestTrack);
+    const chansonStem = stemButtons.find((s) => s.type === 'chanson');
+    const instrStem = stemButtons.find((s) => s.type === 'instrumental');
+    const acapStem = stemButtons.find((s) => s.type === 'acapella');
+    const resolvedCreem =
+      chansonStem?.url ||
+      (stemButtons.length === 0 ? latestTrack.creemUrl || getTrackCreemLink(latestTrack)?.url || '' : '');
     setTrackForm({
       ...latestTrack,
       price: numPrice,
       status: computedStatus,
       category: existingCategory,
       creemUrl: resolvedCreem,
+      creemInstrumentalUrl: instrStem?.url || latestTrack.creemInstrumentalUrl || '',
+      creemAcapellaUrl: acapStem?.url || latestTrack.creemAcapellaUrl || '',
       mp3Price:
         latestTrack.mp3Price !== undefined
           ? Number(latestTrack.mp3Price)
@@ -354,6 +364,53 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           ? existingTrack.audioPreviewUrl
           : '';
 
+      const cleanChansonUrl = trackForm.creemUrl !== undefined ? trackForm.creemUrl.trim() : '';
+      const cleanInstrumentalUrl =
+        trackForm.creemInstrumentalUrl !== undefined ? trackForm.creemInstrumentalUrl.trim() : '';
+      const cleanAcapellaUrl =
+        trackForm.creemAcapellaUrl !== undefined ? trackForm.creemAcapellaUrl.trim() : '';
+
+      const customStems = [
+        cleanChansonUrl.startsWith('https://')
+          ? {
+              type: 'chanson' as const,
+              label: 'Song' as const,
+              url: cleanChansonUrl,
+              price: numPrice,
+              status: targetStatus,
+            }
+          : null,
+        cleanInstrumentalUrl.startsWith('https://')
+          ? {
+              type: 'instrumental' as const,
+              label: 'Instrumental' as const,
+              url: cleanInstrumentalUrl,
+              price: numPrice,
+              status: targetStatus,
+            }
+          : null,
+        cleanAcapellaUrl.startsWith('https://')
+          ? {
+              type: 'acapella' as const,
+              label: 'Acapella' as const,
+              url: cleanAcapellaUrl,
+              price: numPrice,
+              status: targetStatus,
+            }
+          : null,
+      ].filter(Boolean) as Track['stems'];
+
+      const baseTags =
+        Array.isArray(trackForm.tags) && trackForm.tags.length > 0
+          ? [...trackForm.tags]
+          : ['Studio Master'];
+      if (cleanInstrumentalUrl && !baseTags.includes('Instrumental')) {
+        baseTags.push('Instrumental');
+      }
+      if (cleanAcapellaUrl && !baseTags.includes('Acapella')) {
+        baseTags.push('Acapella');
+      }
+
       const trackToSave: Track = {
         ...(existingTrack || {}),
         id: editingTrackId || `track_${Date.now()}`,
@@ -367,14 +424,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         currency: trackForm.currency || '$',
         bpm: Number(trackForm.bpm) || 140,
         key: trackForm.key || 'D Minor',
-        tags: Array.isArray(trackForm.tags) && trackForm.tags.length > 0 ? trackForm.tags : ['Studio Master'],
+        tags: baseTags,
         coverImage: cleanFormCover,
         audioPreviewUrl: cleanFormAudio,
         audioPreset: trackForm.audioPreset || 'drill_dark',
         downloadFileName:
           trackForm.downloadFileName || `${trackForm.title.trim().replace(/\s+/g, '_')}_Master.zip`,
-        creemUrl: trackForm.creemUrl?.trim() ? trackForm.creemUrl.trim() : undefined,
+        creemUrl: cleanChansonUrl,
+        creemInstrumentalUrl: cleanInstrumentalUrl,
+        creemAcapellaUrl: cleanAcapellaUrl,
         creemLabel: targetStatus === 'unreleased' ? 'WAV License' : 'MP3 License',
+        stems: customStems,
         featured: !!trackForm.featured,
         likes: existingTrack?.likes ?? 42,
         plays: existingTrack?.plays ?? 750,
@@ -1053,20 +1113,64 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 5. LIEN CREEM */}
-                      <div className="rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
-                        <label className="block text-xs font-bold text-white mb-1.5">
-                          5. Lien de paiement Creem (URL Creem directe)
-                        </label>
-                        <input
-                          type="url"
-                          placeholder="https://www.creem.io/payment/prod_..."
-                          value={trackForm.creemUrl || ''}
-                          onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
-                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
-                        />
-                        <p className="text-[11px] text-neutral-400 mt-1">
-                          Collez le lien Creem officiel (ex: <code className="text-amber-300">https://www.creem.io/payment/prod_...</code>).
+                      {/* 5. LES 3 LIENS CREEM (CHANSON / INSTRUMENTAL / ACAPELLA) */}
+                      <div className="rounded-2xl border border-amber-500/30 bg-[#0a0b12] p-4 space-y-3">
+                        <div className="flex items-center justify-between flex-wrap gap-2">
+                          <label className="block text-xs font-black text-amber-400 uppercase tracking-wider">
+                            5. Liens Creem de la carte (Chanson / Instrumental / Acapella)
+                          </label>
+                          <span className="text-[10px] font-mono text-neutral-400">
+                            Seuls les boutons remplis s&apos;affichent sur la carte
+                          </span>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          <div>
+                            <label className="block text-xs font-bold text-white mb-1">
+                              🔗 Lien Creem Chanson
+                            </label>
+                            <input
+                              type="url"
+                              placeholder="https://www.creem.io/payment/prod_... (version Chanson complète)"
+                              value={trackForm.creemUrl || ''}
+                              onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
+                              className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-white mb-1">
+                              🔗 Lien Creem Instrumental <span className="text-neutral-400 font-normal">(optionnel)</span>
+                            </label>
+                            <input
+                              type="url"
+                              placeholder="https://www.creem.io/payment/prod_... (version Instrumental)"
+                              value={trackForm.creemInstrumentalUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, creemInstrumentalUrl: e.target.value })
+                              }
+                              className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-white mb-1">
+                              🔗 Lien Creem Acapella <span className="text-neutral-400 font-normal">(optionnel)</span>
+                            </label>
+                            <input
+                              type="url"
+                              placeholder="https://www.creem.io/payment/prod_... (version Acapella)"
+                              value={trackForm.creemAcapellaUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, creemAcapellaUrl: e.target.value })
+                              }
+                              className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                          </div>
+                        </div>
+
+                        <p className="text-[11px] text-neutral-400">
+                          Chaque lien rempli crée automatiquement son bouton (<strong className="text-amber-300">CHANSON</strong>, <strong className="text-amber-300">INSTRUMENTAL</strong>, <strong className="text-amber-300">ACAPELLA</strong>) dans la même carte.
                         </p>
                       </div>
 
@@ -1314,9 +1418,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <p className="text-xs text-neutral-400 mt-1 truncate">
                                   Catégorie: {track.category || 'anglais'}
                                 </p>
-                                <p className="text-[11px] text-emerald-400/90 truncate mt-1 font-mono">
-                                  {track.creemUrl ? '✓ Lien Creem actif' : '⏳ Sans lien Creem'}
-                                </p>
+                                <div className="flex flex-wrap gap-1 mt-1.5">
+                                  {(() => {
+                                    const activeStems = getTrackStemButtons(track);
+                                    if (activeStems.length === 0) {
+                                      return (
+                                        <span className="text-[11px] text-neutral-500 font-mono">
+                                          ⏳ Sans lien Creem
+                                        </span>
+                                      );
+                                    }
+                                    return activeStems.map((st) => (
+                                      <span
+                                        key={st.type}
+                                        className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-300"
+                                      >
+                                        ✓ {st.label}
+                                      </span>
+                                    ));
+                                  })()}
+                                </div>
                               </div>
                             </div>
                           </div>

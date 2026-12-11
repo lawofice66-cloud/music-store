@@ -1,8 +1,15 @@
-import { Track, PaymentConfig, Order } from '../types';
+import { Track, TrackStemVersion, PaymentConfig, Order } from '../types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack, normalizeTrackTitle } from '../config/creem';
+import {
+  CREEM_CONFIG,
+  getTrackCreemLink,
+  getR2CoverForTrack,
+  normalizeTrackTitle,
+  detectStemAndBaseTitle,
+  getTrackStemButtons,
+} from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v23';
+const TRACKS_KEY = 'fallen75_tracks_v21';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
@@ -59,8 +66,13 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
       track.coverImage && !track.coverImage.startsWith('blob:')
         ? track.coverImage
         : undefined;
+    const { baseKey } = detectStemAndBaseTitle(track.title, track.category);
+    const existing =
+      overrides[track.id] ||
+      (baseKey ? overrides[`base:${baseKey}`] : undefined) ||
+      {};
     const entry: Partial<Track> = {
-      ...(overrides[track.id] || {}),
+      ...existing,
       id: track.id,
       title: track.title,
       description: track.description,
@@ -74,7 +86,11 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
       key: track.key,
       tags: track.tags,
       creemUrl: track.creemUrl,
+      creemInstrumentalUrl: track.creemInstrumentalUrl,
+      creemAcapellaUrl: track.creemAcapellaUrl,
       creemLabel: track.creemLabel,
+      stems: track.stems,
+      stemTrackIds: track.stemTrackIds,
       downloadFileName: track.downloadFileName,
       featured: track.featured,
       likes: track.likes,
@@ -92,6 +108,9 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
     if (normTitle) {
       overrides[`title:${normTitle}`] = entry;
     }
+    if (baseKey) {
+      overrides[`base:${baseKey}`] = entry;
+    }
     localStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(overrides));
 
     // If this track was previously in deleted IDs, un-delete it upon save
@@ -103,6 +122,10 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
     }
     if (normTitle && delSet.has(`title:${normTitle}`)) {
       delSet.delete(`title:${normTitle}`);
+      delChanged = true;
+    }
+    if (baseKey && delSet.has(`base:${baseKey}`)) {
+      delSet.delete(`base:${baseKey}`);
       delChanged = true;
     }
     if (delChanged) {
@@ -118,9 +141,13 @@ export function removeAdminTrackOverride(id: string, title?: string): void {
     const overrides = getAdminTrackOverrides();
     const existing = overrides[id];
     const normTitle = normalizeTrackTitle(title || existing?.title);
+    const { baseKey } = detectStemAndBaseTitle(title || existing?.title);
     delete overrides[id];
     if (normTitle) {
       delete overrides[`title:${normTitle}`];
+    }
+    if (baseKey) {
+      delete overrides[`base:${baseKey}`];
     }
     localStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(overrides));
   } catch {}
@@ -142,12 +169,17 @@ export function addDeletedTrackId(id: string, title?: string): void {
     const set = getDeletedTrackIds();
     set.add(id);
     const canonicalTitle = CANONICAL_STATUS_BY_ID.get(id)?.title;
-    const norm = normalizeTrackTitle(title || canonicalTitle);
+    const targetTitle = title || canonicalTitle;
+    const norm = normalizeTrackTitle(targetTitle);
+    const { baseKey } = detectStemAndBaseTitle(targetTitle);
     if (norm) {
       set.add(`title:${norm}`);
     }
+    if (baseKey) {
+      set.add(`base:${baseKey}`);
+    }
     localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
-    removeAdminTrackOverride(id, title || canonicalTitle);
+    removeAdminTrackOverride(id, targetTitle);
   } catch {}
 }
 
@@ -160,7 +192,12 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     for (const t of rawTracks) {
       if (t && t.id && Boolean(t.adminModified)) {
         const normT = normalizeTrackTitle(t.title);
-        if (!deletedSet.has(t.id) && (!normT || !deletedSet.has(`title:${normT}`))) {
+        const { baseKey } = detectStemAndBaseTitle(t.title, t.category);
+        if (
+          !deletedSet.has(t.id) &&
+          (!normT || !deletedSet.has(`title:${normT}`)) &&
+          (!baseKey || !deletedSet.has(`base:${baseKey}`))
+        ) {
           saveAdminTrackOverride(t);
         }
       }
@@ -172,40 +209,45 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     if (DELETED_DUPLICATE_IDS.has(t.id) || deletedSet.has(t.id)) return true;
     const norm = normalizeTrackTitle(t.title);
     if (norm && deletedSet.has(`title:${norm}`)) return true;
+    const { baseKey } = detectStemAndBaseTitle(t.title, t.category);
+    if (baseKey && deletedSet.has(`base:${baseKey}`)) return true;
     return false;
   };
 
   const filtered: any[] = rawTracks.filter((t) => !isTrackDeleted(t));
   const existingIds = new Set(filtered.map((t) => t.id));
-  const existingNormTitles = new Set(
-    filtered.map((t) => normalizeTrackTitle(t.title)).filter(Boolean)
+  const existingBaseKeys = new Set(
+    filtered.map((t) => detectStemAndBaseTitle(t.title, t.category).baseKey).filter(Boolean)
   );
 
   // Prepend any newly created tracks from Admin overrides that aren't in rawTracks yet
   const customNewTracks: any[] = [];
   for (const [key, ov] of Object.entries(overrides)) {
-    if (key.startsWith('title:')) continue;
+    if (key.startsWith('title:') || key.startsWith('base:')) continue;
     if (!ov || !ov.id || !ov.title) continue;
     if (isTrackDeleted(ov)) continue;
-    const normOv = normalizeTrackTitle(ov.title);
-    if (!existingIds.has(ov.id) && (!normOv || !existingNormTitles.has(normOv))) {
+    const { baseKey: ovBaseKey } = detectStemAndBaseTitle(ov.title, ov.category);
+    if (!existingIds.has(ov.id) && (!ovBaseKey || !existingBaseKeys.has(ovBaseKey))) {
       customNewTracks.push(ov);
       existingIds.add(ov.id);
-      if (normOv) existingNormTitles.add(normOv);
+      if (ovBaseKey) existingBaseKeys.add(ovBaseKey);
     }
   }
 
   const combinedList = [...customNewTracks, ...filtered];
 
-  // NOTE: Do NOT re-inject INITIAL_TRACKS when rawTracks is already populated,
-  // so deleted tracks NEVER come back after Refresh or exiting Edition.
-
-  return combinedList.map((rawTrack) => {
+  // 1. Normalize each individual record
+  const normalizedRecords: Track[] = combinedList.map((rawTrack) => {
     const canonical = CANONICAL_STATUS_BY_ID.get(rawTrack.id);
     const normRawTitle = normalizeTrackTitle(rawTrack.title || canonical?.title);
+    const { baseKey } = detectStemAndBaseTitle(
+      rawTrack.title || canonical?.title,
+      rawTrack.category || canonical?.category
+    );
     const override =
       overrides[rawTrack.id] ||
-      (normRawTitle ? overrides[`title:${normRawTitle}`] : undefined);
+      (normRawTitle ? overrides[`title:${normRawTitle}`] : undefined) ||
+      (baseKey ? overrides[`base:${baseKey}`] : undefined);
 
     const track = override
       ? {
@@ -214,6 +256,14 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           id: rawTrack.id,
           coverImage: override.coverImage || rawTrack.coverImage || (rawTrack as any).cover,
           creemUrl: override.creemUrl !== undefined ? override.creemUrl : rawTrack.creemUrl,
+          creemInstrumentalUrl:
+            override.creemInstrumentalUrl !== undefined
+              ? override.creemInstrumentalUrl
+              : rawTrack.creemInstrumentalUrl,
+          creemAcapellaUrl:
+            override.creemAcapellaUrl !== undefined
+              ? override.creemAcapellaUrl
+              : rawTrack.creemAcapellaUrl,
           audioPreviewUrl:
             override.audioPreviewUrl && !override.audioPreviewUrl.startsWith('blob:')
               ? override.audioPreviewUrl
@@ -295,6 +345,8 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       status: effectiveStatus,
       category: effectiveCategory,
       creemUrl: creemLink ? creemLink.url : track.creemUrl || undefined,
+      creemInstrumentalUrl: track.creemInstrumentalUrl || undefined,
+      creemAcapellaUrl: track.creemAcapellaUrl || undefined,
       creemLabel: creemLink ? creemLink.label : track.creemLabel || (isUnreleased ? 'WAV License' : 'MP3 License'),
       tags: effectiveTags,
       bpm: Number(track.bpm) || 120,
@@ -306,6 +358,144 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       adminModified: isAdminModified,
     };
   });
+
+  // 2. Group multi-stem versions (Chanson + Instrumental + Acapella) of the same song into 1 single card
+  const groupedOrder: string[] = [];
+  const groupsByBaseKey = new Map<
+    string,
+    Array<{
+      track: Track;
+      cleanTitle: string;
+      stemType: 'chanson' | 'instrumental' | 'acapella';
+      stemLabel: 'Song' | 'Instrumental' | 'Acapella';
+    }>
+  >();
+
+  for (const rec of normalizedRecords) {
+    const info = detectStemAndBaseTitle(rec.title, rec.category);
+    const key = info.baseKey || rec.id;
+    if (!groupsByBaseKey.has(key)) {
+      groupedOrder.push(key);
+      groupsByBaseKey.set(key, []);
+    }
+    groupsByBaseKey.get(key)!.push({
+      track: rec,
+      cleanTitle: info.cleanTitle,
+      stemType: info.stemType,
+      stemLabel: info.stemLabel,
+    });
+  }
+
+  const unifiedCatalog: Track[] = [];
+
+  for (const key of groupedOrder) {
+    const items = groupsByBaseKey.get(key) || [];
+    if (items.length === 0) continue;
+
+    // Pick primary record: prefer 'chanson', then 'instrumental', then 'acapella'
+    const chansonItem = items.find((x) => x.stemType === 'chanson');
+    const instrumentalItem = items.find((x) => x.stemType === 'instrumental');
+    const acapellaItem = items.find((x) => x.stemType === 'acapella');
+    const primaryItem = chansonItem || instrumentalItem || acapellaItem || items[0];
+    const baseOverride = overrides[`base:${key}`] || overrides[primaryItem.track.id];
+
+    const stemMap: Partial<
+      Record<'chanson' | 'instrumental' | 'acapella', TrackStemVersion>
+    > = {};
+
+    for (const item of items) {
+      const linkUrl = item.track.creemUrl || getTrackCreemLink(item.track)?.url || '';
+      if (linkUrl && linkUrl.startsWith('https://')) {
+        stemMap[item.stemType] = {
+          type: item.stemType,
+          label: item.stemLabel,
+          url: linkUrl,
+          price: item.track.price,
+          status: item.track.status === 'unreleased' ? 'unreleased' : 'released',
+          trackId: item.track.id,
+          audioPreviewUrl: item.track.audioPreviewUrl,
+        };
+      }
+      // Also preserve any pre-populated stems array on already-grouped records
+      if (Array.isArray(item.track.stems)) {
+        for (const s of item.track.stems) {
+          if (s && s.type && s.url && s.url.startsWith('https://')) {
+            stemMap[s.type] = {
+              ...s,
+              label:
+                s.type === 'chanson'
+                  ? 'Song'
+                  : s.type === 'instrumental'
+                  ? 'Instrumental'
+                  : 'Acapella',
+            };
+          }
+        }
+      }
+    }
+
+    const candidateUnified: Track = {
+      ...primaryItem.track,
+      title:
+        baseOverride?.title && !/\b(instrumental|intrumental|acapella|acapulca|acapila)\b/i.test(baseOverride.title)
+          ? baseOverride.title
+          : chansonItem?.cleanTitle || primaryItem.cleanTitle,
+      audioPreviewUrl:
+        chansonItem?.track.audioPreviewUrl || primaryItem.track.audioPreviewUrl,
+      creemUrl:
+        baseOverride?.creemUrl !== undefined
+          ? baseOverride.creemUrl
+          : stemMap.chanson?.url || primaryItem.track.creemUrl,
+      creemInstrumentalUrl:
+        baseOverride?.creemInstrumentalUrl !== undefined
+          ? baseOverride.creemInstrumentalUrl
+          : stemMap.instrumental?.url || primaryItem.track.creemInstrumentalUrl,
+      creemAcapellaUrl:
+        baseOverride?.creemAcapellaUrl !== undefined
+          ? baseOverride.creemAcapellaUrl
+          : stemMap.acapella?.url || primaryItem.track.creemAcapellaUrl,
+      stems: Object.values(stemMap).filter(Boolean) as TrackStemVersion[],
+      stemTrackIds: Array.from(new Set(items.map((x) => x.track.id))),
+    };
+
+    const resolvedButtons = getTrackStemButtons(candidateUnified);
+    const finalStems: TrackStemVersion[] = resolvedButtons.map((b) => ({
+      type: b.type,
+      label: b.label,
+      url: b.url,
+      price: b.price,
+      status: b.status,
+      trackId: stemMap[b.type]?.trackId || candidateUnified.id,
+      audioPreviewUrl: stemMap[b.type]?.audioPreviewUrl || candidateUnified.audioPreviewUrl,
+    }));
+
+    const hasChanson = finalStems.find((s) => s.type === 'chanson');
+    const hasInstrumental = finalStems.find((s) => s.type === 'instrumental');
+    const hasAcapella = finalStems.find((s) => s.type === 'acapella');
+
+    // Merge tags so category filters (Instrumentale / Acapella / Français / Anglais) find this card
+    const tagSet = new Set<string>(candidateUnified.tags || []);
+    if (hasInstrumental) tagSet.add('Instrumental');
+    if (hasAcapella) tagSet.add('Acapella');
+
+    // Prefer 'anglais' or 'francais' as primary category when Chanson exists
+    const primaryCategory =
+      chansonItem?.track.category ||
+      candidateUnified.category ||
+      'anglais';
+
+    unifiedCatalog.push({
+      ...candidateUnified,
+      category: primaryCategory,
+      tags: Array.from(tagSet),
+      creemUrl: hasChanson?.url || (finalStems.length === 1 ? finalStems[0].url : undefined),
+      creemInstrumentalUrl: hasInstrumental?.url,
+      creemAcapellaUrl: hasAcapella?.url,
+      stems: finalStems,
+    });
+  }
+
+  return unifiedCatalog;
 }
 
 export function getStoredTracks(): Track[] {

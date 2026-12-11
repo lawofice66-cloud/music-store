@@ -2,7 +2,14 @@ import fs from 'fs';
 import path from 'path';
 import { Track, PaymentConfig, Order } from '../src/types';
 import { INITIAL_TRACKS, INITIAL_PAYMENT_CONFIG, INITIAL_ORDERS } from '../src/data/initialData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack, normalizeTrackTitle } from '../src/config/creem';
+import {
+  CREEM_CONFIG,
+  getTrackCreemLink,
+  getR2CoverForTrack,
+  normalizeTrackTitle,
+  detectStemAndBaseTitle,
+  getTrackStemButtons,
+} from '../src/config/creem';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
@@ -41,7 +48,14 @@ function loadDatabase(): DatabaseSchema {
         data.tracks = data.tracks.filter((t: Track) => {
           if (REMOVED_DUPLICATE_IDS.has(t.id)) return false;
           const normTitle = normalizeTrackTitle(t.title || '');
-          if (deletedIds.has(t.id) || (normTitle && deletedIds.has(`title:${normTitle}`))) return false;
+          const { baseKey } = detectStemAndBaseTitle(t.title || '', t.category);
+          if (
+            deletedIds.has(t.id) ||
+            (normTitle && deletedIds.has(`title:${normTitle}`)) ||
+            (baseKey && deletedIds.has(`base:${baseKey}`))
+          ) {
+            return false;
+          }
           return true;
         });
         if (data.tracks.length !== beforeFilterCount) {
@@ -74,12 +88,30 @@ function loadDatabase(): DatabaseSchema {
             changed = true;
           }
           const resolvedLink = getTrackCreemLink(t);
-          const nextUrl = resolvedLink ? resolvedLink.url : undefined;
-          const nextLabel = resolvedLink ? resolvedLink.label : undefined;
+          const nextUrl = resolvedLink ? resolvedLink.url : t.creemUrl;
+          const nextLabel = resolvedLink ? resolvedLink.label : t.creemLabel;
           if (t.creemUrl !== nextUrl || t.creemLabel !== nextLabel) {
             t.creemUrl = nextUrl;
             t.creemLabel = nextLabel;
             changed = true;
+          }
+          const resolvedStems = getTrackStemButtons(t);
+          const chansonStem = resolvedStems.find((s) => s.type === 'chanson');
+          const instrStem = resolvedStems.find((s) => s.type === 'instrumental');
+          const acapStem = resolvedStems.find((s) => s.type === 'acapella');
+          if (!t.adminModified) {
+            if (instrStem && t.creemInstrumentalUrl !== instrStem.url) {
+              t.creemInstrumentalUrl = instrStem.url;
+              changed = true;
+            }
+            if (acapStem && t.creemAcapellaUrl !== acapStem.url) {
+              t.creemAcapellaUrl = acapStem.url;
+              changed = true;
+            }
+            if (chansonStem && t.creemUrl !== chansonStem.url) {
+              t.creemUrl = chansonStem.url;
+              changed = true;
+            }
           }
         }
 
@@ -106,8 +138,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || currentVersion < 9) {
-          data.version = 9;
+        if (changed || currentVersion < 10) {
+          data.version = 10;
           data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
@@ -123,7 +155,7 @@ function loadDatabase(): DatabaseSchema {
     deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 9,
+    version: 10,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -145,11 +177,18 @@ export function getTracks(): Track[] {
   return db.tracks.map((t) => {
     const creemLink = getTrackCreemLink(t);
     const cover = getR2CoverForTrack(t.title, t.coverImage);
+    const stems = getTrackStemButtons(t);
+    const chansonStem = stems.find((s) => s.type === 'chanson');
+    const instrStem = stems.find((s) => s.type === 'instrumental');
+    const acapStem = stems.find((s) => s.type === 'acapella');
     return {
       ...t,
       coverImage: cover,
-      creemUrl: creemLink ? creemLink.url : undefined,
-      creemLabel: creemLink ? creemLink.label : undefined,
+      creemUrl: chansonStem?.url || (creemLink ? creemLink.url : t.creemUrl),
+      creemInstrumentalUrl: instrStem?.url || t.creemInstrumentalUrl,
+      creemAcapellaUrl: acapStem?.url || t.creemAcapellaUrl,
+      creemLabel: creemLink ? creemLink.label : t.creemLabel,
+      stems,
     };
   });
 }
@@ -161,8 +200,8 @@ export function getTrackById(id: string): Track | undefined {
   const creemLink = getTrackCreemLink(t);
   return {
     ...t,
-    creemUrl: creemLink ? creemLink.url : undefined,
-    creemLabel: creemLink ? creemLink.label : undefined,
+    creemUrl: creemLink ? creemLink.url : t.creemUrl,
+    creemLabel: creemLink ? creemLink.label : t.creemLabel,
   };
 }
 
@@ -190,12 +229,17 @@ export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Tra
     currency: trackData.currency || '$',
     adminModified: true,
   };
+  newTrack.stems = getTrackStemButtons(newTrack);
 
   // Remove from deletedIds if re-created
   if (Array.isArray(db.deletedTrackIds)) {
     const normTitle = normalizeTrackTitle(newTrack.title || '');
+    const { baseKey } = detectStemAndBaseTitle(newTrack.title || '', newTrack.category);
     db.deletedTrackIds = db.deletedTrackIds.filter(
-      (d) => d !== id && (!normTitle || d !== `title:${normTitle}`)
+      (d) =>
+        d !== id &&
+        (!normTitle || d !== `title:${normTitle}`) &&
+        (!baseKey || d !== `base:${baseKey}`)
     );
   }
 
@@ -227,7 +271,7 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
       ? prev.category
       : 'anglais';
 
-  db.tracks[index] = {
+  const updated: Track = {
     ...prev,
     ...updates,
     id, // protect id
@@ -238,6 +282,9 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
     wavPrice: updates.wavPrice !== undefined ? Number(updates.wavPrice) : (prev.wavPrice ?? defaultWav),
     adminModified: true,
   } as Track;
+  updated.stems = getTrackStemButtons(updated);
+
+  db.tracks[index] = updated;
   saveDatabase(db);
   return db.tracks[index];
 }
@@ -246,12 +293,22 @@ export function deleteTrack(id: string): boolean {
   const db = loadDatabase();
   const target = db.tracks.find((t) => t.id === id);
   const initialLength = db.tracks.length;
-  db.tracks = db.tracks.filter((t) => t.id !== id);
+  const targetBaseKey = target?.title
+    ? detectStemAndBaseTitle(target.title, target.category).baseKey
+    : '';
+  db.tracks = db.tracks.filter((t) => {
+    if (t.id === id) return false;
+    if (targetBaseKey && detectStemAndBaseTitle(t.title, t.category).baseKey === targetBaseKey) {
+      return false;
+    }
+    return true;
+  });
   const deletedSet = new Set<string>(Array.isArray(db.deletedTrackIds) ? db.deletedTrackIds : []);
   deletedSet.add(id);
   if (target?.title) {
     const normTitle = normalizeTrackTitle(target.title);
     if (normTitle) deletedSet.add(`title:${normTitle}`);
+    if (targetBaseKey) deletedSet.add(`base:${targetBaseKey}`);
   }
   db.deletedTrackIds = Array.from(deletedSet);
   saveDatabase(db);
