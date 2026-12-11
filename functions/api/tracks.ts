@@ -22,6 +22,21 @@ function isAdminAuthorized(request: Request, env: Env): boolean {
   );
 }
 
+function normalizePagesTitle(s?: string): string {
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘`]/g, "'")
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const ON_GUETTE_INSTR = 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh';
+const ON_GUETTE_ACAP = 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn';
+const CHASING_IDS = ['prod_32JNc7EYTnZJMFKHzAq3vp', 'prod_45iMn8YvC2Cg9QPpahzv3n'];
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env } = context;
 
@@ -32,18 +47,40 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         'SELECT * FROM tracks ORDER BY createdAt DESC'
       ).all();
 
-      const parsed = (results || []).map((row: any) => ({
-        ...row,
-        tags: typeof row.tags === 'string' ? JSON.parse(row.tags || '[]') : row.tags,
-        featured: Boolean(row.featured),
-        price: Number(row.price),
-        bpm: Number(row.bpm),
-        likes: Number(row.likes || 0),
-        plays: Number(row.plays || 0),
-      }));
+      const parsed = (results || []).map((row: any) => {
+        const norm = normalizePagesTitle(row.title);
+        const isGuette =
+          norm.includes("on guette l'horizon") || norm.includes('on guette l horizon');
+        const isChasing = norm.includes('chasing the horizon');
+        const cleanUrl = (u?: string) => {
+          const t = (u || '').trim();
+          if (!t || !t.startsWith('https://')) return undefined;
+          if (!isChasing && CHASING_IDS.some((pid) => t.includes(pid))) return undefined;
+          return t;
+        };
+        return {
+          ...row,
+          tags: typeof row.tags === 'string' ? JSON.parse(row.tags || '[]') : row.tags,
+          featured: Boolean(row.featured),
+          price: Number(row.price),
+          bpm: Number(row.bpm),
+          likes: Number(row.likes || 0),
+          plays: Number(row.plays || 0),
+          creemUrl: cleanUrl(row.creemUrl),
+          creemInstrumentalUrl: isGuette
+            ? cleanUrl(row.creemInstrumentalUrl) || ON_GUETTE_INSTR
+            : cleanUrl(row.creemInstrumentalUrl),
+          creemAcapellaUrl: isGuette
+            ? cleanUrl(row.creemAcapellaUrl) || ON_GUETTE_ACAP
+            : cleanUrl(row.creemAcapellaUrl),
+        };
+      });
 
       return new Response(JSON.stringify(parsed), {
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+        },
       });
     } catch (e: any) {
       console.error('D1 error:', e);
@@ -52,7 +89,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   // Fallback if D1 is not yet provisioned in dashboard
   return new Response(JSON.stringify([]), {
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+    },
   });
 };
 

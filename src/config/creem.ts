@@ -655,9 +655,48 @@ export function normalizeTrackTitle(str?: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘`]/g, "'")
     .replace(/-/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+export const ON_GUETTE_LHORIZON_STEM_LINKS = {
+  instrumental: 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh',
+  acapella: 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn',
+} as const;
+
+const CHASING_THE_HORIZON_PROD_IDS = [
+  'prod_32JNc7EYTnZJMFKHzAq3vp',
+  'prod_45iMn8YvC2Cg9QPpahzv3n',
+] as const;
+
+const ON_GUETTE_LHORIZON_PROD_IDS = [
+  'prod_1js7Yk1dTDfWa5fq6pnrh',
+  'prod_4aaL8D0FDBYRnDBOWuOvdn',
+] as const;
+
+export function isOnGuetteLHorizonTitle(title?: string): boolean {
+  const t = normalizeTrackTitle(title);
+  return t.includes("on guette l'horizon") || t.includes('on guette l horizon');
+}
+
+export function isChasingTheHorizonTitle(title?: string): boolean {
+  const t = normalizeTrackTitle(title);
+  return t.includes('chasing the horizon');
+}
+
+export function isLeakedCrossSongUrl(title?: string, url?: string): boolean {
+  if (!url) return false;
+  const isChasing = isChasingTheHorizonTitle(title);
+  const isGuette = isOnGuetteLHorizonTitle(title);
+  if (!isChasing && CHASING_THE_HORIZON_PROD_IDS.some((pid) => url.includes(pid))) {
+    return true;
+  }
+  if (!isGuette && ON_GUETTE_LHORIZON_PROD_IDS.some((pid) => url.includes(pid))) {
+    return true;
+  }
+  return false;
 }
 
 export const R2_COVER_MAP: Record<string, string> = {
@@ -843,12 +882,13 @@ export function getTrackCreemLink(track: {
       (track.title.toLowerCase().includes('somewhere we belong') ||
         track.title.toLowerCase().includes('sous les ponts')));
 
-  // Reject leaked fallback URLs
+  // Reject leaked fallback URLs and cross-song leaked URLs (e.g. Chasing the horizon on On guette l'horizon)
   const isLeakedFallback =
     (!isRichGirl && track.creemUrl?.includes('prod_6dUbQMHt3LYZ5lB2BHSJay')) ||
     (!isOnSestAime && track.creemUrl?.includes('prod_2ImThS2V8ymikfKpEZbaPg')) ||
     (!isSomewhereWeBelong && track.creemUrl?.includes('prod_3s1qg9WF6BsrfLot3WXcUe')) ||
-    track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg');
+    track.creemUrl?.includes('prod_7kcKZnJ8lwBorM0zHm5DLg') ||
+    isLeakedCrossSongUrl(track.title, track.creemUrl);
 
   if (
     track.adminModified &&
@@ -1075,7 +1115,7 @@ const TYPO_BASE_KEY_MAP: Record<string, string> = {
   'what the rood took': 'what the road took',
   'evry little thing': 'every little thing',
   'tonight feel like forever': 'tonight feels like forever',
-  "on guette l'horizon": 'chasing the horizon',
+  'on guette l horizon': "on guette l'horizon",
 };
 
 const CANONICAL_DISPLAY_TITLES: Record<string, string> = {
@@ -1235,6 +1275,10 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
     instrumental: 'https://www.creem.io/payment/prod_4wHv2qEWMJMShwy755PBbs',
     acapella: 'https://www.creem.io/payment/prod_3jTj29LFIJejjrq5RSrtZw',
   },
+  "on guette l'horizon": {
+    instrumental: 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh',
+    acapella: 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn',
+  },
   'one more song': {
     chanson: 'https://www.creem.io/payment/prod_35Q7aIjGGww5fGLNnPIpRT',
     instrumental: 'https://www.creem.io/payment/prod_4Vu0ljV8Rm4LHmsmjDHz3h',
@@ -1312,6 +1356,7 @@ export function getTrackStemButtons(track: {
   adminModified?: boolean;
 }): ResolvedTrackStemButton[] {
   const { baseKey, stemType } = detectStemAndBaseTitle(track.title, track.category);
+  const isOnGuette = isOnGuetteLHorizonTitle(track.title) || baseKey === "on guette l'horizon";
   const canonicalStems = CANONICAL_SONG_STEM_LINKS[baseKey];
   const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
   const defaultPrice =
@@ -1322,6 +1367,13 @@ export function getTrackStemButtons(track: {
       : CREEM_CONFIG.products.releasedMp3.price;
   const defaultStatus: 'released' | 'unreleased' = isUnreleased ? 'unreleased' : 'released';
 
+  const sanitizeStemUrl = (raw?: string): string => {
+    const trimmed = (raw || '').trim();
+    if (!trimmed || !trimmed.startsWith('https://')) return '';
+    if (isLeakedCrossSongUrl(track.title, trimmed)) return '';
+    return trimmed;
+  };
+
   const stemPriceByType: Partial<Record<'chanson' | 'instrumental' | 'acapella', number>> = {};
   const stemStatusByType: Partial<
     Record<'chanson' | 'instrumental' | 'acapella', 'released' | 'unreleased'>
@@ -1330,8 +1382,9 @@ export function getTrackStemButtons(track: {
 
   if (Array.isArray(track.stems)) {
     for (const s of track.stems) {
-      if (s && s.type && s.url && s.url.startsWith('https://')) {
-        stemUrlFromArray[s.type] = s.url.trim();
+      const cleanUrl = sanitizeStemUrl(s?.url);
+      if (s && s.type && cleanUrl) {
+        stemUrlFromArray[s.type] = cleanUrl;
         if (typeof s.price === 'number' && s.price > 0) {
           stemPriceByType[s.type] = s.price;
         }
@@ -1342,18 +1395,24 @@ export function getTrackStemButtons(track: {
     }
   }
 
-  const primaryCreem = getTrackCreemLink(track)?.url || '';
+  const primaryCreem = sanitizeStemUrl(getTrackCreemLink(track)?.url);
+  const cleanTrackCreemUrl = sanitizeStemUrl(track.creemUrl);
+  const cleanTrackInstrUrl = sanitizeStemUrl(track.creemInstrumentalUrl);
+  const cleanTrackAcapUrl = sanitizeStemUrl(track.creemAcapellaUrl);
 
   // Resolve Chanson URL
   let chansonUrl = '';
-  if (track.creemUrl !== undefined && track.adminModified) {
-    chansonUrl = track.creemUrl.trim();
-  } else if (track.creemUrl && track.creemUrl.startsWith('https://')) {
+  if (isOnGuette) {
+    // Preserve ON GUETTE L'HORIZON's existing Song link untouched (never leak Chasing the horizon)
+    chansonUrl = cleanTrackCreemUrl || stemUrlFromArray.chanson || primaryCreem || '';
+  } else if (track.creemUrl !== undefined && track.adminModified) {
+    chansonUrl = cleanTrackCreemUrl;
+  } else if (cleanTrackCreemUrl) {
     // Only use track.creemUrl as chansonUrl if this isn't an instrumental-only track
     if (canonicalStems && !canonicalStems.chanson && stemType !== 'chanson') {
       chansonUrl = '';
     } else {
-      chansonUrl = track.creemUrl.trim();
+      chansonUrl = cleanTrackCreemUrl;
     }
   } else if (stemUrlFromArray.chanson) {
     chansonUrl = stemUrlFromArray.chanson;
@@ -1365,10 +1424,13 @@ export function getTrackStemButtons(track: {
 
   // Resolve Instrumental URL
   let instrumentalUrl = '';
-  if (track.creemInstrumentalUrl !== undefined && track.adminModified) {
-    instrumentalUrl = track.creemInstrumentalUrl.trim();
-  } else if (track.creemInstrumentalUrl && track.creemInstrumentalUrl.startsWith('https://')) {
-    instrumentalUrl = track.creemInstrumentalUrl.trim();
+  if (isOnGuette) {
+    // Hardcoded official Creem Instrumental link for ON GUETTE L'HORIZON (works on PC, mobile, incognito)
+    instrumentalUrl = cleanTrackInstrUrl || ON_GUETTE_LHORIZON_STEM_LINKS.instrumental;
+  } else if (track.creemInstrumentalUrl !== undefined && track.adminModified) {
+    instrumentalUrl = cleanTrackInstrUrl;
+  } else if (cleanTrackInstrUrl) {
+    instrumentalUrl = cleanTrackInstrUrl;
   } else if (stemUrlFromArray.instrumental) {
     instrumentalUrl = stemUrlFromArray.instrumental;
   } else if (canonicalStems?.instrumental) {
@@ -1379,10 +1441,13 @@ export function getTrackStemButtons(track: {
 
   // Resolve Acapella URL
   let acapellaUrl = '';
-  if (track.creemAcapellaUrl !== undefined && track.adminModified) {
-    acapellaUrl = track.creemAcapellaUrl.trim();
-  } else if (track.creemAcapellaUrl && track.creemAcapellaUrl.startsWith('https://')) {
-    acapellaUrl = track.creemAcapellaUrl.trim();
+  if (isOnGuette) {
+    // Hardcoded official Creem Acapella link for ON GUETTE L'HORIZON (works on PC, mobile, incognito)
+    acapellaUrl = cleanTrackAcapUrl || ON_GUETTE_LHORIZON_STEM_LINKS.acapella;
+  } else if (track.creemAcapellaUrl !== undefined && track.adminModified) {
+    acapellaUrl = cleanTrackAcapUrl;
+  } else if (cleanTrackAcapUrl) {
+    acapellaUrl = cleanTrackAcapUrl;
   } else if (stemUrlFromArray.acapella) {
     acapellaUrl = stemUrlFromArray.acapella;
   } else if (canonicalStems?.acapella) {

@@ -184,9 +184,9 @@ export function getTracks(): Track[] {
     return {
       ...t,
       coverImage: cover,
-      creemUrl: chansonStem?.url || (creemLink ? creemLink.url : t.creemUrl),
-      creemInstrumentalUrl: instrStem?.url || t.creemInstrumentalUrl,
-      creemAcapellaUrl: acapStem?.url || t.creemAcapellaUrl,
+      creemUrl: chansonStem?.url || (creemLink ? creemLink.url : undefined),
+      creemInstrumentalUrl: instrStem?.url,
+      creemAcapellaUrl: acapStem?.url,
       creemLabel: creemLink ? creemLink.label : t.creemLabel,
       stems,
     };

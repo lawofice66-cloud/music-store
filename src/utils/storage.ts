@@ -7,6 +7,9 @@ import {
   normalizeTrackTitle,
   detectStemAndBaseTitle,
   getTrackStemButtons,
+  isLeakedCrossSongUrl,
+  isOnGuetteLHorizonTitle,
+  ON_GUETTE_LHORIZON_STEM_LINKS,
 } from '../config/creem';
 
 const TRACKS_KEY = 'fallen75_tracks_v21';
@@ -15,10 +18,10 @@ const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
 const ORDERS_KEY = 'fallen75_orders_v1';
 
-// Clean up legacy track storage keys so localStorage never hits QuotaExceededError
+// Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 22; i++) {
+    for (let i = 1; i <= 23; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -52,7 +55,46 @@ export function getAdminTrackOverrides(): Record<string, Partial<Track>> {
     const raw = localStorage.getItem(ADMIN_OVERRIDES_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    if (!parsed || typeof parsed !== 'object') return {};
+
+    // Sanitize any stale cross-song link leaks (e.g. Chasing the horizon leaked onto On guette l'horizon)
+    let dirty = false;
+    const cleaned: Record<string, Partial<Track>> = {};
+    for (const [key, entry] of Object.entries(parsed as Record<string, Partial<Track>>)) {
+      if (!entry || typeof entry !== 'object') continue;
+      // Drop mis-keyed old alias where On guette l'horizon was stored under base:chasing the horizon
+      if (key === 'base:chasing the horizon' && isOnGuetteLHorizonTitle(entry.title)) {
+        dirty = true;
+        continue;
+      }
+      const next: Partial<Track> = { ...entry };
+      if (isLeakedCrossSongUrl(next.title, next.creemUrl)) {
+        delete next.creemUrl;
+        dirty = true;
+      }
+      if (isLeakedCrossSongUrl(next.title, next.creemInstrumentalUrl)) {
+        delete next.creemInstrumentalUrl;
+        dirty = true;
+      }
+      if (isLeakedCrossSongUrl(next.title, next.creemAcapellaUrl)) {
+        delete next.creemAcapellaUrl;
+        dirty = true;
+      }
+      if (Array.isArray(next.stems)) {
+        const filteredStems = next.stems.filter((s) => !isLeakedCrossSongUrl(next.title, s?.url));
+        if (filteredStems.length !== next.stems.length) {
+          next.stems = filteredStems;
+          dirty = true;
+        }
+      }
+      cleaned[key] = next;
+    }
+    if (dirty) {
+      try {
+        localStorage.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(cleaned));
+      } catch {}
+    }
+    return cleaned;
   } catch {
     return {};
   }
@@ -334,6 +376,17 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
         ? CREEM_CONFIG.products.unreleasedWav.price
         : CREEM_CONFIG.products.releasedMp3.price;
 
+    const rawCleanCreemUrl = isLeakedCrossSongUrl(effectiveTitle, track.creemUrl)
+      ? undefined
+      : track.creemUrl || undefined;
+    const rawCleanInstrUrl = isLeakedCrossSongUrl(effectiveTitle, track.creemInstrumentalUrl)
+      ? undefined
+      : track.creemInstrumentalUrl || undefined;
+    const rawCleanAcapUrl = isLeakedCrossSongUrl(effectiveTitle, track.creemAcapellaUrl)
+      ? undefined
+      : track.creemAcapellaUrl || undefined;
+    const isGuette = isOnGuetteLHorizonTitle(effectiveTitle);
+
     return {
       ...track,
       title: effectiveTitle,
@@ -344,9 +397,13 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       currency: track.currency || '$',
       status: effectiveStatus,
       category: effectiveCategory,
-      creemUrl: creemLink ? creemLink.url : track.creemUrl || undefined,
-      creemInstrumentalUrl: track.creemInstrumentalUrl || undefined,
-      creemAcapellaUrl: track.creemAcapellaUrl || undefined,
+      creemUrl: creemLink ? creemLink.url : rawCleanCreemUrl,
+      creemInstrumentalUrl: isGuette
+        ? rawCleanInstrUrl || ON_GUETTE_LHORIZON_STEM_LINKS.instrumental
+        : rawCleanInstrUrl,
+      creemAcapellaUrl: isGuette
+        ? rawCleanAcapUrl || ON_GUETTE_LHORIZON_STEM_LINKS.acapella
+        : rawCleanAcapUrl,
       creemLabel: creemLink ? creemLink.label : track.creemLabel || (isUnreleased ? 'WAV License' : 'MP3 License'),
       tags: effectiveTags,
       bpm: Number(track.bpm) || 120,
@@ -405,7 +462,11 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
 
     for (const item of items) {
       const linkUrl = item.track.creemUrl || getTrackCreemLink(item.track)?.url || '';
-      if (linkUrl && linkUrl.startsWith('https://')) {
+      if (
+        linkUrl &&
+        linkUrl.startsWith('https://') &&
+        !isLeakedCrossSongUrl(item.track.title, linkUrl)
+      ) {
         stemMap[item.stemType] = {
           type: item.stemType,
           label: item.stemLabel,
@@ -416,10 +477,16 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           audioPreviewUrl: item.track.audioPreviewUrl,
         };
       }
-      // Also preserve any pre-populated stems array on already-grouped records
+      // Also preserve any pre-populated stems array on already-grouped records (blocking cross-song leaks)
       if (Array.isArray(item.track.stems)) {
         for (const s of item.track.stems) {
-          if (s && s.type && s.url && s.url.startsWith('https://')) {
+          if (
+            s &&
+            s.type &&
+            s.url &&
+            s.url.startsWith('https://') &&
+            !isLeakedCrossSongUrl(item.track.title, s.url)
+          ) {
             stemMap[s.type] = {
               ...s,
               label:

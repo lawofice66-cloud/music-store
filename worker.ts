@@ -717,7 +717,14 @@ export default {
         const catalogIdSet = new Set<string>(CATALOG_TRACKS.map((t) => t.id));
         const customAddedTracks: any[] = [];
         for (const [key, ov] of Object.entries(overrides)) {
-          if (!key.startsWith('title:') && ov && ov.id && ov.title && !catalogIdSet.has(ov.id)) {
+          if (
+            !key.startsWith('title:') &&
+            !key.startsWith('base:') &&
+            ov &&
+            ov.id &&
+            ov.title &&
+            !catalogIdSet.has(ov.id)
+          ) {
             const normOv = normalizeWorkerTitle(ov.title);
             if (!deletedSet.has(ov.id) && (!normOv || !deletedSet.has(`title:${normOv}`))) {
               catalogIdSet.add(ov.id);
@@ -727,6 +734,27 @@ export default {
         }
 
         const combinedList = [...customAddedTracks, ...visibleCatalog];
+
+        const ON_GUETTE_INSTR_URL = 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh';
+        const ON_GUETTE_ACAP_URL = 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn';
+        const CHASING_PROD_IDS = ['prod_32JNc7EYTnZJMFKHzAq3vp', 'prod_45iMn8YvC2Cg9QPpahzv3n'];
+        const GUETTE_PROD_IDS = ['prod_1js7Yk1dTDfWa5fq6pnrh', 'prod_4aaL8D0FDBYRnDBOWuOvdn'];
+
+        const sanitizeWorkerCreemUrl = (normTitleStr: string, url?: string): string | undefined => {
+          const trimmed = (url || '').trim();
+          if (!trimmed || !trimmed.startsWith('https://')) return undefined;
+          const isChasing = normTitleStr.includes('chasing the horizon');
+          const isGuette =
+            normTitleStr.includes("on guette l'horizon") ||
+            normTitleStr.includes('on guette l horizon');
+          if (!isChasing && CHASING_PROD_IDS.some((pid) => trimmed.includes(pid))) {
+            return undefined;
+          }
+          if (!isGuette && GUETTE_PROD_IDS.some((pid) => trimmed.includes(pid))) {
+            return undefined;
+          }
+          return trimmed;
+        };
 
         // 3. Merge KV stats and Admin overrides with catalogue
         const enriched = await Promise.all(
@@ -743,10 +771,24 @@ export default {
                   coverImage: ov.coverImage || rawTrack.coverImage || rawTrack.cover,
                   audioPreviewUrl: ov.audioPreviewUrl || rawTrack.audioPreviewUrl,
                   creemUrl: ov.creemUrl !== undefined ? ov.creemUrl : rawTrack.creemUrl,
+                  creemInstrumentalUrl:
+                    ov.creemInstrumentalUrl !== undefined
+                      ? ov.creemInstrumentalUrl
+                      : rawTrack.creemInstrumentalUrl,
+                  creemAcapellaUrl:
+                    ov.creemAcapellaUrl !== undefined
+                      ? ov.creemAcapellaUrl
+                      : rawTrack.creemAcapellaUrl,
                   creemLabel: ov.creemLabel !== undefined ? ov.creemLabel : rawTrack.creemLabel,
+                  stems: Array.isArray(ov.stems) ? ov.stems : rawTrack.stems,
                   adminModified: true,
                 }
               : rawTrack;
+
+            const finalNormTitle = normalizeWorkerTitle(t.title);
+            const isGuette =
+              finalNormTitle.includes("on guette l'horizon") ||
+              finalNormTitle.includes('on guette l horizon');
 
             const baseline = getBaseline(t.id || t.slug, t.title);
             const stats = await getTrackStats(
@@ -768,6 +810,54 @@ export default {
                 : isUnreleased
                 ? 2.45
                 : 1.00;
+
+            const cleanCreemUrl = sanitizeWorkerCreemUrl(finalNormTitle, t.creemUrl);
+            const cleanInstrUrl = sanitizeWorkerCreemUrl(finalNormTitle, t.creemInstrumentalUrl);
+            const cleanAcapUrl = sanitizeWorkerCreemUrl(finalNormTitle, t.creemAcapellaUrl);
+            const finalInstrUrl = isGuette ? cleanInstrUrl || ON_GUETTE_INSTR_URL : cleanInstrUrl;
+            const finalAcapUrl = isGuette ? cleanAcapUrl || ON_GUETTE_ACAP_URL : cleanAcapUrl;
+
+            let finalStems = Array.isArray(t.stems)
+              ? t.stems.filter((s: any) => sanitizeWorkerCreemUrl(finalNormTitle, s?.url))
+              : undefined;
+            if (isGuette) {
+              const songFromStems = Array.isArray(finalStems)
+                ? finalStems.find((s: any) => s?.type === 'chanson')?.url
+                : undefined;
+              const existingSongUrl = cleanCreemUrl || songFromStems;
+              const guetteStems: any[] = [];
+              if (existingSongUrl) {
+                guetteStems.push({
+                  type: 'chanson',
+                  label: 'Song',
+                  url: existingSongUrl,
+                  price: effectivePrice,
+                  status: isUnreleased ? 'unreleased' : 'released',
+                  trackId: t.id,
+                  audioPreviewUrl: t.audioPreviewUrl,
+                });
+              }
+              guetteStems.push({
+                type: 'instrumental',
+                label: 'Instrumental',
+                url: finalInstrUrl,
+                price: effectivePrice,
+                status: isUnreleased ? 'unreleased' : 'released',
+                trackId: t.id,
+                audioPreviewUrl: t.audioPreviewUrl,
+              });
+              guetteStems.push({
+                type: 'acapella',
+                label: 'Acapella',
+                url: finalAcapUrl,
+                price: effectivePrice,
+                status: isUnreleased ? 'unreleased' : 'released',
+                trackId: t.id,
+                audioPreviewUrl: t.audioPreviewUrl,
+              });
+              finalStems = guetteStems;
+            }
+
             return {
               ...t,
               price: effectivePrice,
@@ -775,6 +865,10 @@ export default {
               wavPrice: 2.45,
               currency: '$',
               status: isUnreleased ? 'unreleased' : 'released',
+              creemUrl: cleanCreemUrl,
+              creemInstrumentalUrl: finalInstrUrl,
+              creemAcapellaUrl: finalAcapUrl,
+              ...(finalStems ? { stems: finalStems } : {}),
               tags: Array.isArray(t.tags) && t.tags.length > 0 ? t.tags : [t.category || 'Beat', 'Studio Master'],
               bpm: t.bpm || 120,
               key: t.key || 'Am',
@@ -1404,6 +1498,18 @@ export default {
       try {
         const assetResponse = await env.ASSETS.fetch(request);
         if (assetResponse.status < 400) {
+          const ct = assetResponse.headers.get('Content-Type') || '';
+          if (ct.includes('text/html') || pathname === '/' || pathname === '/index.html') {
+            const headers = new Headers(assetResponse.headers);
+            headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+            headers.set('Pragma', 'no-cache');
+            headers.set('Expires', '0');
+            return new Response(assetResponse.body, {
+              status: assetResponse.status,
+              statusText: assetResponse.statusText,
+              headers,
+            });
+          }
           return assetResponse;
         }
       } catch (e) {}
@@ -1414,7 +1520,16 @@ export default {
     // -------------------------------------------------------------
     if (env.ASSETS) {
       try {
-        return await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request));
+        const htmlResp = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request));
+        const headers = new Headers(htmlResp.headers);
+        headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        headers.set('Pragma', 'no-cache');
+        headers.set('Expires', '0');
+        return new Response(htmlResp.body, {
+          status: htmlResp.status,
+          statusText: htmlResp.statusText,
+          headers,
+        });
       } catch (e) {}
     }
 
