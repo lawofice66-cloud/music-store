@@ -39,8 +39,12 @@ def sync_uploads_and_db_to_static():
                             continue
                         wt = dict(existing_w_by_id.get(tid, {}))
                         wt.update(src_t)
-                        if src_t.get('coverImage'):
-                            wt['cover'] = src_t['coverImage']
+                        # Keep worker.ts lightweight (<150 KB) for GitHub sync & Cloudflare Workers:
+                        # keep R2/HTTP cover URLs, omit giant inline base64 data URLs (already in frontend bundle)
+                        raw_cov = str(src_t.get('coverImage') or wt.get('coverImage') or '')
+                        if raw_cov.startswith('data:'):
+                            wt['coverImage'] = ''
+                        wt.pop('cover', None)
                         if 'artist' not in wt:
                             wt['artist'] = 'FALLEN 75 FRANCE'
                         if 'views' not in wt:

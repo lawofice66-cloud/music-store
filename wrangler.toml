@@ -20,11 +20,6 @@ database_id = "812c3d47-fcbe-44fa-91ab-e5514cc5c7e5"
 binding = "R2_BUCKET"
 bucket_name = "music-2026"
 
-# Cloudflare KV Storage (Persistent Play & Like Counters)
-# Note: Pour activer KV, créez le namespace dans Cloudflare Dashboard (Storage & Databases > KV)
-# nommé FALLEN75_KV, ou supprimez le binding dans Settings > Bindings si vous utilisez D1.
-kv_namespaces = []
-
 [vars]
 CF_R2_PUBLIC_URL = "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev"
 ADMIN_PASSWORD = "FALLEN2026AA"

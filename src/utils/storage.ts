@@ -66,6 +66,7 @@ export const CANONICAL_STATUS_BY_ID = new Map(
       category: t.category,
       tags: t.tags,
       audioPreviewUrl: t.audioPreviewUrl,
+      coverImage: t.coverImage,
     },
   ])
 );
@@ -381,7 +382,8 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     const candidateCover =
       (override?.coverImage && !override.coverImage.startsWith('blob:') ? override.coverImage : '') ||
       track.coverImage ||
-      (track as any).cover;
+      (track as any).cover ||
+      canonical?.coverImage;
     const officialCover = getR2CoverForTrack(effectiveTitle, candidateCover);
 
     const rawAudio = (track.audioPreviewUrl || '').trim();
