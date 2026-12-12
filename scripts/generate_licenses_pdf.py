@@ -220,14 +220,15 @@ class PageCanvas:
     def draw_round_stamp(self, cx: float, cy: float, radius: float = 56.0):
         """Compact circular gold + black official stamp: FALLEN75 2026 TOUS DROITS RESERVE + AZL cursive signature."""
         s = radius / 92.0
-        self.circle(cx, cy, radius, fill=GOLD_BOX, stroke=GOLD, stroke_w=1.8)
-        self.circle(cx, cy, radius - 3.0, fill=None, stroke=BLACK, stroke_w=0.7)
-        inner_r = radius - 14.0
-        self.circle(cx, cy, inner_r, fill=WHITE, stroke=GOLD, stroke_w=1.1)
-        self.circle(cx, cy, inner_r - 2.2, fill=None, stroke=GOLD, stroke_w=0.5)
+        k = radius / 56.0
+        self.circle(cx, cy, radius, fill=GOLD_BOX, stroke=GOLD, stroke_w=1.8 * k)
+        self.circle(cx, cy, radius - 3.0 * k, fill=None, stroke=BLACK, stroke_w=0.7 * k)
+        inner_r = radius - 14.0 * k
+        self.circle(cx, cy, inner_r, fill=WHITE, stroke=GOLD, stroke_w=1.1 * k)
+        self.circle(cx, cy, inner_r - 2.2 * k, fill=None, stroke=GOLD, stroke_w=0.5 * k)
 
         ring_text = "FALLEN75 2026 TOUS DROITS RESERVE  *  "
-        text_r = radius - 8.8
+        text_r = radius - 8.8 * k
         n = len(ring_text)
         start_angle = math.radians(160.0)
         step = (2.0 * math.pi) / n
@@ -237,14 +238,14 @@ class PageCanvas:
             py = cy + text_r * math.sin(theta)
             rot = theta - math.pi / 2.0
             if ch != " ":
-                self.text_rotated(px, py, rot, ch, size=5.4, font="F2", color=BLACK)
+                self.text_rotated(px, py, rot, ch, size=5.4 * k, font="F2", color=BLACK)
 
-        self.text(cx, cy + 20.0 * s * 1.45, "OFFICIAL SEAL", size=4.8, font="F2", color=GOLD, align="center")
-        self.text(cx, cy + 10.5 * s * 1.45, "FALLEN75", size=8.4, font="F2", color=BLACK, align="center")
-        self.line(cx - 22.0, cy + 5.8, cx + 22.0, cy + 5.8, color=GOLD, width=0.65)
+        self.text(cx, cy + 17.6 * k, "OFFICIAL SEAL", size=4.8 * k, font="F2", color=GOLD, align="center")
+        self.text(cx, cy + 9.2 * k, "FALLEN75", size=8.4 * k, font="F2", color=BLACK, align="center")
+        self.line(cx - 22.0 * k, cy + 5.8 * k, cx + 22.0 * k, cy + 5.8 * k, color=GOLD, width=0.65 * k)
 
         # Cursive handwritten vector signature "AZL" scaled proportionally
-        self.ops.append(f"q {max(1.3, 2.2 * s):.2f} w 1 J 1 j")
+        self.ops.append(f"q {max(1.2, 2.2 * s):.2f} w 1 J 1 j")
         self._rgb_stroke(BLACK)
         # A
         self.ops.append(
@@ -261,15 +262,15 @@ class PageCanvas:
         self.ops.append(f"{cx + 15*s:.2f} {cy + 2*s:.2f} m {cx + 13*s:.2f} {cy - 16*s:.2f} l {cx + 28*s:.2f} {cy - 16*s:.2f} l S")
         # Gold underline flourish
         self._rgb_stroke(GOLD)
-        self.ops.append("0.9 w")
+        self.ops.append(f"{0.9 * k:.2f} w")
         self.ops.append(
             f"{cx - 36*s:.2f} {cy - 23*s:.2f} m "
             f"{cx - 5*s:.2f} {cy - 27*s:.2f} {cx + 16*s:.2f} {cy - 21*s:.2f} {cx + 36*s:.2f} {cy - 24*s:.2f} c S"
         )
         self.ops.append("Q")
 
-        self.text(cx, cy - 23.5, "SIGNATURE: AZL", size=4.6, font="F2", color=GOLD, align="center")
-        self.text(cx, cy - 30.5, "2026", size=5.2, font="F2", color=BLACK, align="center")
+        self.text(cx, cy - 23.5 * k, "SIGNATURE: AZL", size=4.6 * k, font="F2", color=GOLD, align="center")
+        self.text(cx, cy - 30.5 * k, "2026", size=5.2 * k, font="F2", color=BLACK, align="center")
 
     def content_stream(self) -> bytes:
         return ("\n".join(self.ops) + "\n").encode("latin1")

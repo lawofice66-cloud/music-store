@@ -447,6 +447,20 @@ async function startServer() {
     return res.sendFile(pdfPath);
   });
 
+  // Serve 1-page STEMS + MIDI Addendum PDF for direct Creem Delivery download
+  app.get('/FALLEN75_Additif_Stems_Midi_2026.pdf', (_req, res) => {
+    const publicPdf = path.join(process.cwd(), 'public', 'FALLEN75_Additif_Stems_Midi_2026.pdf');
+    const distPdf = path.join(process.cwd(), 'dist', 'FALLEN75_Additif_Stems_Midi_2026.pdf');
+    const pdfPath = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(pdfPath)) {
+      return res.status(404).send('PDF introuvable');
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="FALLEN75_Additif_Stems_Midi_2026.pdf"');
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.sendFile(pdfPath);
+  });
+
   // Serve read-only licenses PDF for the /?view=licenses viewer
   app.get('/licenses.pdf', (_req, res) => {
     const publicPdf = path.join(process.cwd(), 'public', 'licenses.pdf');

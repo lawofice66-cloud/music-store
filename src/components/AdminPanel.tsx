@@ -880,6 +880,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <span>PDF Licences (Creem)</span>
                 </a>
                 <a
+                  href="/FALLEN75_Additif_Stems_Midi_2026.pdf"
+                  download="FALLEN75_Additif_Stems_Midi_2026.pdf"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-yellow-500/40 bg-yellow-500/15 px-3.5 py-2.5 text-xs font-bold text-yellow-300 hover:bg-yellow-500/25 transition-all"
+                  title="Télécharger le PDF Additif 1 page STEMS + MIDI pour Creem Delivery"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>PDF Additif Stems+MIDI</span>
+                </a>
+                <a
                   href="/fallen75-cloudflare-full-deploy.zip"
                   download="fallen75-cloudflare-full-deploy.zip"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all"
