@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, Disc, Sparkles, Heart, Headphones, Link2, FileText, Clock, Loader2 } from 'lucide-react';
+import { Play, Pause, Disc, Sparkles, Heart, Headphones, Link2, FileText, Clock, Loader2, Layers } from 'lucide-react';
 import { Track } from '../types';
 import { CREEM_CONFIG, getTrackStemButtons } from '../config/creem';
 
@@ -45,10 +45,15 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       ? wavUnreleased.price
       : releasedMp3.price;
 
-  // Check if stem versions have mixed prices (e.g. one is $1.00 Released and another is $2.45 Unreleased)
+  // Check if stem versions have mixed prices (e.g. one is $2.00 Released and another is $15.00 Unreleased)
   const hasMixedPrices =
     stemButtons.length > 1 &&
     new Set(stemButtons.map((b) => Number(b.price).toFixed(2))).size > 1;
+
+  const stemsMidiUrl =
+    track.creemStemsMidiUrl && track.creemStemsMidiUrl.trim().startsWith('https://')
+      ? track.creemStemsMidiUrl.trim()
+      : '';
 
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -162,7 +167,11 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
 
           {(isPlaying || isLoading) && (
-            <div className="absolute bottom-3 right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40">
+            <div
+              className={`absolute right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40 ${
+                stemsMidiUrl ? 'bottom-11' : 'bottom-3'
+              }`}
+            >
               <span className="h-3 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.1s]" />
               <span className="h-5 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.3s]" />
               <span className="h-2 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]" />
@@ -171,6 +180,21 @@ export const TrackCard: React.FC<TrackCardProps> = ({
                 {isLoading ? 'LOADING...' : 'PLAYING'}
               </span>
             </div>
+          )}
+
+          {stemsMidiUrl && (
+            <a
+              href={stemsMidiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id={`buy-stems-midi-${track.id}`}
+              onClick={(e) => e.stopPropagation()}
+              title={`${track.title} — STEMS / MIDI`}
+              className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-lg bg-black/85 hover:bg-amber-500 text-amber-400 hover:text-black border border-amber-400/80 px-2.5 py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-lg backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+            >
+              <Layers className="h-3 w-3 shrink-0" />
+              <span>STEMS / MIDI</span>
+            </a>
           )}
         </div>
 

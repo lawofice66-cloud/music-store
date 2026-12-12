@@ -18,16 +18,36 @@ const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
 const ORDERS_KEY = 'fallen75_orders_v1';
 
-// Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links
+// Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 23; i++) {
+    for (let i = 1; i <= 24; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
   } catch {}
 }
 cleanLegacyStorageKeys();
+
+/**
+ * Automatically upgrades legacy prices (before priceVersion 25) to the new 2026 pricing:
+ * - Released MP3: $1.00 -> $2.00
+ * - Unreleased WAV: $2.45 -> $15.00
+ * - Pack of 10: $20/$30 -> $60.00
+ * - Lifetime: $49 -> $100.00
+ * Custom prices saved after priceVersion >= 25 are always preserved as-is.
+ */
+function resolveMigratedPrice(rawPrice: number, isUnreleased: boolean, priceVersion?: number): number {
+  const num = Number(rawPrice);
+  const fallback = isUnreleased ? 15.00 : 2.00;
+  if (!Number.isFinite(num) || num <= 0) return fallback;
+  if (Number(priceVersion || 0) >= 25) return num;
+  if (num === 1 || num === 0.99) return 2.00;
+  if (num === 2.45 || num === 2.49) return 15.00;
+  if (num === 20 || num === 30) return 60.00;
+  if (num === 49) return 100.00;
+  return num;
+}
 
 export const DELETED_DUPLICATE_IDS = new Set([
   'track_16',
@@ -130,6 +150,7 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
       creemUrl: track.creemUrl,
       creemInstrumentalUrl: track.creemInstrumentalUrl,
       creemAcapellaUrl: track.creemAcapellaUrl,
+      creemStemsMidiUrl: track.creemStemsMidiUrl,
       creemLabel: track.creemLabel,
       stems: track.stems,
       stemTrackIds: track.stemTrackIds,
@@ -138,6 +159,7 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
       likes: track.likes,
       plays: track.plays,
       adminModified: true,
+      priceVersion: track.priceVersion ?? existing.priceVersion,
     };
     if (cleanCover) {
       entry.coverImage = cleanCover;
@@ -306,11 +328,16 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
             override.creemAcapellaUrl !== undefined
               ? override.creemAcapellaUrl
               : rawTrack.creemAcapellaUrl,
+          creemStemsMidiUrl:
+            override.creemStemsMidiUrl !== undefined
+              ? override.creemStemsMidiUrl
+              : rawTrack.creemStemsMidiUrl,
           audioPreviewUrl:
             override.audioPreviewUrl && !override.audioPreviewUrl.startsWith('blob:')
               ? override.audioPreviewUrl
               : rawTrack.audioPreviewUrl,
           adminModified: true,
+          priceVersion: override.priceVersion ?? rawTrack.priceVersion,
         }
       : rawTrack;
 
@@ -369,12 +396,11 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
         : canonical?.audioPreviewUrl || (hasValidAudio ? rawAudio : '');
 
     const parsedTrackPrice = Number(track.price);
-    const effectivePrice =
-      isAdminModified && !isNaN(parsedTrackPrice) && parsedTrackPrice > 0
-        ? parsedTrackPrice
-        : isUnreleased
-        ? CREEM_CONFIG.products.unreleasedWav.price
-        : CREEM_CONFIG.products.releasedMp3.price;
+    const effectivePrice = isAdminModified
+      ? resolveMigratedPrice(parsedTrackPrice, isUnreleased, (track as any).priceVersion)
+      : isUnreleased
+      ? CREEM_CONFIG.products.unreleasedWav.price
+      : CREEM_CONFIG.products.releasedMp3.price;
 
     const rawCleanCreemUrl = isLeakedCrossSongUrl(effectiveTitle, track.creemUrl)
       ? undefined
@@ -385,6 +411,10 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     const rawCleanAcapUrl = isLeakedCrossSongUrl(effectiveTitle, track.creemAcapellaUrl)
       ? undefined
       : track.creemAcapellaUrl || undefined;
+    const rawCleanStemsMidiUrl =
+      track.creemStemsMidiUrl && String(track.creemStemsMidiUrl).trim().startsWith('https://')
+        ? String(track.creemStemsMidiUrl).trim()
+        : undefined;
     const isGuette = isOnGuetteLHorizonTitle(effectiveTitle);
 
     return {
@@ -404,6 +434,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       creemAcapellaUrl: isGuette
         ? rawCleanAcapUrl || ON_GUETTE_LHORIZON_STEM_LINKS.acapella
         : rawCleanAcapUrl,
+      creemStemsMidiUrl: rawCleanStemsMidiUrl,
       creemLabel: creemLink ? creemLink.label : track.creemLabel || (isUnreleased ? 'WAV License' : 'MP3 License'),
       tags: effectiveTags,
       bpm: Number(track.bpm) || 120,
@@ -521,6 +552,11 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
         baseOverride?.creemAcapellaUrl !== undefined
           ? baseOverride.creemAcapellaUrl
           : stemMap.acapella?.url || primaryItem.track.creemAcapellaUrl,
+      creemStemsMidiUrl:
+        baseOverride?.creemStemsMidiUrl !== undefined
+          ? baseOverride.creemStemsMidiUrl
+          : items.find((x) => x.track.creemStemsMidiUrl)?.track.creemStemsMidiUrl ||
+            primaryItem.track.creemStemsMidiUrl,
       stems: Object.values(stemMap).filter(Boolean) as TrackStemVersion[],
       stemTrackIds: Array.from(new Set(items.map((x) => x.track.id))),
     };
@@ -558,6 +594,11 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       creemUrl: hasChanson?.url || (finalStems.length === 1 ? finalStems[0].url : undefined),
       creemInstrumentalUrl: hasInstrumental?.url,
       creemAcapellaUrl: hasAcapella?.url,
+      creemStemsMidiUrl:
+        candidateUnified.creemStemsMidiUrl &&
+        candidateUnified.creemStemsMidiUrl.trim().startsWith('https://')
+          ? candidateUnified.creemStemsMidiUrl.trim()
+          : undefined,
       stems: finalStems,
     });
   }

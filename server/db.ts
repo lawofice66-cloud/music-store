@@ -115,10 +115,12 @@ function loadDatabase(): DatabaseSchema {
           }
         }
 
-        // Ensure Creem config, contact details & social links exist (and pack price is synced to $20.00)
+        // Ensure Creem config, contact details & social links exist (and pack price is synced to $60.00)
         if (
           !data.paymentConfig?.creem ||
           data.paymentConfig.creem.unreleasedPack10Price !== CREEM_CONFIG.products.unreleasedPack10.price ||
+          data.paymentConfig.creem.releasedMp3Price !== CREEM_CONFIG.products.releasedMp3.price ||
+          data.paymentConfig.creem.unreleasedWavPrice !== CREEM_CONFIG.products.unreleasedWav.price ||
           (data.paymentConfig as any)?.otherMethods ||
           (data.paymentConfig as any)?.crypto
         ) {
@@ -138,8 +140,8 @@ function loadDatabase(): DatabaseSchema {
           changed = true;
         }
 
-        if (changed || currentVersion < 10) {
-          data.version = 10;
+        if (changed || currentVersion < 11) {
+          data.version = 11;
           data.deletedTrackIds = Array.from(deletedIds);
           saveDatabase(data);
         }
@@ -155,7 +157,7 @@ function loadDatabase(): DatabaseSchema {
     deletedTrackIds: [],
     paymentConfig: INITIAL_PAYMENT_CONFIG,
     orders: INITIAL_ORDERS,
-    version: 10,
+    version: 11,
   };
   saveDatabase(initialDb);
   return initialDb;
@@ -187,6 +189,10 @@ export function getTracks(): Track[] {
       creemUrl: chansonStem?.url || (creemLink ? creemLink.url : undefined),
       creemInstrumentalUrl: instrStem?.url,
       creemAcapellaUrl: acapStem?.url,
+      creemStemsMidiUrl:
+        t.creemStemsMidiUrl && t.creemStemsMidiUrl.trim().startsWith('https://')
+          ? t.creemStemsMidiUrl.trim()
+          : undefined,
       creemLabel: creemLink ? creemLink.label : t.creemLabel,
       stems,
     };

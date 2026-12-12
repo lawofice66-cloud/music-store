@@ -62,7 +62,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
           ...row,
           tags: typeof row.tags === 'string' ? JSON.parse(row.tags || '[]') : row.tags,
           featured: Boolean(row.featured),
-          price: Number(row.price),
+          price:
+            Number(row.price) === 1 || Number(row.price) === 0.99
+              ? 2.0
+              : Number(row.price) === 2.45 || Number(row.price) === 2.49
+              ? 15.0
+              : Number(row.price) || (row.status === 'unreleased' ? 15.0 : 2.0),
           bpm: Number(row.bpm),
           likes: Number(row.likes || 0),
           plays: Number(row.plays || 0),
@@ -73,6 +78,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
           creemAcapellaUrl: isGuette
             ? cleanUrl(row.creemAcapellaUrl) || ON_GUETTE_ACAP
             : cleanUrl(row.creemAcapellaUrl),
+          creemStemsMidiUrl: cleanUrl(row.creemStemsMidiUrl),
         };
       });
 
@@ -113,10 +119,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const savedTrack = {
       ...data,
       id,
-      price: data.price !== undefined && !Number.isNaN(Number(data.price)) ? Number(data.price) : 1.00,
+      price: data.price !== undefined && !Number.isNaN(Number(data.price)) ? Number(data.price) : (data.status === 'unreleased' ? 15.00 : 2.00),
       status: data.status === 'unreleased' ? 'unreleased' : 'released',
       category: data.category || 'anglais',
       adminModified: true,
+      priceVersion: 25,
     };
 
     if (env.DB) {

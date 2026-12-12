@@ -26,23 +26,30 @@ Domain: fallen75.com
 Support: contact@fallen75.com
 
 ==================================================
-1. RELEASED - MP3 LICENSE ($1.00)
+1. RELEASED - MP3 LICENSE ($2.00)
+- Format: MP3, pour écouter.
 - Allowed: Personal use, social media, parties, personal videos.
 - NOT allowed: Re-distribution on streaming, commercial sync, resale, claiming ownership.
 
 ==================================================
-2. UNRELEASED - WAV LICENSE ($2.45)
+2. UNRELEASED - WAV LICENSE ($15.00)
+- Format: WAV 24-bit, chanson complète inédite.
 - Allowed: 1 streaming release on buyer name, 1 music video, social media, parties, personal videos.
 - NOT allowed: Resale, re-distribution, claiming ownership.
 
 ==================================================
-3. UNRELEASED - 10-TRACK PACK ($20.00)
-- Terms: Same as WAV Unreleased, for 10 beats.
+3. ACAPELLA ($5.00) / INSTRUMENTAL ($30.00)
+- Acapella $5.00: WAV, voix seule.
+- Instrumental $30.00: WAV, instrumental stéréo.
 
 ==================================================
-4. PERMANENT LICENSE ($49.00)
-- Allowed: Lifetime use, unlimited streams of buyer's song, unlimited videos/social, live shows, 1 commercial sync after contact.
-- NOT allowed: Resale, re-distribution, uploading beat alone, claiming ownership.
+4. UNRELEASED - 10-TRACK PACK ($60.00)
+- Terms: 10 titres Unreleased in WAV 24-bit.
+
+==================================================
+5. LIFETIME LICENSE ($100.00) — SANS RESTRICTION
+- LIFETIME LICENSE $100 - SANS RESTRICTION - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio.
+- Après l'achat, le titre sera supprimé du site fallen75.com. Il ne sera plus en vente. L'acheteur devient le seul propriétaire de l'utilisation.
 
 ==================================================
 PROHIBITED USES FOR ALL LICENSES:
@@ -258,11 +265,11 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                 </div>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
-                <strong>Description:</strong> Never distributed. Lifetime use, unlimited streams of buyer's song, unlimited videos/social, live shows, 1 commercial sync after contact.
+                <strong>LIFETIME LICENSE $100 - SANS RESTRICTION:</strong> Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Après l&apos;achat, le titre sera supprimé du site fallen75.com. Il ne sera plus en vente. L&apos;acheteur devient le seul propriétaire de l&apos;utilisation.
               </p>
-              <div className="rounded-xl bg-rose-100/75 border border-rose-300 p-3">
-                <div className="font-bold text-rose-800 text-xs mb-0.5">Strict Prohibited Notice:</div>
-                <p className="text-rose-900 text-[11px]">Resale, re-distribution, uploading beat alone, claiming ownership, commercial sync except Permanent with contact.</p>
+              <div className="rounded-xl bg-emerald-100/75 border border-emerald-300 p-3">
+                <div className="font-bold text-emerald-800 text-xs mb-0.5">Exclusivité &amp; Retrait du catalogue :</div>
+                <p className="text-emerald-900 text-[11px]">Après l&apos;achat, le titre est supprimé de fallen75.com et retiré de la vente.</p>
               </div>
             </div>
 

@@ -36,10 +36,12 @@ export interface Track {
   creemUrl?: string;
   creemInstrumentalUrl?: string;
   creemAcapellaUrl?: string;
+  creemStemsMidiUrl?: string;
   creemLabel?: string;
   stems?: TrackStemVersion[];
   stemTrackIds?: string[];
   adminModified?: boolean;
+  priceVersion?: number;
 }
 
 export interface SocialLinks {

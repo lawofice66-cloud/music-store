@@ -37,7 +37,7 @@ def main():
         "-- =========================================================",
         "-- FALLEN 75 FRANCE - CLOUDFLARE D1 FULL DATABASE SCHEMA",
         "-- Initialisation complète de la base Cloudflare D1 avec les 140 morceaux",
-        "-- 51 Morceaux Inédits ($2.49 USD) + 89 Morceaux Sortis ($0.99 USD MP3 / $2.49 WAV)",
+        "-- Morceaux Inédits ($15.00 USD) + Morceaux Sortis ($2.00 USD MP3 / $15.00 WAV)",
         "-- Commande d'exécution :",
         "--   npx wrangler d1 execute fallen75-db --file=./schema.sql",
         "-- =========================================================\n",
@@ -48,9 +48,9 @@ def main():
         "  description TEXT,",
         "  status TEXT NOT NULL DEFAULT 'released',",
         "  category TEXT DEFAULT 'anglais',",
-        "  price REAL NOT NULL DEFAULT 0.99,",
-        "  mp3Price REAL NOT NULL DEFAULT 0.99,",
-        "  wavPrice REAL NOT NULL DEFAULT 2.49,",
+        "  price REAL NOT NULL DEFAULT 2.00,",
+        "  mp3Price REAL NOT NULL DEFAULT 2.00,",
+        "  wavPrice REAL NOT NULL DEFAULT 15.00,",
         "  currency TEXT NOT NULL DEFAULT '$',",
         "  bpm INTEGER DEFAULT 140,",
         "  key TEXT DEFAULT 'D Minor',",
@@ -100,7 +100,7 @@ def main():
         ");\n",
         "-- =========================================================",
         f"-- INSERTION DES {len(tracks)} MORCEAUX OFFICIELS DU CATALOGUE",
-        "-- 51 INÉDITES ($2.49 USD) / 89 RELEASED ($0.99 USD MP3 & $2.49 WAV)",
+        "-- INÉDITES ($15.00 USD) / RELEASED ($2.00 USD MP3 & $15.00 WAV)",
         "-- ========================================================="
     ]
 
@@ -111,9 +111,9 @@ def main():
         status = escape_sql(t.get('status', 'released'))
         cat = escape_sql(t.get('category', 'anglais'))
         
-        price = str(t.get('price', 0.99))
-        mp3_price = str(t.get('mp3Price', 0.99))
-        wav_price = str(t.get('wavPrice', 2.49))
+        price = str(t.get('price', 2.0))
+        mp3_price = str(t.get('mp3Price', 2.0))
+        wav_price = str(t.get('wavPrice', 15.0))
         curr = "'$'"
         bpm = str(t.get('bpm', 140))
         key = escape_sql(t.get('key', 'D Minor'))

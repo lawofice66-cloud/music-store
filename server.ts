@@ -433,6 +433,34 @@ async function startServer() {
     fileStream.pipe(res);
   });
 
+  // Serve official 7-page English licenses PDF for direct Creem Delivery download
+  app.get('/FALLEN75_Official_Licenses_2026.pdf', (_req, res) => {
+    const publicPdf = path.join(process.cwd(), 'public', 'FALLEN75_Official_Licenses_2026.pdf');
+    const distPdf = path.join(process.cwd(), 'dist', 'FALLEN75_Official_Licenses_2026.pdf');
+    const pdfPath = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(pdfPath)) {
+      return res.status(404).send('PDF introuvable');
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="FALLEN75_Official_Licenses_2026.pdf"');
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.sendFile(pdfPath);
+  });
+
+  // Serve read-only licenses PDF for the /?view=licenses viewer
+  app.get('/licenses.pdf', (_req, res) => {
+    const publicPdf = path.join(process.cwd(), 'public', 'licenses.pdf');
+    const distPdf = path.join(process.cwd(), 'dist', 'licenses.pdf');
+    const pdfPath = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(pdfPath)) {
+      return res.status(404).send('PDF introuvable');
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'inline; filename="licenses.pdf"');
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.sendFile(pdfPath);
+  });
+
   // Serve PDF.js worker explicitly with JavaScript MIME type
   app.get('/pdf.worker.min.mjs', (_req, res) => {
     const publicWorker = path.join(process.cwd(), 'public', 'pdf.worker.min.mjs');

@@ -192,11 +192,11 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                       <td className="p-3.5 text-purple-300 font-bold">Unlimited Streams &amp; Videos</td>
                     </tr>
                     <tr className="hover:bg-neutral-800/30 bg-rose-950/10">
-                      <td className="p-3.5 font-bold text-white">Resale / Commercial Sync</td>
+                      <td className="p-3.5 font-bold text-white">Commercial Sync &amp; Radio</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
-                      <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
+                      <td className="p-3.5 text-emerald-400 font-bold">Unlimited (SANS RESTRICTION — Removed from store)</td>
                     </tr>
                   </tbody>
                 </table>

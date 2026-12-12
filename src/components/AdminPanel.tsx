@@ -200,6 +200,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       creemUrl: '',
       creemInstrumentalUrl: '',
       creemAcapellaUrl: '',
+      creemStemsMidiUrl: '',
       featured: false,
     });
     setAudioStorageType(null);
@@ -245,6 +246,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       creemUrl: resolvedCreem,
       creemInstrumentalUrl: instrStem?.url || latestTrack.creemInstrumentalUrl || '',
       creemAcapellaUrl: acapStem?.url || latestTrack.creemAcapellaUrl || '',
+      creemStemsMidiUrl: latestTrack.creemStemsMidiUrl || '',
       mp3Price:
         latestTrack.mp3Price !== undefined
           ? Number(latestTrack.mp3Price)
@@ -266,7 +268,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setIsEditingTrack(true);
   };
 
-  // 1-Click Quick Switch between Unreleased ($2.45) and Released ($1.00)
+  // 1-Click Quick Switch between Unreleased ($15.00) and Released ($2.00)
   const handleQuickSwitchCase = async (track: Track, targetCase: 'released' | 'unreleased') => {
     const newPrice =
       targetCase === 'unreleased'
@@ -286,6 +288,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
       creemLabel: targetCase === 'unreleased' ? 'WAV License' : 'MP3 License',
       adminModified: true,
+      priceVersion: 25,
     };
 
     const result = await apiSaveTrack(updatedTrack, true);
@@ -300,7 +303,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       }));
     }
     triggerSuccessMessage(
-      `✓ Enregistré ! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($2.45)' : 'Released ($1.00)'}`
+      `✓ Enregistré ! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($15.00)' : 'Released ($2.00)'}`
     );
   };
 
@@ -369,6 +372,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         trackForm.creemInstrumentalUrl !== undefined ? trackForm.creemInstrumentalUrl.trim() : '';
       const cleanAcapellaUrl =
         trackForm.creemAcapellaUrl !== undefined ? trackForm.creemAcapellaUrl.trim() : '';
+      const cleanStemsMidiUrl =
+        trackForm.creemStemsMidiUrl !== undefined ? trackForm.creemStemsMidiUrl.trim() : '';
 
       const customStems = [
         cleanChansonUrl.startsWith('https://')
@@ -433,12 +438,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         creemUrl: cleanChansonUrl,
         creemInstrumentalUrl: cleanInstrumentalUrl,
         creemAcapellaUrl: cleanAcapellaUrl,
+        creemStemsMidiUrl: cleanStemsMidiUrl,
         creemLabel: targetStatus === 'unreleased' ? 'WAV License' : 'MP3 License',
         stems: customStems,
         featured: !!trackForm.featured,
         likes: existingTrack?.likes ?? 42,
         plays: existingTrack?.plays ?? 750,
         adminModified: true,
+        priceVersion: 25,
       };
 
       const result = await apiSaveTrack(trackToSave, isEdit);
@@ -864,6 +871,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
+                  href="/FALLEN75_Official_Licenses_2026.pdf"
+                  download="FALLEN75_Official_Licenses_2026.pdf"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition-all"
+                  title="Télécharger le PDF officiel 7 pages (version anglaise) pour Creem Delivery"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>PDF Licences (Creem)</span>
+                </a>
+                <a
                   href="/fallen75-cloudflare-full-deploy.zip"
                   download="fallen75-cloudflare-full-deploy.zip"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all"
@@ -1011,7 +1027,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 3. STATUT (RELEASED / UNRELEASED) & 4. PRIX ($1 / $2.45 / $20 / $49) */}
+                      {/* 3. STATUT (RELEASED / UNRELEASED) & 4. PRIX ($2 / $15 / $60 / $100) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
                         <div>
                           <label className="block text-xs font-bold text-white mb-2">
@@ -1070,10 +1086,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           </label>
                           <div className="flex items-center gap-2 mb-2">
                             {[
-                              { label: '$1.00', val: 1.0, status: 'released' as const },
-                              { label: '$2.45', val: 2.45, status: 'unreleased' as const },
-                              { label: '$20.00', val: 20.0 },
-                              { label: '$49.00', val: 49.0 },
+                              { label: '$2.00', val: 2.0, status: 'released' as const },
+                              { label: '$15.00', val: 15.0, status: 'unreleased' as const },
+                              { label: '$60.00', val: 60.0 },
+                              { label: '$100.00', val: 100.0 },
                             ].map((preset) => (
                               <button
                                 key={preset.label}
@@ -1100,7 +1116,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             step="0.01"
                             min="0.01"
                             required
-                            value={trackForm.price ?? 1.0}
+                            value={trackForm.price ?? 2.0}
                             onChange={(e) => {
                               const val = parseFloat(e.target.value);
                               setTrackForm((prev) => ({
@@ -1113,11 +1129,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 5. LES 3 LIENS CREEM (CHANSON / INSTRUMENTAL / ACAPELLA) */}
+                      {/* 5. LIENS CREEM (SONG / INSTRUMENTAL / ACAPELLA / STEMS & MIDI) */}
                       <div className="rounded-2xl border border-amber-500/30 bg-[#0a0b12] p-4 space-y-3">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <label className="block text-xs font-black text-amber-400 uppercase tracking-wider">
-                            5. Liens Creem de la carte (Chanson / Instrumental / Acapella)
+                            5. Liens Creem de la carte (Song / Instrumental / Acapella / Stems &amp; MIDI)
                           </label>
                           <span className="text-[10px] font-mono text-neutral-400">
                             Seuls les boutons remplis s&apos;affichent sur la carte
@@ -1127,11 +1143,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         <div className="space-y-2.5">
                           <div>
                             <label className="block text-xs font-bold text-white mb-1">
-                              🔗 Lien Creem Chanson
+                              🔗 Lien Creem Song (Chanson)
                             </label>
                             <input
                               type="url"
-                              placeholder="https://www.creem.io/payment/prod_... (version Chanson complète)"
+                              placeholder="https://www.creem.io/payment/prod_... (version Song complète)"
                               value={trackForm.creemUrl || ''}
                               onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
                               className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
@@ -1167,10 +1183,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
                             />
                           </div>
+
+                          <div>
+                            <label className="block text-xs font-bold text-amber-300 mb-1">
+                              🎛️ Lien Creem Stems / MIDI <span className="text-neutral-400 font-normal">(optionnel — bouton sur la pochette)</span>
+                            </label>
+                            <input
+                              type="url"
+                              id="admin-creem-stems-midi-input"
+                              placeholder="https://www.creem.io/payment/prod_... (Stems / MIDI)"
+                              value={trackForm.creemStemsMidiUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, creemStemsMidiUrl: e.target.value })
+                              }
+                              className="w-full rounded-xl border border-amber-500/40 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-amber-200 font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                          </div>
                         </div>
 
                         <p className="text-[11px] text-neutral-400">
-                          Chaque lien rempli crée automatiquement son bouton (<strong className="text-amber-300">CHANSON</strong>, <strong className="text-amber-300">INSTRUMENTAL</strong>, <strong className="text-amber-300">ACAPELLA</strong>) dans la même carte.
+                          Chaque lien rempli crée automatiquement son bouton (<strong className="text-amber-300">SONG</strong>, <strong className="text-amber-300">INSTRUMENTAL</strong>, <strong className="text-amber-300">ACAPELLA</strong>) et <strong className="text-amber-300">STEMS / MIDI</strong> sur la photo de la pochette.
                         </p>
                       </div>
 
@@ -1421,21 +1453,34 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <div className="flex flex-wrap gap-1 mt-1.5">
                                   {(() => {
                                     const activeStems = getTrackStemButtons(track);
-                                    if (activeStems.length === 0) {
+                                    const hasStemsMidi = Boolean(
+                                      track.creemStemsMidiUrl &&
+                                        track.creemStemsMidiUrl.trim().startsWith('https://')
+                                    );
+                                    if (activeStems.length === 0 && !hasStemsMidi) {
                                       return (
                                         <span className="text-[11px] text-neutral-500 font-mono">
                                           ⏳ Sans lien Creem
                                         </span>
                                       );
                                     }
-                                    return activeStems.map((st) => (
-                                      <span
-                                        key={st.type}
-                                        className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-300"
-                                      >
-                                        ✓ {st.label}
-                                      </span>
-                                    ));
+                                    return (
+                                      <>
+                                        {activeStems.map((st) => (
+                                          <span
+                                            key={st.type}
+                                            className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-300"
+                                          >
+                                            ✓ {st.label}
+                                          </span>
+                                        ))}
+                                        {hasStemsMidi && (
+                                          <span className="rounded-md bg-amber-500/15 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-mono font-bold text-amber-300">
+                                            ✓ Stems / MIDI
+                                          </span>
+                                        )}
+                                      </>
+                                    );
                                   })()}
                                 </div>
                               </div>

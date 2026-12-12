@@ -116,9 +116,22 @@ export async function apiFetchTracks(): Promise<Track[]> {
                 effectiveOverride.creemUrl !== undefined
                   ? effectiveOverride.creemUrl
                   : track.creemUrl,
+              creemInstrumentalUrl:
+                effectiveOverride.creemInstrumentalUrl !== undefined
+                  ? effectiveOverride.creemInstrumentalUrl
+                  : track.creemInstrumentalUrl,
+              creemAcapellaUrl:
+                effectiveOverride.creemAcapellaUrl !== undefined
+                  ? effectiveOverride.creemAcapellaUrl
+                  : track.creemAcapellaUrl,
+              creemStemsMidiUrl:
+                effectiveOverride.creemStemsMidiUrl !== undefined
+                  ? effectiveOverride.creemStemsMidiUrl
+                  : track.creemStemsMidiUrl,
               plays: Math.max(track.plays || 0, (effectiveOverride as any).plays || 0),
               likes: Math.max(track.likes || 0, (effectiveOverride as any).likes || 0),
               adminModified: true,
+              priceVersion: effectiveOverride.priceVersion ?? track.priceVersion,
             };
           }
           return track;
@@ -182,8 +195,21 @@ export async function apiSaveTrack(
           ? payload.audioPreviewUrl
           : saved.audioPreviewUrl,
       creemUrl: payload.creemUrl !== undefined ? payload.creemUrl : saved.creemUrl,
+      creemInstrumentalUrl:
+        payload.creemInstrumentalUrl !== undefined
+          ? payload.creemInstrumentalUrl
+          : saved.creemInstrumentalUrl,
+      creemAcapellaUrl:
+        payload.creemAcapellaUrl !== undefined
+          ? payload.creemAcapellaUrl
+          : saved.creemAcapellaUrl,
+      creemStemsMidiUrl:
+        payload.creemStemsMidiUrl !== undefined
+          ? payload.creemStemsMidiUrl
+          : saved.creemStemsMidiUrl,
       creemLabel: payload.creemLabel !== undefined ? payload.creemLabel : saved.creemLabel,
       adminModified: true,
+      priceVersion: payload.priceVersion ?? saved.priceVersion ?? 25,
     };
     saveAdminTrackOverride(mergedSaved);
     return { success: true, track: mergedSaved };

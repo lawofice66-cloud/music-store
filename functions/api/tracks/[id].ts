@@ -39,8 +39,9 @@ export const onRequestPut: PagesFunction<Env> = async (context) => {
     const savedTrack = {
       ...data,
       id,
-      price: data.price !== undefined && !Number.isNaN(Number(data.price)) ? Number(data.price) : 1.00,
+      price: data.price !== undefined && !Number.isNaN(Number(data.price)) ? Number(data.price) : (data.status === 'unreleased' ? 15.00 : 2.00),
       adminModified: true,
+      priceVersion: 25,
     };
 
     if (env.DB) {
@@ -55,7 +56,7 @@ export const onRequestPut: PagesFunction<Env> = async (context) => {
           .bind(
             savedTrack.title,
             savedTrack.description || '',
-            Number(savedTrack.price) || 1.0,
+            Number(savedTrack.price) || 2.0,
             savedTrack.currency || '$',
             Number(savedTrack.bpm) || 140,
             savedTrack.key || 'D Minor',
