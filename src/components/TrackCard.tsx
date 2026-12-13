@@ -35,7 +35,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   const trackBpm = track.bpm || 120;
   const trackKey = track.key || 'Am';
 
-  const { releasedMp3, wavUnreleased } = CREEM_CONFIG.products;
+  const { releasedMp3, wavUnreleased, stemsMidiPack } = CREEM_CONFIG.products;
   const stemButtons = getTrackStemButtons(track);
   const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
   const cardPrice =
@@ -45,15 +45,15 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       ? wavUnreleased.price
       : releasedMp3.price;
 
-  // Check if stem versions have mixed prices (e.g. one is $2.00 Released and another is $15.00 Unreleased)
-  const hasMixedPrices =
-    stemButtons.length > 1 &&
-    new Set(stemButtons.map((b) => Number(b.price).toFixed(2))).size > 1;
-
   const stemsMidiUrl =
     track.creemStemsMidiUrl && track.creemStemsMidiUrl.trim().startsWith('https://')
       ? track.creemStemsMidiUrl.trim()
       : '';
+
+  const formatDisplayPrice = (price: number) => {
+    const rounded = Math.round(price * 100) / 100;
+    return Number.isInteger(rounded) ? `$${rounded}` : `$${rounded.toFixed(2)}`;
+  };
 
   const formatTime = (secs: number) => {
     const mins = Math.floor(secs / 60);
@@ -68,10 +68,15 @@ export const TrackCard: React.FC<TrackCardProps> = ({
     return num.toString();
   };
 
+  const chansonBtn = stemButtons.find((b) => b.type === 'chanson');
+  const instrumentalBtn = stemButtons.find((b) => b.type === 'instrumental');
+  const acapellaBtn = stemButtons.find((b) => b.type === 'acapella');
+  const hasAnyBuyButton = Boolean(chansonBtn || instrumentalBtn || acapellaBtn || stemsMidiUrl);
+
   return (
     <div
       id={`track-card-${track.id}`}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#131521] to-[#0c0d14] p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#131521] to-[#0c0d14] p-4 sm:p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
     >
       <div>
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-900 border border-neutral-800">
@@ -167,11 +172,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
 
           {(isPlaying || isLoading) && (
-            <div
-              className={`absolute right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40 ${
-                stemsMidiUrl ? 'bottom-11' : 'bottom-3'
-              }`}
-            >
+            <div className="absolute bottom-3 right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40">
               <span className="h-3 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.1s]" />
               <span className="h-5 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.3s]" />
               <span className="h-2 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]" />
@@ -181,39 +182,24 @@ export const TrackCard: React.FC<TrackCardProps> = ({
               </span>
             </div>
           )}
-
-          {stemsMidiUrl && (
-            <a
-              href={stemsMidiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              id={`buy-stems-midi-${track.id}`}
-              onClick={(e) => e.stopPropagation()}
-              title={`${track.title} — STEMS / MIDI`}
-              className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-lg bg-black/85 hover:bg-amber-500 text-amber-400 hover:text-black border border-amber-400/80 px-2.5 py-1 text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-lg backdrop-blur-md transition-all active:scale-95 cursor-pointer"
-            >
-              <Layers className="h-3 w-3 shrink-0" />
-              <span>STEMS / MIDI</span>
-            </a>
-          )}
         </div>
 
-        {/* Clean Title, Brand Subtitle & Single Price Display */}
+        {/* Title, Brand & Mandatory License/Delivery Subtitle */}
         <div className="mt-4 text-center">
           <h3 className="text-lg sm:text-xl font-black text-white group-hover:text-amber-400 transition-colors tracking-wide uppercase">
             {track.title}
           </h3>
-          <p className="mt-1 text-xs font-mono tracking-[0.22em] text-amber-400/90 uppercase">
+          <p className="mt-1 text-[11px] font-mono tracking-[0.22em] text-amber-400/90 uppercase">
             {CREEM_CONFIG.brandName}
           </p>
-          <div className="mt-2 text-2xl font-black text-amber-400 tracking-tight">
-            ${cardPrice.toFixed(2)}
-          </div>
+          <p className="mt-2 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-1.5 text-[11px] leading-snug font-medium text-neutral-200">
+            WAV - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta
+          </p>
         </div>
       </div>
 
-      {/* Audio Preview Bar + 1 to 3 Creem Version Buttons */}
-      <div className="mt-4 space-y-3 pt-3 border-t border-neutral-800/80">
+      {/* Audio Preview Bar + Ordered Creem Buttons (1. Full Song, 2. Instrumental, 3. Acapella, 4. Stems + MIDI Pack if available) */}
+      <div className="mt-3.5 space-y-2.5 pt-3 border-t border-neutral-800/80">
         <div
           role="button"
           tabIndex={0}
@@ -259,34 +245,108 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
         </div>
 
-        {/* Creem Stem Buttons (Chanson / Instrumental / Acapella) */}
-        {stemButtons.length > 0 ? (
-          <div
-            className={`grid gap-2 ${
-              stemButtons.length === 3
-                ? 'grid-cols-3'
-                : stemButtons.length === 2
-                ? 'grid-cols-2'
-                : 'grid-cols-1'
-            }`}
-          >
-            {stemButtons.map((stem) => (
+        {/* Ordered Creem Version Buttons — Only render buttons that actually exist for this song */}
+        {hasAnyBuyButton ? (
+          <div className="flex flex-col gap-2">
+            {/* 1. FULL SONG */}
+            {chansonBtn && (
               <a
-                key={stem.type}
-                href={stem.url}
+                href={chansonBtn.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                id={`buy-stem-${stem.type}-${track.id}`}
-                title={`${track.title} — ${stem.label} ($${stem.price.toFixed(2)})`}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/60 bg-[#151722] hover:bg-amber-500 hover:text-black hover:border-amber-400 px-2.5 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400 shadow-md transition-all active:scale-95 cursor-pointer"
+                id={`buy-stem-chanson-${track.id}`}
+                title={`${track.title} — FULL SONG - ${formatDisplayPrice(chansonBtn.price || cardPrice)}`}
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/60 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
-                <Link2 className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">
-                  {stem.label.toUpperCase()}
-                  {hasMixedPrices ? ` ($${stem.price.toFixed(2)})` : ''}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
+                    <Link2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>FULL SONG</span>
+                  </span>
+                  <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
+                    {formatDisplayPrice(chansonBtn.price || cardPrice)}
+                  </span>
+                </div>
+                <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
+                  Full song • {!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'MP3' : 'WAV'} • Instant delivery • License PDF • YouTube / TikTok / Insta
                 </span>
               </a>
-            ))}
+            )}
+
+            {/* 2. INSTRUMENTAL - $30 */}
+            {instrumentalBtn && (
+              <a
+                href={instrumentalBtn.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`buy-stem-instrumental-${track.id}`}
+                title={`${track.title} — INSTRUMENTAL - ${formatDisplayPrice(instrumentalBtn.price)}`}
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/45 bg-[#12141e] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
+                    <Link2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>INSTRUMENTAL</span>
+                  </span>
+                  <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
+                    {formatDisplayPrice(instrumentalBtn.price)}
+                  </span>
+                </div>
+                <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
+                  Instrumental only (no vocals) • WAV • Instant delivery • License PDF • YouTube / TikTok / Insta
+                </span>
+              </a>
+            )}
+
+            {/* 3. ACAPELLA - $5 */}
+            {acapellaBtn && (
+              <a
+                href={acapellaBtn.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`buy-stem-acapella-${track.id}`}
+                title={`${track.title} — ACAPELLA - ${formatDisplayPrice(acapellaBtn.price)}`}
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/45 bg-[#12141e] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
+                    <Link2 className="h-3.5 w-3.5 shrink-0" />
+                    <span>ACAPELLA</span>
+                  </span>
+                  <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
+                    {formatDisplayPrice(acapellaBtn.price)}
+                  </span>
+                </div>
+                <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
+                  Vocals only (no instrumental) • WAV • Instant delivery • License PDF • YouTube / TikTok / Insta
+                </span>
+              </a>
+            )}
+
+            {/* 4. STEMS + MIDI PACK - $50 (ONLY displayed if this song has a Stems/MIDI Creem link) */}
+            {stemsMidiUrl && (
+              <a
+                href={stemsMidiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`buy-stems-midi-${track.id}`}
+                title={`${track.title} — STEMS + MIDI PACK - ${formatDisplayPrice(stemsMidiPack.price)}`}
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-400/80 bg-gradient-to-r from-amber-500/15 to-[#17141f] hover:from-amber-500 hover:to-amber-400 hover:border-amber-300 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-300 group-hover/btn:text-black">
+                    <Layers className="h-3.5 w-3.5 shrink-0" />
+                    <span>STEMS + MIDI PACK</span>
+                  </span>
+                  <span className="rounded-md bg-amber-500/20 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-200 group-hover/btn:text-black shrink-0">
+                    {formatDisplayPrice(stemsMidiPack.price)}
+                  </span>
+                </div>
+                <span className="text-[10.5px] leading-snug text-neutral-200 group-hover/btn:text-black/85">
+                  10 Stems + MIDI + Instrumental • WAV + MIDI • Instant delivery • License PDF • YouTube / TikTok / Insta
+                </span>
+              </a>
+            )}
           </div>
         ) : (
           <div
@@ -301,9 +361,9 @@ export const TrackCard: React.FC<TrackCardProps> = ({
 
         {/* Quick Footer Link */}
         <div className="flex items-center justify-between gap-2 text-[10px] pt-1 border-t border-neutral-800/60 font-mono">
-          <span className={stemButtons.length > 0 ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
-            {stemButtons.length > 0
-              ? `${stemButtons.map((s) => s.label).join(' • ')} • ${isUnreleased ? 'WAV License' : 'MP3 License'}`
+          <span className={hasAnyBuyButton ? 'text-emerald-400/90 font-semibold' : 'text-neutral-500'}>
+            {hasAnyBuyButton
+              ? 'Instant Delivery • Creem'
               : 'Coming Soon on Creem'}
           </span>
           <a
@@ -313,7 +373,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             className="text-amber-400 hover:text-amber-300 underline cursor-pointer shrink-0 flex items-center gap-1"
           >
             <FileText className="h-3 w-3" />
-            <span>PDF Terms</span>
+            <span>License PDF</span>
           </a>
         </div>
       </div>

@@ -154,7 +154,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setIsAuthenticated(true);
       sessionStorage.setItem('fallen75_admin_auth', 'true');
       localStorage.setItem('fallen75_admin_auth', 'true');
-      triggerSuccessMessage('✓ Mode Édition connecté.');
+      triggerSuccessMessage('✓ Edit Mode connected.');
     } else {
       setAuthError(result.error || 'Incorrect password. Default password is FALLEN2026AA.');
     }
@@ -303,7 +303,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       }));
     }
     triggerSuccessMessage(
-      `✓ Enregistré ! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($15.00)' : 'Released ($2.00)'}`
+      `✓ Saved! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($15.00)' : 'Released ($2.00)'}`
     );
   };
 
@@ -318,13 +318,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
     setConfirmDeleteTrackId(null);
     await apiDeleteTrack(id, trackTitle);
-    triggerSuccessMessage(`✓ Enregistré ! "${trackTitle || id}" supprimée définitivement.`);
+    triggerSuccessMessage(`✓ Saved! "${trackTitle || id}" permanently deleted.`);
   };
 
   const handleSaveTrackForm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!trackForm.title?.trim()) {
-      setUploadError('Veuillez entrer le titre de la chanson.');
+      setUploadError('Please enter a song title.');
       return;
     }
 
@@ -390,7 +390,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               type: 'instrumental' as const,
               label: 'Instrumental' as const,
               url: cleanInstrumentalUrl,
-              price: numPrice,
+              price: CREEM_CONFIG.products.instrumentalWav.price,
               status: targetStatus,
             }
           : null,
@@ -399,7 +399,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               type: 'acapella' as const,
               label: 'Acapella' as const,
               url: cleanAcapellaUrl,
-              price: numPrice,
+              price: CREEM_CONFIG.products.acapellaWav.price,
               status: targetStatus,
             }
           : null,
@@ -458,7 +458,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         onUpdateTracks([finalTrack, ...tracks.filter((t) => t.id !== finalTrack.id)]);
       }
 
-      triggerSuccessMessage(`✓ Enregistré ! "${finalTrack.title}" sauvegardée ($${finalTrack.price.toFixed(2)}).`);
+      triggerSuccessMessage(`✓ Saved! "${finalTrack.title}" updated ($${finalTrack.price.toFixed(2)}).`);
       setIsEditingTrack(false);
       setEditingTrackId(null);
     } finally {
@@ -541,12 +541,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
           }
         }
-        triggerSuccessMessage('✓ Enregistré ! Pochette R2 chargée et sauvegardée.');
+        triggerSuccessMessage('✓ Saved! R2 cover image uploaded and saved.');
       } else {
-        setUploadError(result.error || 'Erreur lors du chargement de la pochette.');
+        setUploadError(result.error || 'Error uploading cover image.');
       }
     } catch (err: any) {
-      setUploadError(err.message || 'Erreur lors du chargement de la pochette.');
+      setUploadError(err.message || 'Error uploading cover image.');
     } finally {
       setIsUploadingCover(false);
     }
@@ -586,12 +586,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
           }
         }
-        triggerSuccessMessage(`✓ Enregistré ! Fichier MP3 "${file.name}" chargé et sauvegardé.`);
+        triggerSuccessMessage(`✓ Saved! MP3 file "${file.name}" uploaded and saved.`);
       } else {
-        setUploadError(result.error || 'Erreur lors du chargement du fichier MP3.');
+        setUploadError(result.error || 'Error uploading MP3 file.');
       }
     } catch (err: any) {
-      setUploadError(err.message || 'Erreur lors du chargement du fichier MP3.');
+      setUploadError(err.message || 'Error uploading MP3 file.');
     } finally {
       setIsUploadingAudio(false);
     }
@@ -863,9 +863,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white">Mode Édition — Catalogue ({tracks.length} chansons)</h2>
+                <h2 className="text-xl font-bold text-white">Edit Mode — Catalog ({tracks.length} songs)</h2>
                 <p className="text-xs text-neutral-400">
-                  Ajoutez un track, modifiez une chanson en 1 clic sur « Éditer », ou supprimez définitivement une chanson. Tout est sauvegardé de façon permanente.
+                  Add a track, edit any song in 1 click on &quot;Edit&quot;, or permanently delete a track. All changes are saved permanently.
                 </p>
               </div>
 
@@ -874,28 +874,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   href="/FALLEN75_Official_Licenses_2026.pdf"
                   download="FALLEN75_Official_Licenses_2026.pdf"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition-all"
-                  title="Télécharger le PDF officiel 7 pages (version anglaise) pour Creem Delivery"
+                  title="Download official 8-page English Licenses PDF (includes Stems + MIDI) for Creem Delivery"
                 >
                   <Download className="h-4 w-4" />
-                  <span>PDF Licences (Creem)</span>
+                  <span>Licenses PDF (8p)</span>
                 </a>
                 <a
                   href="/FALLEN75_Additif_Stems_Midi_2026.pdf"
                   download="FALLEN75_Additif_Stems_Midi_2026.pdf"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-yellow-500/40 bg-yellow-500/15 px-3.5 py-2.5 text-xs font-bold text-yellow-300 hover:bg-yellow-500/25 transition-all"
-                  title="Télécharger le PDF Additif 1 page STEMS + MIDI pour Creem Delivery"
+                  title="Download standalone 1-page STEMS + MIDI Addendum PDF for Creem Delivery"
                 >
                   <Download className="h-4 w-4" />
-                  <span>PDF Additif Stems+MIDI</span>
+                  <span>Stems+MIDI Addendum PDF</span>
                 </a>
                 <a
                   href="/fallen75-cloudflare-full-deploy.zip"
                   download="fallen75-cloudflare-full-deploy.zip"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all"
-                  title="Exporter le ZIP complet du site mis à jour"
+                  title="Export complete updated site ZIP package"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Exporter ZIP du site</span>
+                  <span>Export Site ZIP</span>
                 </a>
                 <button
                   type="button"
@@ -904,7 +904,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-black text-black hover:bg-amber-400 active:scale-95 transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
-                  <span>+ Ajouter un Nouveau Track</span>
+                  <span>+ Add New Track</span>
                 </button>
               </div>
             </div>
@@ -959,16 +959,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-black uppercase text-black">
-                              {editingTrackId ? 'ÉDITION DE CHANSON' : 'NOUVELLE CHANSON'}
+                              {editingTrackId ? 'EDIT SONG' : 'NEW SONG'}
                             </span>
                             <h3 className="text-base sm:text-lg font-black text-white truncate">
-                              {editingTrackId ? trackForm.title || 'Sans titre' : 'Ajouter un nouveau track'}
+                              {editingTrackId ? trackForm.title || 'Untitled' : 'Add a new track'}
                             </h3>
                           </div>
                           <p className="text-[11px] text-neutral-400 mt-0.5 truncate">
                             {editingTrackId
-                              ? `ID: ${editingTrackId} • Modifiez les champs ci-dessous puis cliquez sur SAUVEGARDER.`
-                              : 'Remplissez les champs ci-dessous puis cliquez sur SAUVEGARDER.'}
+                              ? `ID: ${editingTrackId} • Edit the fields below then click SAVE.`
+                              : 'Fill in the fields below then click SAVE.'}
                           </p>
                         </div>
                       </div>
@@ -981,7 +981,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         }}
                         className="rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2 text-xs font-bold text-red-300 hover:bg-red-500/25 hover:text-white transition-all cursor-pointer shrink-0"
                       >
-                        ✕ Fermer
+                        ✕ Close
                       </button>
                     </div>
 
@@ -993,16 +993,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       )}
 
-                      {/* 1. TITRE & CATÉGORIE */}
+                      {/* 1. TITLE & CATEGORY */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-bold text-white mb-1.5">
-                            1. Titre de la chanson <span className="text-amber-400">*</span>
+                            1. Song Title <span className="text-amber-400">*</span>
                           </label>
                           <input
                             type="text"
                             required
-                            placeholder="Ex: Aux Caraïbes avec toi"
+                            placeholder="e.g. What the road took"
                             value={trackForm.title || ''}
                             onChange={(e) => setTrackForm({ ...trackForm, title: e.target.value })}
                             className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none"
@@ -1011,7 +1011,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                         <div>
                           <label className="block text-xs font-bold text-white mb-1.5">
-                            2. Catégorie
+                            2. Category
                           </label>
                           <select
                             value={
@@ -1028,19 +1028,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             }
                             className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none cursor-pointer"
                           >
-                            <option value="francais">🇫🇷 Français</option>
-                            <option value="anglais">🇬🇧 Anglais</option>
-                            <option value="instrumentale">🎹 Instrumentale</option>
+                            <option value="francais">🇫🇷 French</option>
+                            <option value="anglais">🇬🇧 English</option>
+                            <option value="instrumentale">🎹 Instrumental</option>
                             <option value="accapella">🎙️ Acapella</option>
                           </select>
                         </div>
                       </div>
 
-                      {/* 3. STATUT (RELEASED / UNRELEASED) & 4. PRIX ($2 / $15 / $60 / $100) */}
+                      {/* 3. STATUS (RELEASED / UNRELEASED) & 4. PRICE ($2 / $15 / $60 / $100) */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
                         <div>
                           <label className="block text-xs font-bold text-white mb-2">
-                            3. Statut (Released / Unreleased)
+                            3. Status (Released / Unreleased)
                           </label>
                           <div className="grid grid-cols-2 gap-2">
                             <button
@@ -1091,7 +1091,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                         <div>
                           <label className="block text-xs font-bold text-white mb-2">
-                            4. Prix ($ USD) — Choix rapide ou personnalisé
+                            4. Price ($ USD) — Quick preset or custom
                           </label>
                           <div className="flex items-center gap-2 mb-2">
                             {[
@@ -1138,25 +1138,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 5. LIENS CREEM (SONG / INSTRUMENTAL / ACAPELLA / STEMS & MIDI) */}
+                      {/* 5. CREEM LINKS (FULL SONG / INSTRUMENTAL / ACAPELLA / STEMS + MIDI) */}
                       <div className="rounded-2xl border border-amber-500/30 bg-[#0a0b12] p-4 space-y-3">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <label className="block text-xs font-black text-amber-400 uppercase tracking-wider">
-                            5. Liens Creem de la carte (Song / Instrumental / Acapella / Stems &amp; MIDI)
+                            5. Card Creem Links (Full Song / Instrumental / Acapella / Stems + MIDI)
                           </label>
                           <span className="text-[10px] font-mono text-neutral-400">
-                            Seuls les boutons remplis s&apos;affichent sur la carte
+                            Only filled links appear as buttons on the card
                           </span>
                         </div>
 
                         <div className="space-y-2.5">
                           <div>
                             <label className="block text-xs font-bold text-white mb-1">
-                              🔗 Lien Creem Song (Chanson)
+                              🔗 1. Creem Link FULL SONG <span className="text-amber-300 font-mono">($15 WAV / $2 Released)</span>
                             </label>
                             <input
                               type="url"
-                              placeholder="https://www.creem.io/payment/prod_... (version Song complète)"
+                              placeholder="https://www.creem.io/payment/prod_... (Full song)"
                               value={trackForm.creemUrl || ''}
                               onChange={(e) => setTrackForm({ ...trackForm, creemUrl: e.target.value })}
                               className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
@@ -1165,11 +1165,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                           <div>
                             <label className="block text-xs font-bold text-white mb-1">
-                              🔗 Lien Creem Instrumental <span className="text-neutral-400 font-normal">(optionnel)</span>
+                              🔗 2. Creem Link INSTRUMENTAL <span className="text-amber-300 font-mono">($30 WAV)</span> <span className="text-neutral-400 font-normal">(optional)</span>
                             </label>
                             <input
                               type="url"
-                              placeholder="https://www.creem.io/payment/prod_... (version Instrumental)"
+                              placeholder="https://www.creem.io/payment/prod_... (Instrumental only, no vocals)"
                               value={trackForm.creemInstrumentalUrl || ''}
                               onChange={(e) =>
                                 setTrackForm({ ...trackForm, creemInstrumentalUrl: e.target.value })
@@ -1180,11 +1180,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                           <div>
                             <label className="block text-xs font-bold text-white mb-1">
-                              🔗 Lien Creem Acapella <span className="text-neutral-400 font-normal">(optionnel)</span>
+                              🔗 3. Creem Link ACAPELLA <span className="text-amber-300 font-mono">($5 WAV)</span> <span className="text-neutral-400 font-normal">(optional)</span>
                             </label>
                             <input
                               type="url"
-                              placeholder="https://www.creem.io/payment/prod_... (version Acapella)"
+                              placeholder="https://www.creem.io/payment/prod_... (Vocals only, no instrumental)"
                               value={trackForm.creemAcapellaUrl || ''}
                               onChange={(e) =>
                                 setTrackForm({ ...trackForm, creemAcapellaUrl: e.target.value })
@@ -1195,12 +1195,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                           <div>
                             <label className="block text-xs font-bold text-amber-300 mb-1">
-                              🎛️ Lien Creem Stems / MIDI <span className="text-neutral-400 font-normal">(optionnel — bouton sur la pochette)</span>
+                              🎛️ 4. Creem Link STEMS + MIDI PACK <span className="text-amber-200 font-mono">($50 WAV + MIDI)</span> <span className="text-neutral-400 font-normal">(shown only when filled)</span>
                             </label>
                             <input
                               type="url"
                               id="admin-creem-stems-midi-input"
-                              placeholder="https://www.creem.io/payment/prod_... (Stems / MIDI)"
+                              placeholder="https://www.creem.io/payment/prod_... (10 Stems + MIDI + Instrumental)"
                               value={trackForm.creemStemsMidiUrl || ''}
                               onChange={(e) =>
                                 setTrackForm({ ...trackForm, creemStemsMidiUrl: e.target.value })
@@ -1211,16 +1211,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
 
                         <p className="text-[11px] text-neutral-400">
-                          Chaque lien rempli crée automatiquement son bouton (<strong className="text-amber-300">SONG</strong>, <strong className="text-amber-300">INSTRUMENTAL</strong>, <strong className="text-amber-300">ACAPELLA</strong>) et <strong className="text-amber-300">STEMS / MIDI</strong> sur la photo de la pochette.
+                          Each filled link automatically displays its button in order (<strong className="text-amber-300">1. FULL SONG</strong>, <strong className="text-amber-300">2. INSTRUMENTAL - $30</strong>, <strong className="text-amber-300">3. ACAPELLA - $5</strong>, <strong className="text-amber-300">4. STEMS + MIDI PACK - $50</strong>). No empty buttons are ever shown.
                         </p>
                       </div>
 
-                      {/* 6. POCHETTE (LIEN R2 OU UPLOAD R2) */}
+                      {/* 6. COVER ART (R2 LINK OR R2 UPLOAD) */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4">
                         <div className="sm:col-span-2 space-y-2">
                           <div className="flex items-center justify-between">
                             <label className="block text-xs font-bold text-white">
-                              6. Pochette (Lien public R2 ou Upload R2)
+                              6. Cover Art (Public R2 Link or R2 Upload)
                             </label>
                             <span className="text-[10px] font-mono text-emerald-400">Permanent R2</span>
                           </div>
@@ -1236,14 +1236,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
                               <span className="flex items-center gap-2 font-bold">
                                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                Chargement de la pochette vers R2...
+                                Uploading cover to R2...
                               </span>
                               <span>{coverUploadProgress}%</span>
                             </div>
                           ) : (
                             <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
                               <Upload className="h-4 w-4" />
-                              <span>Charger une image (Upload R2)</span>
+                              <span>Upload Cover Image (R2)</span>
                               <input
                                 type="file"
                                 accept="image/*"
@@ -1259,24 +1259,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div className="text-center space-y-1">
                               <img
                                 src={trackForm.coverImage}
-                                alt="Aperçu pochette"
+                                alt="Cover preview"
                                 className="h-24 w-24 rounded-xl object-cover border border-amber-500/50 shadow-lg mx-auto"
                               />
-                              <span className="block text-[10px] text-emerald-400 font-bold">✓ Pochette active</span>
+                              <span className="block text-[10px] text-emerald-400 font-bold">✓ Active cover</span>
                             </div>
                           ) : (
                             <div className="h-24 w-24 rounded-xl border border-dashed border-neutral-700 flex items-center justify-center text-[11px] text-neutral-500">
-                              Aucune image
+                              No image
                             </div>
                           )}
                         </div>
                       </div>
 
-                      {/* 7. FICHIER MP3 / AUDIO (LIEN R2 OU UPLOAD R2) */}
+                      {/* 7. AUDIO MP3 / WAV (R2 LINK OR R2 UPLOAD) */}
                       <div className="rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <label className="block text-xs font-bold text-white">
-                            7. Audio MP3 / WAV (Lien public R2 ou Upload R2)
+                            7. Audio MP3 / WAV (Public R2 Link or R2 Upload)
                           </label>
                           <span className="text-[10px] font-mono text-emerald-400">Permanent R2</span>
                         </div>
@@ -1292,14 +1292,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
                             <span className="flex items-center gap-2 font-bold">
                               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                              Chargement du MP3 vers R2...
+                              Uploading MP3 to R2...
                             </span>
                             <span>{audioUploadProgress}%</span>
                           </div>
                         ) : (
                           <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
                             <Upload className="h-4 w-4" />
-                            <span>Charger un fichier MP3 / WAV (Upload R2)</span>
+                            <span>Upload MP3 / WAV File (R2)</span>
                             <input
                               type="file"
                               accept="audio/mp3,audio/wav,audio/mpeg,audio/*"
@@ -1330,7 +1330,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           }}
                           className="rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-3 text-xs font-bold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
                         >
-                          Annuler
+                          Cancel
                         </button>
 
                         <button
@@ -1340,7 +1340,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 py-3 text-sm font-black text-black hover:bg-emerald-400 active:scale-95 transition-all shadow-lg shadow-emerald-500/25 cursor-pointer disabled:opacity-50"
                         >
                           <Save className="h-4 w-4" />
-                          <span>{isSavingTrack ? 'Enregistrement...' : 'SAUVEGARDER'}</span>
+                          <span>{isSavingTrack ? 'Saving...' : 'SAVE'}</span>
                         </button>
                       </div>
                     </form>
@@ -1364,7 +1364,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             : 'bg-neutral-900 text-neutral-400 hover:text-white border border-neutral-800'
                         }`}
                       >
-                        Toutes ({tracks.length})
+                        All ({tracks.length})
                       </button>
                       <button
                         type="button"
@@ -1399,7 +1399,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <div className="w-full sm:w-72">
                       <input
                         type="text"
-                        placeholder="Rechercher une chanson..."
+                        placeholder="Search for a song..."
                         value={adminTrackSearch}
                         onChange={(e) => setAdminTrackSearch(e.target.value)}
                         className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2 text-xs text-white placeholder-neutral-500 focus:border-amber-400 focus:outline-none"
@@ -1457,7 +1457,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                   {track.title}
                                 </h4>
                                 <p className="text-xs text-neutral-400 mt-1 truncate">
-                                  Catégorie: {track.category || 'anglais'}
+                                  Category: {track.category || 'english'}
                                 </p>
                                 <div className="flex flex-wrap gap-1 mt-1.5">
                                   {(() => {
@@ -1469,7 +1469,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     if (activeStems.length === 0 && !hasStemsMidi) {
                                       return (
                                         <span className="text-[11px] text-neutral-500 font-mono">
-                                          ⏳ Sans lien Creem
+                                          ⏳ No Creem link
                                         </span>
                                       );
                                     }
@@ -1480,12 +1480,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                             key={st.type}
                                             className="rounded-md bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-bold text-emerald-300"
                                           >
-                                            ✓ {st.label}
+                                            ✓ {st.type === 'chanson' ? 'Full Song' : st.label} ${Number.isInteger(st.price) ? st.price : st.price.toFixed(2)}
                                           </span>
                                         ))}
                                         {hasStemsMidi && (
                                           <span className="rounded-md bg-amber-500/15 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-mono font-bold text-amber-300">
-                                            ✓ Stems / MIDI
+                                            ✓ Stems + MIDI $50
                                           </span>
                                         )}
                                       </>
@@ -1505,7 +1505,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-500 px-3 py-2 text-xs font-black text-black hover:bg-amber-400 transition-all cursor-pointer shadow-sm"
                               >
                                 <Edit2 className="h-3.5 w-3.5" />
-                                <span>Éditer</span>
+                                <span>Edit</span>
                               </button>
 
                               {confirmDeleteTrackId === track.id ? (
@@ -1515,14 +1515,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                     onClick={() => handleDeleteTrack(track.id, track.title)}
                                     className="rounded-xl bg-red-600 px-3 py-2 text-xs font-black text-white hover:bg-red-500 cursor-pointer"
                                   >
-                                    Confirmer
+                                    Confirm
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteTrackId(null)}
                                     className="rounded-xl bg-neutral-800 px-2.5 py-2 text-xs font-semibold text-neutral-300 hover:bg-neutral-700 cursor-pointer"
                                   >
-                                    Non
+                                    No
                                   </button>
                                 </div>
                               ) : (
@@ -1532,7 +1532,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                   className="flex items-center gap-1 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/20 transition-all cursor-pointer"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
-                                  <span>Supprimer</span>
+                                  <span>Delete</span>
                                 </button>
                               )}
                             </div>

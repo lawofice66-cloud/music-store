@@ -50,9 +50,9 @@ const FEATURED_PACK_CARDS: PackCardItem[] = [
   {
     id: 'lifetime-license-1-unreleased-beat',
     title: 'Lifetime License for 1 Unreleased Beat',
-    subtitle: 'LIFETIME LICENSE $100 - SANS RESTRICTION - WAV 24-bit',
+    subtitle: 'LIFETIME LICENSE $100 - UNLIMITED - WAV 24-bit',
     description:
-      'LIFETIME LICENSE $100 - SANS RESTRICTION - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. After purchase, the title is removed from fallen75.com and no longer sold. Send your exact title + email + Creem Order ID to contact@fallen75.com to receive MP3 + WAV + Lyrics.',
+      'LIFETIME LICENSE $100 - UNLIMITED - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Track remains on sale on fallen75.com (for 24h store removal, see Exclusive $500). Send your exact title + email + Creem Order ID to contact@fallen75.com to receive MP3 + WAV + Lyrics.',
     priceFormatted: '$100.00',
     badgeText: 'LIFETIME ($100.00)',
     badgeClassName:
@@ -61,7 +61,7 @@ const FEATURED_PACK_CARDS: PackCardItem[] = [
     coverAlt: 'Lifetime License for 1 Unreleased Beat',
     buttonText: 'Buy in Creem - $100.00',
     buttonLink: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl',
-    tags: ['Lifetime', 'Sans Restriction', 'WAV 24-bit'],
+    tags: ['Lifetime', 'Unlimited', 'WAV 24-bit'],
     footerLabel: 'Lifetime License • $100.00',
   },
 ];

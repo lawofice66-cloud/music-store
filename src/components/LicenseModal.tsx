@@ -196,7 +196,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
-                      <td className="p-3.5 text-emerald-400 font-bold">Unlimited (SANS RESTRICTION — Removed from store)</td>
+                      <td className="p-3.5 text-emerald-400 font-bold">Unlimited (No Removal — Exclusive $500 removes within 24h)</td>
                     </tr>
                   </tbody>
                 </table>

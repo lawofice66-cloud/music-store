@@ -27,29 +27,30 @@ Support: contact@fallen75.com
 
 ==================================================
 1. RELEASED - MP3 LICENSE ($2.00)
-- Format: MP3, pour écouter.
-- Allowed: Personal use, social media, parties, personal videos.
-- NOT allowed: Re-distribution on streaming, commercial sync, resale, claiming ownership.
+- Format: MP3 (320kbps), for listening.
+- Allowed: Personal use, social media (TikTok, Instagram, Facebook, YouTube Shorts), platform monetization.
+- NOT allowed: Commercial streaming distribution (Spotify, Apple Music, Deezer, Tidal), Content ID, resale, claiming ownership.
 
 ==================================================
 2. UNRELEASED - WAV LICENSE ($15.00)
-- Format: WAV 24-bit, chanson complète inédite.
-- Allowed: 1 streaming release on buyer name, 1 music video, social media, parties, personal videos.
-- NOT allowed: Resale, re-distribution, claiming ownership.
+- Format: WAV 24-bit, full unreleased song.
+- Allowed: Listening, recording, social media, and non-exclusive independent projects with credit Prod. FALLEN75.
+- NOT allowed: Resale, re-distribution as-is, claiming ownership.
 
 ==================================================
-3. ACAPELLA ($5.00) / INSTRUMENTAL ($30.00)
-- Acapella $5.00: WAV, voix seule.
-- Instrumental $30.00: WAV, instrumental stéréo.
+3. ACAPELLA ($5.00) / INSTRUMENTAL ($30.00) / STEMS + MIDI PACK ($50.00)
+- Acapella $5.00: WAV, vocals only.
+- Instrumental $30.00: WAV, stereo instrumental (no vocals).
+- Stems + MIDI Pack $50.00: 10 Stems WAV 24-bit + MIDI + Stereo Instrumental.
 
 ==================================================
 4. UNRELEASED - 10-TRACK PACK ($60.00)
-- Terms: 10 titres Unreleased in WAV 24-bit.
+- Terms: 10 Unreleased titles in WAV 24-bit.
 
 ==================================================
-5. LIFETIME LICENSE ($100.00) — SANS RESTRICTION
-- LIFETIME LICENSE $100 - SANS RESTRICTION - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio.
-- Après l'achat, le titre sera supprimé du site fallen75.com. Il ne sera plus en vente. L'acheteur devient le seul propriétaire de l'utilisation.
+5. LIFETIME LICENSE ($100.00) — UNLIMITED (NO REMOVAL)
+- LIFETIME LICENSE $100 - UNLIMITED - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio.
+- Track remains on sale on fallen75.com. For permanent 24-hour store removal, purchase the Exclusive License ($500.00).
 
 ==================================================
 PROHIBITED USES FOR ALL LICENSES:
@@ -265,11 +266,11 @@ NSFW uses, sexually explicit content, nudity, adult material. Violation voids li
                 </div>
               </div>
               <p className="text-xs text-neutral-700 leading-relaxed">
-                <strong>LIFETIME LICENSE $100 - SANS RESTRICTION:</strong> Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Après l&apos;achat, le titre sera supprimé du site fallen75.com. Il ne sera plus en vente. L&apos;acheteur devient le seul propriétaire de l&apos;utilisation.
+                <strong>LIFETIME LICENSE $100 - UNLIMITED:</strong> Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. The track remains on sale on fallen75.com for other customers. Copyright remains with FALLEN75.
               </p>
               <div className="rounded-xl bg-emerald-100/75 border border-emerald-300 p-3">
-                <div className="font-bold text-emerald-800 text-xs mb-0.5">Exclusivité &amp; Retrait du catalogue :</div>
-                <p className="text-emerald-900 text-[11px]">Après l&apos;achat, le titre est supprimé de fallen75.com et retiré de la vente.</p>
+                <div className="font-bold text-emerald-800 text-xs mb-0.5">Need 24-Hour Store Removal?</div>
+                <p className="text-emerald-900 text-[11px]">Upgrade to the Exclusive License ($500) to permanently remove the track from fallen75.com within 24 hours.</p>
               </div>
             </div>
 

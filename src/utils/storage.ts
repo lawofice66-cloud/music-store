@@ -10,9 +10,10 @@ import {
   isLeakedCrossSongUrl,
   isOnGuetteLHorizonTitle,
   ON_GUETTE_LHORIZON_STEM_LINKS,
+  CANONICAL_STEMS_MIDI_LINKS,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v21';
+const TRACKS_KEY = 'fallen75_tracks_v27';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
@@ -21,7 +22,7 @@ const ORDERS_KEY = 'fallen75_orders_v1';
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 24; i++) {
+    for (let i = 1; i <= 26; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -223,7 +224,25 @@ export function getDeletedTrackIds(): Set<string> {
     const raw = localStorage.getItem(DELETED_IDS_KEY);
     if (!raw) return new Set();
     const arr: string[] = JSON.parse(raw);
-    return new Set(Array.isArray(arr) ? arr : []);
+    const set = new Set(Array.isArray(arr) ? arr : []);
+    // Protect Chasing the horizon from accidental duplicate-cleanup deletion
+    let cleaned = false;
+    for (const protectedKey of [
+      'd8671a4f-0327-48fd-a9ff-c826f6fa2982',
+      'title:chasing the horizon',
+      'base:chasing the horizon',
+    ]) {
+      if (set.has(protectedKey)) {
+        set.delete(protectedKey);
+        cleaned = true;
+      }
+    }
+    if (cleaned) {
+      try {
+        localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+      } catch {}
+    }
+    return set;
   } catch {
     return new Set();
   }
@@ -416,7 +435,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     const rawCleanStemsMidiUrl =
       track.creemStemsMidiUrl && String(track.creemStemsMidiUrl).trim().startsWith('https://')
         ? String(track.creemStemsMidiUrl).trim()
-        : undefined;
+        : CANONICAL_STEMS_MIDI_LINKS[baseKey] || undefined;
     const isGuette = isOnGuetteLHorizonTitle(effectiveTitle);
 
     return {
@@ -555,10 +574,12 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           ? baseOverride.creemAcapellaUrl
           : stemMap.acapella?.url || primaryItem.track.creemAcapellaUrl,
       creemStemsMidiUrl:
-        baseOverride?.creemStemsMidiUrl !== undefined
-          ? baseOverride.creemStemsMidiUrl
-          : items.find((x) => x.track.creemStemsMidiUrl)?.track.creemStemsMidiUrl ||
-            primaryItem.track.creemStemsMidiUrl,
+        (baseOverride?.creemStemsMidiUrl && baseOverride.creemStemsMidiUrl.trim().startsWith('https://')
+          ? baseOverride.creemStemsMidiUrl.trim()
+          : undefined) ||
+        items.find((x) => x.track.creemStemsMidiUrl)?.track.creemStemsMidiUrl ||
+        primaryItem.track.creemStemsMidiUrl ||
+        CANONICAL_STEMS_MIDI_LINKS[key],
       stems: Object.values(stemMap).filter(Boolean) as TrackStemVersion[],
       stemTrackIds: Array.from(new Set(items.map((x) => x.track.id))),
     };

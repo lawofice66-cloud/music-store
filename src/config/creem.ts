@@ -449,8 +449,8 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     label: 'WAV License',
   },
   '3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19': {
-    url: 'https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy',
-    label: 'Instrumental • WAV License',
+    url: 'https://www.creem.io/product/prod_4r9lmFCXE0ZUKqTTXPicfV',
+    label: 'WAV License',
   },
   '07573d49-5f46-4712-92b8-c843bdaec886': {
     url: 'https://www.creem.io/payment/prod_3LNiJEGKgjyBENpZLznVi1',
@@ -648,6 +648,31 @@ export const TRACK_CREEM_LINKS: Record<string, TrackCreemLink> = {
     url: 'https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg',
     label: 'MP3 License',
   },
+  // Live catalog additions synced from fallen75.com
+  'track-1796733993372': {
+    url: 'https://www.creem.io/product/prod_7dBfrzB73J7cz6ufj7609B',
+    label: 'WAV License',
+  },
+  'track_1797104153881': {
+    url: 'https://www.creem.io/payment/prod_aJe3TMScnER9HTpapmBTQ',
+    label: 'WAV License',
+  },
+  'track_1797104358498': {
+    url: 'https://www.creem.io/payment/prod_1OQ7XK3nrQ4mZNjaI4Z7h7',
+    label: 'WAV License',
+  },
+  'track_1797105487063': {
+    url: 'https://www.creem.io/payment/prod_7Yi9y06c8goVniu0SEkewo',
+    label: 'WAV License',
+  },
+  'track_1797159598343': {
+    url: 'https://www.creem.io/payment/prod_2p9gQyk2XEcQnoXxKse2mg',
+    label: 'WAV License',
+  },
+  'track_1797025208849': {
+    url: 'https://www.creem.io/payment/prod_32JNc7EYTnZJMFKHzAq3vp',
+    label: 'WAV License',
+  },
 };
 
 export function normalizeTrackTitle(str?: string): string {
@@ -662,18 +687,23 @@ export function normalizeTrackTitle(str?: string): string {
 }
 
 export const ON_GUETTE_LHORIZON_STEM_LINKS = {
+  chanson: 'https://www.creem.io/product/prod_7dBfrzB73J7cz6ufj7609B',
   instrumental: 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh',
   acapella: 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn',
+  stemsMidi: 'https://www.creem.io/product/prod_3D45T3I1rx1EX5ESc4zIYO',
 } as const;
 
 const CHASING_THE_HORIZON_PROD_IDS = [
   'prod_32JNc7EYTnZJMFKHzAq3vp',
   'prod_45iMn8YvC2Cg9QPpahzv3n',
+  'prod_7bX3R3EEw8BZR46yupeu9o',
 ] as const;
 
 const ON_GUETTE_LHORIZON_PROD_IDS = [
+  'prod_7dBfrzB73J7cz6ufj7609B',
   'prod_1js7Yk1dTDfWa5fq6pnrh',
   'prod_4aaL8D0FDBYRnDBOWuOvdn',
+  'prod_3D45T3I1rx1EX5ESc4zIYO',
 ] as const;
 
 export function isOnGuetteLHorizonTitle(title?: string): boolean {
@@ -707,7 +737,7 @@ export const R2_COVER_MAP: Record<string, string> = {
   'best part of my day': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_165254.jpg',
   'beyond the city': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_170733.jpg',
   'c\'est plus fort': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180804.jpg',
-  'chasing the horizon': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_181650.jpg',
+  'chasing the horizon': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797025152291_chasing_the_horizon.jpg',
   'city after dark': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_141826.jpg',
   'cite after dark': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_141826.jpg',
   'dancing into your heart': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_142900.jpg',
@@ -801,6 +831,13 @@ export const R2_COVER_MAP: Record<string, string> = {
   "c'est une evidence": '/covers/image_20261204_132314_1.jpg',
   'blackboard heart': '/covers/image_20261204_132315_1.jpg',
   "alors comme t'es partie": '/covers/image_20261204_132314_2.jpg',
+  "on guette l'horizon": 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796733944756_image_20261208_134049.jpg',
+  "when you're in my arms": 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104055630_when_you_re_in_my_arms.jpg',
+  'under the same stars': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104272890_Under_the_same_stars.jpg',
+  'i still feel you': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797105478596_Istill_feel_you.jpg',
+  'forever starts tonight': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797159566356_Forever_stars_tonight.jpg',
+  'ton sourire est une lumiere': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673692040_image_20261204_171309.jpg',
+  'on va ecrire notre histoire': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673962589_image_20261204_132250_3.jpg',
 };
 
 const DEFAULT_FALLBACK_COVER = 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg';
@@ -1089,12 +1126,15 @@ export function getTrackCreemLink(track: {
 export const CREEM_CONFIG = {
   products: {
     releasedMp3: { id: 'releasedMp3', licenseName: 'Released - MP3 License', price: 2.00, currency: '$', url: '', link: '', priceFormatted: '$2.00', description: 'Released - MP3 - Personal use & listening', buttonText: 'Buy MP3 - $2.00', status: 'RELEASED' },
+    acapellaWav: { id: 'acapellaWav', licenseName: 'Acapella - WAV License', price: 5.00, currency: '$', url: '', link: '', priceFormatted: '$5.00', description: 'Vocals only (no instrumental) - WAV - Instant Delivery + License PDF', buttonText: 'Acapella - $5', status: 'UNRELEASED' },
     wavUnreleased: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 15.00, currency: '$', url: '', link: '', priceFormatted: '$15.00', description: 'Unreleased - WAV 24-bit - Complete unreleased song (1 release)', buttonText: 'Buy WAV - $15.00', status: 'UNRELEASED' },
     unreleasedWav: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 15.00, currency: '$', url: '', link: '', priceFormatted: '$15.00', description: 'Unreleased - WAV 24-bit - Complete unreleased song (1 release)', buttonText: 'Buy WAV - $15.00', status: 'UNRELEASED' },
+    instrumentalWav: { id: 'instrumentalWav', licenseName: 'Instrumental - WAV License', price: 30.00, currency: '$', url: '', link: '', priceFormatted: '$30.00', description: 'Instrumental only (no vocals) - WAV - Instant Delivery + License PDF', buttonText: 'Instrumental - $30', status: 'UNRELEASED' },
+    stemsMidiPack: { id: 'stemsMidiPack', licenseName: 'Stems + MIDI Pack - WAV + MIDI', price: 50.00, currency: '$', url: '', link: '', priceFormatted: '$50.00', description: '10 Stems + MIDI + Instrumental - WAV + MIDI - Instant Delivery + License PDF', buttonText: 'Stems + MIDI Pack - $50', status: 'UNRELEASED' },
     pack: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 60.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$60.00', description: 'How it works: We have pre-selected these 10 titles for you, because we cannot know your choices.\nDelivery: Instant download by Creem. You get your download link immediately after payment, no waiting, no manual email.', buttonText: 'Buy in Creem - $60.00', status: 'UNRELEASED' },
     unreleasedPack10: { id: 'pack', licenseName: 'Unreleased - 10-Track Pack', price: 60.00, currency: '$', url: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', priceFormatted: '$60.00', description: 'How it works: We have pre-selected these 10 titles for you, because we cannot know your choices.\nDelivery: Instant download by Creem. You get your download link immediately after payment, no waiting, no manual email.', buttonText: 'Buy in Creem - $60.00', status: 'UNRELEASED' },
-    permanent: { id: 'permanent', licenseName: 'Lifetime License — SANS RESTRICTION', price: 100.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$100.00', description: 'LIFETIME LICENSE $100 - SANS RESTRICTION - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. After purchase, the track is removed from fallen75.com and becomes exclusively yours to use.', buttonText: 'Buy in Creem - $100.00', status: 'LIFETIME' },
-    permanentLicense: { id: 'permanent', licenseName: 'Lifetime License — SANS RESTRICTION', price: 100.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$100.00', description: 'LIFETIME LICENSE $100 - SANS RESTRICTION - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. After purchase, the track is removed from fallen75.com and becomes exclusively yours to use.', buttonText: 'Buy in Creem - $100.00', status: 'LIFETIME' },
+    permanent: { id: 'permanent', licenseName: 'Lifetime License — UNLIMITED', price: 100.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$100.00', description: 'LIFETIME LICENSE $100 - UNLIMITED - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Track remains on sale on fallen75.com (for 24h store removal, see Exclusive $500).', buttonText: 'Buy in Creem - $100.00', status: 'LIFETIME' },
+    permanentLicense: { id: 'permanent', licenseName: 'Lifetime License — UNLIMITED', price: 100.00, currency: '$', url: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', link: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl', priceFormatted: '$100.00', description: 'LIFETIME LICENSE $100 - UNLIMITED - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Track remains on sale on fallen75.com (for 24h store removal, see Exclusive $500).', buttonText: 'Buy in Creem - $100.00', status: 'LIFETIME' },
   },
   unreleasedWav: { link: '', price: 15.00, priceFormatted: '$15.00' },
   unreleasedPack10: { link: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg', price: 60.00, priceFormatted: '$60.00' },
@@ -1198,14 +1238,17 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
   'beyond the city lights': {
     chanson: 'https://www.creem.io/payment/prod_5trCQL3divQ3ahOTd9HJQg',
     instrumental: 'https://www.creem.io/payment/prod_4lrwXmXupHeGwGxnBYPqCO',
+    acapella: 'https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx',
   },
   'born for the ride': {
     chanson: 'https://www.creem.io/payment/prod_2ZIIEXB3kYRZmPDa21UZPw',
     instrumental: 'https://www.creem.io/payment/prod_tbiT9odo2V4ci4mdars8u',
+    acapella: 'https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7',
   },
   'chasing the horizon': {
     chanson: 'https://www.creem.io/payment/prod_32JNc7EYTnZJMFKHzAq3vp',
     instrumental: 'https://www.creem.io/payment/prod_45iMn8YvC2Cg9QPpahzv3n',
+    acapella: 'https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o',
   },
   'dancing into your heart': {
     chanson: 'https://www.creem.io/payment/prod_4iSYrP97aT5OQqC3mRFcnw',
@@ -1220,9 +1263,15 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
     instrumental: 'https://www.creem.io/payment/prod_3t9vQLgf4SayOQ9mXbI1tK',
     acapella: 'https://www.creem.io/payment/prod_1tqByFquue6bXAyd88Cwih',
   },
+  'dust on my boots': {
+    chanson: 'https://www.creem.io/payment/prod_5joTMF0LOgXTzrdHJ4ZWwa',
+    instrumental: 'https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy',
+    acapella: 'https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l',
+  },
   'electric hearts': {
     chanson: 'https://www.creem.io/payment/prod_6PzFnKh0leI4PQX7663lZq',
     instrumental: 'https://www.creem.io/payment/prod_3GaFMJZ46S9Kl3eHRaae5J',
+    acapella: 'https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1',
   },
   'electric tonight': {
     chanson: 'https://www.creem.io/payment/prod_3rYv26WZqOyRMnEKdvCsVi',
@@ -1236,14 +1285,27 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
   'fire in the night': {
     chanson: 'https://www.creem.io/payment/prod_7arEvjXPThXEnb605ilDHW',
     instrumental: 'https://www.creem.io/payment/prod_10wPthlw0zQWwMIkBzaVON',
+    acapella: 'https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h',
+  },
+  'forever starts tonight': {
+    chanson: 'https://www.creem.io/payment/prod_2p9gQyk2XEcQnoXxKse2mg',
+    instrumental: 'https://www.creem.io/payment/prod_2OXQDpN6OFp58IYLHjmdYM',
+    acapella: 'https://www.creem.io/payment/prod_2S4G7IJ6iBVlYl6DdU4hGU',
   },
   'golden skies': {
     chanson: 'https://www.creem.io/payment/prod_4FtzdqkqZILdgYgY6XPCSw',
     instrumental: 'https://www.creem.io/payment/prod_2uVMbTiOiTTJT0sPYataP8',
+    acapella: 'https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ',
+  },
+  'i still feel you': {
+    chanson: 'https://www.creem.io/payment/prod_7Yi9y06c8goVniu0SEkewo',
+    instrumental: 'https://www.creem.io/payment/prod_46AMiUrvFAXSfja6ZCtk0m',
+    acapella: 'https://www.creem.io/payment/prod_1qwqusX998OOKDi7uINqcd',
   },
   'into the wild': {
     chanson: 'https://www.creem.io/payment/prod_29jAlNTxGEFa8fU9a817gL',
     instrumental: 'https://www.creem.io/payment/prod_3B61QXlqYOJybLiXW5E0OZ',
+    acapella: 'https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm',
   },
   'lost in the lights': {
     chanson: 'https://www.creem.io/payment/prod_4Qa6g1VKKAhnLicBA2XGCe',
@@ -1276,6 +1338,7 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
     acapella: 'https://www.creem.io/payment/prod_3jTj29LFIJejjrq5RSrtZw',
   },
   "on guette l'horizon": {
+    chanson: 'https://www.creem.io/product/prod_7dBfrzB73J7cz6ufj7609B',
     instrumental: 'https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh',
     acapella: 'https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn',
   },
@@ -1295,12 +1358,19 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
     acapella: 'https://www.creem.io/payment/prod_7UKFp1VPqPPYgYEeYB0PJU',
   },
   'tonight we run': {
+    chanson: 'https://www.creem.io/product/prod_4r9lmFCXE0ZUKqTTXPicfV',
     instrumental: 'https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy',
+    acapella: 'https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh',
   },
   'under the city lights': {
     chanson: 'https://www.creem.io/payment/prod_h3VWaz1MSktrWWhm8KTKC',
     instrumental: 'https://www.creem.io/payment/prod_7h9PGl0ji9lcaW3XytcFQS',
     acapella: 'https://www.creem.io/payment/prod_6FkNgsvIgtkbAMuptXaZTV',
+  },
+  'under the same stars': {
+    chanson: 'https://www.creem.io/payment/prod_1OQ7XK3nrQ4mZNjaI4Z7h7',
+    instrumental: 'https://www.creem.io/payment/prod_1OdnOEbkpIzZCwGtrwebEL',
+    acapella: 'https://www.creem.io/payment/prod_1w4oKFuh7K30zkGr5LH4dm',
   },
   'we own this night': {
     chanson: 'https://www.creem.io/payment/prod_3bqYoNNSwimGyr5TUww9cf',
@@ -1312,6 +1382,11 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
     instrumental: 'https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M',
     acapella: 'https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm',
   },
+  "when you're in my arms": {
+    chanson: 'https://www.creem.io/payment/prod_aJe3TMScnER9HTpapmBTQ',
+    instrumental: 'https://www.creem.io/payment/prod_5vJGWv4MSBRJLLKt2WaMal',
+    acapella: 'https://www.creem.io/payment/prod_jnig85zmdYhw5QQ2mA0Qp',
+  },
   'where love leads': {
     chanson: 'https://www.creem.io/payment/prod_QGL2gJJn76bGiJQYv8CWD',
     instrumental: 'https://www.creem.io/payment/prod_7bXEcxvNHMrhk820FPZzW0',
@@ -1320,12 +1395,21 @@ export const CANONICAL_SONG_STEM_LINKS: Record<
   'where the dust meet the sky': {
     chanson: 'https://www.creem.io/payment/prod_1I6bbhXAfo9KEf1rYHsVVE',
     instrumental: 'https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46',
+    acapella: 'https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn',
   },
   'you turned my world around': {
     chanson: 'https://www.creem.io/payment/prod_uNqRGkNlaldl1Iln67dn2',
     instrumental: 'https://www.creem.io/payment/prod_2sSwQ2Ez1QJkiaZimD6fMl',
     acapella: 'https://www.creem.io/payment/prod_12ZkQNdRlEyNR3CLGhTgmS',
   },
+};
+
+export const CANONICAL_STEMS_MIDI_LINKS: Record<string, string> = {
+  "on guette l'horizon": 'https://www.creem.io/product/prod_3D45T3I1rx1EX5ESc4zIYO',
+  "when you're in my arms": 'https://www.creem.io/payment/prod_5HC8j1xncKkCaueie6rBtE',
+  'under the same stars': 'https://www.creem.io/payment/prod_7O2tvrqlMZZN7pSI9K38FF',
+  'i still feel you': 'https://www.creem.io/payment/prod_2c8M0AdOAPZ1TUFwnMgVDo',
+  'forever starts tonight': 'https://www.creem.io/payment/prod_2pO6yTDxj1KOezVEcdg5Lz',
 };
 
 export interface ResolvedTrackStemButton {
@@ -1400,16 +1484,21 @@ export function getTrackStemButtons(track: {
   const cleanTrackInstrUrl = sanitizeStemUrl(track.creemInstrumentalUrl);
   const cleanTrackAcapUrl = sanitizeStemUrl(track.creemAcapellaUrl);
 
-  // Resolve Chanson URL
+  // Resolve Chanson URL (never silently drop valid canonical/stem links on partial edits)
   let chansonUrl = '';
   if (isOnGuette) {
-    // Preserve ON GUETTE L'HORIZON's existing Song link untouched (never leak Chasing the horizon)
-    chansonUrl = cleanTrackCreemUrl || stemUrlFromArray.chanson || primaryCreem || '';
-  } else if (track.creemUrl !== undefined && track.adminModified) {
-    chansonUrl = cleanTrackCreemUrl;
+    chansonUrl =
+      cleanTrackCreemUrl ||
+      stemUrlFromArray.chanson ||
+      ON_GUETTE_LHORIZON_STEM_LINKS.chanson;
   } else if (cleanTrackCreemUrl) {
-    // Only use track.creemUrl as chansonUrl if this isn't an instrumental-only track
-    if (canonicalStems && !canonicalStems.chanson && stemType !== 'chanson') {
+    // Only skip if this is strictly an instrumental-only track whose creemUrl duplicates instrumentalUrl
+    if (
+      canonicalStems &&
+      !canonicalStems.chanson &&
+      stemType !== 'chanson' &&
+      (!canonicalStems.instrumental || cleanTrackCreemUrl === canonicalStems.instrumental)
+    ) {
       chansonUrl = '';
     } else {
       chansonUrl = cleanTrackCreemUrl;
@@ -1425,10 +1514,7 @@ export function getTrackStemButtons(track: {
   // Resolve Instrumental URL
   let instrumentalUrl = '';
   if (isOnGuette) {
-    // Hardcoded official Creem Instrumental link for ON GUETTE L'HORIZON (works on PC, mobile, incognito)
     instrumentalUrl = cleanTrackInstrUrl || ON_GUETTE_LHORIZON_STEM_LINKS.instrumental;
-  } else if (track.creemInstrumentalUrl !== undefined && track.adminModified) {
-    instrumentalUrl = cleanTrackInstrUrl;
   } else if (cleanTrackInstrUrl) {
     instrumentalUrl = cleanTrackInstrUrl;
   } else if (stemUrlFromArray.instrumental) {
@@ -1442,10 +1528,7 @@ export function getTrackStemButtons(track: {
   // Resolve Acapella URL
   let acapellaUrl = '';
   if (isOnGuette) {
-    // Hardcoded official Creem Acapella link for ON GUETTE L'HORIZON (works on PC, mobile, incognito)
     acapellaUrl = cleanTrackAcapUrl || ON_GUETTE_LHORIZON_STEM_LINKS.acapella;
-  } else if (track.creemAcapellaUrl !== undefined && track.adminModified) {
-    acapellaUrl = cleanTrackAcapUrl;
   } else if (cleanTrackAcapUrl) {
     acapellaUrl = cleanTrackAcapUrl;
   } else if (stemUrlFromArray.acapella) {
@@ -1456,13 +1539,34 @@ export function getTrackStemButtons(track: {
     acapellaUrl = primaryCreem;
   }
 
+  // Enforce official 2026 per-stem pricing while upgrading any legacy stem values (1 / 2 / 2.45 / 15)
+  const resolveInstrumentalPrice = (raw?: number): number => {
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0) return CREEM_CONFIG.products.instrumentalWav.price;
+    if (n === 1 || n === 2 || n === 2.45 || n === 15) return CREEM_CONFIG.products.instrumentalWav.price;
+    return n;
+  };
+  const resolveAcapellaPrice = (raw?: number): number => {
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n <= 0) return CREEM_CONFIG.products.acapellaWav.price;
+    if (n === 1 || n === 2 || n === 2.45 || n === 15) return CREEM_CONFIG.products.acapellaWav.price;
+    return n;
+  };
+  const resolveChansonPrice = (): number => {
+    const tPrice = Number(track.price);
+    if (Number.isFinite(tPrice) && tPrice > 0) return tPrice;
+    const sPrice = Number(stemPriceByType.chanson);
+    if (Number.isFinite(sPrice) && sPrice > 0) return sPrice;
+    return defaultPrice;
+  };
+
   const buttons: ResolvedTrackStemButton[] = [];
   if (chansonUrl && chansonUrl.startsWith('https://')) {
     buttons.push({
       type: 'chanson',
       label: 'Song',
       url: chansonUrl,
-      price: stemPriceByType.chanson ?? defaultPrice,
+      price: resolveChansonPrice(),
       status: stemStatusByType.chanson ?? defaultStatus,
     });
   }
@@ -1471,7 +1575,7 @@ export function getTrackStemButtons(track: {
       type: 'instrumental',
       label: 'Instrumental',
       url: instrumentalUrl,
-      price: stemPriceByType.instrumental ?? defaultPrice,
+      price: resolveInstrumentalPrice(stemPriceByType.instrumental),
       status: stemStatusByType.instrumental ?? defaultStatus,
     });
   }
@@ -1480,7 +1584,7 @@ export function getTrackStemButtons(track: {
       type: 'acapella',
       label: 'Acapella',
       url: acapellaUrl,
-      price: stemPriceByType.acapella ?? defaultPrice,
+      price: resolveAcapellaPrice(stemPriceByType.acapella),
       status: stemStatusByType.acapella ?? defaultStatus,
     });
   }

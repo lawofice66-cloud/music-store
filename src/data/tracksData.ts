@@ -1,7 +1,329 @@
-import { Track } from "../types";
+import { Track } from '../types';
 
-// Official unified catalog for FALLEN75 (1 card per song, with up to 3 Creem stem links inside)
+// Full official unified catalog for FALLEN 75 FRANCE (1 card = 1 song, all Creem links synced)
+// Released MP3: $2.00 | Unreleased WAV: $15.00 | Instrumental: $30.00 | Acapella: $5.00 | Stems + MIDI Pack: $50.00
 export const GLOBAL_TRACKS_CATALOG: Track[] = [
+  {
+    "id": "track-1796733993372",
+    "title": "On guette l'horizon",
+    "description": "HQ Studio Master • 320kbps",
+    "status": "unreleased",
+    "category": "francais",
+    "type": "vocal",
+    "price": 15.0,
+    "mp3Price": 2.0,
+    "wavPrice": 15.0,
+    "currency": "$",
+    "bpm": 140,
+    "key": "D Minor",
+    "tags": [
+      "Trap",
+      "Dark",
+      "Instrumental",
+      "Acapella"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796733944756_image_20261208_134049.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "On_guette_l'horizon_Master.zip",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 751,
+    "creemUrl": "https://www.creem.io/product/prod_7dBfrzB73J7cz6ufj7609B",
+    "creemLabel": "WAV License",
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn",
+    "creemStemsMidiUrl": "https://www.creem.io/product/prod_3D45T3I1rx1EX5ESc4zIYO",
+    "stemTrackIds": [
+      "track-1796733993372"
+    ],
+    "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/product/prod_7dBfrzB73J7cz6ufj7609B",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "track-1796733993372",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "track-1796733993372",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track-1796733993372",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3"
+      }
+    ]
+  },
+  {
+    "id": "track_1797104153881",
+    "title": "When you're in my arms",
+    "description": "HQ Studio Master • 320kbps",
+    "status": "unreleased",
+    "category": "anglais",
+    "type": "vocal",
+    "price": 15.0,
+    "mp3Price": 2.0,
+    "wavPrice": 15.0,
+    "currency": "$",
+    "bpm": 140,
+    "key": "D Minor",
+    "tags": [
+      "Studio Master",
+      "Instrumental",
+      "Acapella"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104055630_when_you_re_in_my_arms.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "when you're in my arms.mp3",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 750,
+    "creemUrl": "https://www.creem.io/payment/prod_aJe3TMScnER9HTpapmBTQ",
+    "creemLabel": "WAV License",
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_5vJGWv4MSBRJLLKt2WaMal",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_jnig85zmdYhw5QQ2mA0Qp",
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5HC8j1xncKkCaueie6rBtE",
+    "stemTrackIds": [
+      "track_1797104153881"
+    ],
+    "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/payment/prod_aJe3TMScnER9HTpapmBTQ",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "track_1797104153881",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_5vJGWv4MSBRJLLKt2WaMal",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "track_1797104153881",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_jnig85zmdYhw5QQ2mA0Qp",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track_1797104153881",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3"
+      }
+    ]
+  },
+  {
+    "id": "track_1797104358498",
+    "title": "Under the same stars",
+    "description": "HQ Studio Master • 320kbps",
+    "status": "unreleased",
+    "category": "anglais",
+    "type": "vocal",
+    "price": 15.0,
+    "mp3Price": 2.0,
+    "wavPrice": 15.0,
+    "currency": "$",
+    "bpm": 140,
+    "key": "D Minor",
+    "tags": [
+      "Studio Master",
+      "Instrumental",
+      "Acapella"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104272890_Under_the_same_stars.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "Under the same stars.mp3",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 750,
+    "creemUrl": "https://www.creem.io/payment/prod_1OQ7XK3nrQ4mZNjaI4Z7h7",
+    "creemLabel": "WAV License",
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1OdnOEbkpIzZCwGtrwebEL",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_1w4oKFuh7K30zkGr5LH4dm",
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_7O2tvrqlMZZN7pSI9K38FF",
+    "stemTrackIds": [
+      "track_1797104358498"
+    ],
+    "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/payment/prod_1OQ7XK3nrQ4mZNjaI4Z7h7",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "track_1797104358498",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_1OdnOEbkpIzZCwGtrwebEL",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "track_1797104358498",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_1w4oKFuh7K30zkGr5LH4dm",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track_1797104358498",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3"
+      }
+    ]
+  },
+  {
+    "id": "track_1797105487063",
+    "title": "I still feel you",
+    "description": "HQ Studio Master • 320kbps",
+    "status": "unreleased",
+    "category": "anglais",
+    "type": "vocal",
+    "price": 15.0,
+    "mp3Price": 2.0,
+    "wavPrice": 15.0,
+    "currency": "$",
+    "bpm": 140,
+    "key": "D Minor",
+    "tags": [
+      "Studio Master",
+      "Instrumental",
+      "Acapella"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797105478596_Istill_feel_you.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "I still feel you.mp3",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 750,
+    "creemUrl": "https://www.creem.io/payment/prod_7Yi9y06c8goVniu0SEkewo",
+    "creemLabel": "WAV License",
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_46AMiUrvFAXSfja6ZCtk0m",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_1qwqusX998OOKDi7uINqcd",
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2c8M0AdOAPZ1TUFwnMgVDo",
+    "stemTrackIds": [
+      "track_1797105487063"
+    ],
+    "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/payment/prod_7Yi9y06c8goVniu0SEkewo",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "track_1797105487063",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_46AMiUrvFAXSfja6ZCtk0m",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "track_1797105487063",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_1qwqusX998OOKDi7uINqcd",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track_1797105487063",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3"
+      }
+    ]
+  },
+  {
+    "id": "track_1797159598343",
+    "title": "Forever starts tonight",
+    "description": "HQ Studio Master • 320kbps",
+    "status": "unreleased",
+    "category": "anglais",
+    "type": "vocal",
+    "price": 15.0,
+    "mp3Price": 2.0,
+    "wavPrice": 15.0,
+    "currency": "$",
+    "bpm": 140,
+    "key": "D Minor",
+    "tags": [
+      "Studio Master",
+      "Instrumental",
+      "Acapella"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797159566356_Forever_stars_tonight.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "Forever starts tonight.mp3",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 750,
+    "creemUrl": "https://www.creem.io/payment/prod_2p9gQyk2XEcQnoXxKse2mg",
+    "creemLabel": "WAV License",
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_2OXQDpN6OFp58IYLHjmdYM",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_2S4G7IJ6iBVlYl6DdU4hGU",
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2pO6yTDxj1KOezVEcdg5Lz",
+    "stemTrackIds": [
+      "track_1797159598343"
+    ],
+    "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/payment/prod_2p9gQyk2XEcQnoXxKse2mg",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "track_1797159598343",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_2OXQDpN6OFp58IYLHjmdYM",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "track_1797159598343",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_2S4G7IJ6iBVlYl6DdU4hGU",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track_1797159598343",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3"
+      }
+    ]
+  },
   {
     "id": "df7515ab-d64d-414e-83ce-658b22a0090e",
     "title": "Ya waldin fhem",
@@ -107,7 +429,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_174153.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/where%20the%20dust%20meet%20the%20sky.mp3",
@@ -134,16 +457,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_5OApTB1CK76ONqYRhYwG46",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "17883ab9-eb21-4320-8067-7d815c08d826",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "track_b380ac19",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/where%20the%20dust%20meet%20the%20sky.mp3"
       }
     ],
     "stemTrackIds": [
       "17883ab9-eb21-4320-8067-7d815c08d826",
       "track_b380ac19"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn"
   },
   {
     "id": "db75ac05-ef0e-4e54-be5e-32944393da51",
@@ -238,8 +571,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "title": "Tonight we run",
     "description": "HQ Studio Master • 320kbps",
     "status": "unreleased",
-    "category": "instrumentale",
-    "type": "instrumental",
+    "category": "anglais",
+    "type": "vocal",
     "price": 15.0,
     "mp3Price": 2.0,
     "wavPrice": 15.0,
@@ -251,7 +584,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Instrumentale",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_154708.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
@@ -261,15 +595,33 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "featured": true,
     "likes": 314,
     "plays": 2783,
-    "creemUrl": "https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy",
-    "creemLabel": "Instrumental • WAV License",
+    "creemUrl": "https://www.creem.io/product/prod_4r9lmFCXE0ZUKqTTXPicfV",
+    "creemLabel": "WAV License",
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy",
     "stems": [
+      {
+        "type": "chanson",
+        "label": "Song",
+        "url": "https://www.creem.io/product/prod_4r9lmFCXE0ZUKqTTXPicfV",
+        "price": 15.0,
+        "status": "unreleased",
+        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
+      },
       {
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_7RFaRVS0dpjMPG1lsh8cgy",
-        "price": 15.0,
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh",
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
@@ -277,7 +629,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh"
   },
   {
     "id": "2397cfc4-170a-418c-84e2-6e706b781138",
@@ -370,7 +723,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_4XjN7xEn2tf1Ztp858Jd0E",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "e628d7fc-c7b9-421e-b53d-c596e4eff687",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3"
@@ -379,7 +732,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_6vHd9ioGAjIhB2XoqonYOc",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "64665d99-f988-42a4-aa60-3d082de57949",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3"
@@ -439,10 +792,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "id": "4cb8afc8-349b-4d6f-b391-2d01c13d7442",
     "title": "Sous les toits",
     "description": "HQ Studio Master • 320kbps",
-    "status": "unreleased",
+    "status": "released",
     "category": "francais",
     "type": "vocal",
-    "price": 15.0,
+    "price": 2.0,
     "mp3Price": 2.0,
     "wavPrice": 15.0,
     "currency": "$",
@@ -465,7 +818,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "stems": [],
     "stemTrackIds": [
       "4cb8afc8-349b-4d6f-b391-2d01c13d7442"
-    ]
+    ],
+    "creemLabel": "MP3 License"
   },
   {
     "id": "ce2b2c0f-9705-4ca9-b820-363affe400d2",
@@ -822,7 +1176,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_4wHv2qEWMJMShwy755PBbs",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "62977ac3-6f22-49de-8895-3536e25eb13c",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3"
@@ -831,7 +1185,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_3jTj29LFIJejjrq5RSrtZw",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "c38202ea-dcd1-4e69-806a-10721eb61643",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3"
@@ -1022,7 +1376,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_269zohYamYmaYu8DMVbW85",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "1619e82e-7921-4cfe-a1a7-92e05d61b496",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3"
@@ -1031,7 +1385,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_4IKWjdLjuvpnrVZRy0ZNJ0",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "9ce4b046-2173-4336-8268-fe504cf449c4",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3"
@@ -1149,7 +1503,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_175850.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild.mp3",
@@ -1176,16 +1531,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_3B61QXlqYOJybLiXW5E0OZ",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "504435fe-d9d6-41fb-9b26-8faee058ca65",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "f2766e77-b261-42b0-a41a-b2d401f39c43",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild.mp3"
       }
     ],
     "stemTrackIds": [
       "f2766e77-b261-42b0-a41a-b2d401f39c43",
       "504435fe-d9d6-41fb-9b26-8faee058ca65"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm"
   },
   {
     "id": "999fb67c-c1a3-4638-a1f3-12027c786fb8",
@@ -1249,7 +1614,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_165357.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies.mp3",
@@ -1276,16 +1642,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_2uVMbTiOiTTJT0sPYataP8",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "89c488a0-877e-4bb7-afbc-302606aca791",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "db207c7c-f572-4665-9cf7-45f727f7c1ac",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies.mp3"
       }
     ],
     "stemTrackIds": [
       "db207c7c-f572-4665-9cf7-45f727f7c1ac",
       "89c488a0-877e-4bb7-afbc-302606aca791"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ"
   },
   {
     "id": "29eac18c-5d4e-4178-a041-174eadd823b5",
@@ -1349,7 +1725,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_163043.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night.mp3",
@@ -1376,16 +1753,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_10wPthlw0zQWwMIkBzaVON",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "41679036-ed3d-4646-94ff-51345e4f6077",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night.mp3"
       }
     ],
     "stemTrackIds": [
       "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e",
       "41679036-ed3d-4646-94ff-51345e4f6077"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h"
   },
   {
     "id": "91713d9a-7be9-4795-80a6-958c78fc1e76",
@@ -1476,7 +1863,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_5gzo8WwEVnO8HlTlccDFd0",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "50e08d92-7d1a-420a-be61-e4be1df311a0",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3"
@@ -1505,7 +1892,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_153709.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts.mp3",
@@ -1532,16 +1920,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_3GaFMJZ46S9Kl3eHRaae5J",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "7a65b10c-8533-4b5d-8cc9-0be073372c5d",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "4901539b-783d-46bf-8612-527d910d1e15",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts.mp3"
       }
     ],
     "stemTrackIds": [
       "4901539b-783d-46bf-8612-527d910d1e15",
       "7a65b10c-8533-4b5d-8cc9-0be073372c5d"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1"
   },
   {
     "id": "31d0ec9e-4a94-438e-9690-228941852d5a",
@@ -1560,7 +1958,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Inédite",
       "Unreleased",
       "Anglais",
-      "Studio Master"
+      "Studio Master",
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/ChatGPT%20Image%201%20sept.%202026%2C%2013_17_31.png",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dust%20on%20my%20boots.mp3",
@@ -1581,11 +1981,31 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "status": "unreleased",
         "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dust%20on%20my%20boots.mp3"
+      },
+      {
+        "type": "instrumental",
+        "label": "Instrumental",
+        "url": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
+        "price": 30.0,
+        "status": "unreleased",
+        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dust%20on%20my%20boots.mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dust%20on%20my%20boots.mp3"
       }
     ],
     "stemTrackIds": [
       "31d0ec9e-4a94-438e-9690-228941852d5a"
-    ]
+    ],
+    "creemInstrumentalUrl": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l"
   },
   {
     "id": "712a6bcb-a70f-447a-8540-032bba905db8",
@@ -1649,10 +2069,11 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_181650.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon.mp3",
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797025152291_chasing_the_horizon.jpg",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797025198769_Chasing_the_horizon.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Chasing the horizon.wav",
     "fileSize": "45 MB",
@@ -1676,16 +2097,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_45iMn8YvC2Cg9QPpahzv3n",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "9d89e0b8-14fb-406a-af5c-5966424ad62a",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "d8671a4f-0327-48fd-a9ff-c826f6fa2982",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797025198769_Chasing_the_horizon.mp3"
       }
     ],
     "stemTrackIds": [
       "d8671a4f-0327-48fd-a9ff-c826f6fa2982",
       "9d89e0b8-14fb-406a-af5c-5966424ad62a"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o"
   },
   {
     "id": "ef230398-bbd9-4209-836a-5051301ae45a",
@@ -1705,7 +2136,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_113743.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride.mp3",
@@ -1732,16 +2164,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_tbiT9odo2V4ci4mdars8u",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "312b2107-e033-42b8-908d-08e288b799f4",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "ef230398-bbd9-4209-836a-5051301ae45a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride.mp3"
       }
     ],
     "stemTrackIds": [
       "ef230398-bbd9-4209-836a-5051301ae45a",
       "312b2107-e033-42b8-908d-08e288b799f4"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7"
   },
   {
     "id": "497d5519-d482-4bf7-883b-f0b4ea3cc244",
@@ -1761,7 +2203,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Unreleased",
       "Anglais",
       "Studio Master",
-      "Instrumental"
+      "Instrumental",
+      "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_170733.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights.mp3",
@@ -1788,16 +2231,26 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_4lrwXmXupHeGwGxnBYPqCO",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "a137d502-b344-4af1-8c57-7619b2d95d89",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3"
+      },
+      {
+        "type": "acapella",
+        "label": "Acapella",
+        "url": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx",
+        "price": 5.0,
+        "status": "unreleased",
+        "trackId": "497d5519-d482-4bf7-883b-f0b4ea3cc244",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights.mp3"
       }
     ],
     "stemTrackIds": [
       "497d5519-d482-4bf7-883b-f0b4ea3cc244",
       "a137d502-b344-4af1-8c57-7619b2d95d89"
-    ]
+    ],
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx"
   },
   {
     "id": "b854b816-3784-436b-bb88-4b2aff4e656b",
@@ -2051,7 +2504,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_X65MGwY4CpFhoLflsgxQN",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_891d3f44",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us%20(instrumental).mp3"
@@ -2060,7 +2513,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_5RlaqkD68WiSbH9D8pbY9J",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_48f9d385",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us(%20acapila).mp3"
@@ -2118,7 +2571,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_nF6NguEyJlRYGXNTjKEt5",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_75567a56",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day%20(%20instrumental).mp3"
@@ -2127,7 +2580,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_3BNCDLWnSNBj5w05Idhg82",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_67e4d914",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day(%20acapila).mp3"
@@ -2185,7 +2638,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_6aFYPtt2YbdTimyCJEXuQk",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_3b4e6b4c",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart(%20instrumental).mp3"
@@ -2194,7 +2647,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_16eBgXCJDxQwawiPPKPn5K",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_02e84f6b",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart%20(acapila).mp3"
@@ -2252,7 +2705,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_3t9vQLgf4SayOQ9mXbI1tK",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_f7daa68c",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20instrumental).mp3"
@@ -2261,7 +2714,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_1tqByFquue6bXAyd88Cwih",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_5184570d",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20acapila).mp3"
@@ -2319,7 +2772,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_7JWelQPiyqqRriF7EYBQE3",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_6b1130ee",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20instrumental).mp3"
@@ -2328,7 +2781,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_6dObHFVdXcO1gtJOua4LX8",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_5b90ebef",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20acapila).mp3"
@@ -2386,7 +2839,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_5j3zd52GR4t99r7YGOOaGZ",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_69646ce5",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing%20(instrumental).mp3"
@@ -2395,7 +2848,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_5Xd9XnW0eic8ITLkNu0Gj9",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_7406ddfe",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing(%20acapila).mp3"
@@ -2453,7 +2906,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_mEGEmZGxenEH32DoU3T6C",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_1fbbefc5",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20instrumental).mp3"
@@ -2462,7 +2915,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_1hwKIKh9VTWzAbyhEOGCG1",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_eb2aa38c",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20acapila).mp3"
@@ -2520,7 +2973,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_Nfu7VZS4jSld0m16oQsmp",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_467fab17",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20instrumental).mp3"
@@ -2529,7 +2982,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_DfAL2jOWPcC0D25iH2sAD",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_edaaf0ee",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20acapila).mp3"
@@ -2587,7 +3040,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_4Vu0ljV8Rm4LHmsmjDHz3h",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_c77d2e71",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20instrumental).mp3"
@@ -2596,7 +3049,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_44DxyiLsv1xpyVoM1Ux0Tn",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_37fb58ef",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20acapila).mp3"
@@ -2654,7 +3107,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_5ECxJc7PXPT3mzy1EIGZzU",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_c06907b8",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20instrumental).mp3"
@@ -2663,7 +3116,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_7UKFp1VPqPPYgYEeYB0PJU",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_0fc20a65",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20acapila).mp3"
@@ -2721,7 +3174,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_7h9PGl0ji9lcaW3XytcFQS",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_cf778ca9",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(instrumental).mp3"
@@ -2730,7 +3183,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_6FkNgsvIgtkbAMuptXaZTV",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_3302c5e5",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(%20acapila).mp3"
@@ -2788,7 +3241,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_2tFrQ0LUW7xWaRQEU9zSZY",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_b13392c7",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night%20(%20instrumental).mp3"
@@ -2797,7 +3250,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_442T1MYMaKQqJNgcH1Iyvu",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_1d387347",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night(%20acapila).mp3"
@@ -2855,7 +3308,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_7bXEcxvNHMrhk820FPZzW0",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_15bde57f",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(instrumental).mp3"
@@ -2864,7 +3317,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_1baZvjiV7NTVuuoAPDFvpa",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_fab92970",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(acapila).mp3"
@@ -2922,7 +3375,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_2sSwQ2Ez1QJkiaZimD6fMl",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_b634cc23",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(%20instrumental).mp3"
@@ -2931,7 +3384,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_12ZkQNdRlEyNR3CLGhTgmS",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_e0b9eb99",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(acapila).mp3"
@@ -2989,7 +3442,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_1Z2Fl84BTDPO1cZ50klc3M",
-        "price": 15.0,
+        "price": 30.0,
         "status": "unreleased",
         "trackId": "track_d7bd1ce2",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took(intrumental).mp3"
@@ -2998,7 +3451,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "acapella",
         "label": "Acapella",
         "url": "https://www.creem.io/payment/prod_6kyDOaTB0F815c2uD0OSBm",
-        "price": 15.0,
+        "price": 5.0,
         "status": "unreleased",
         "trackId": "track_fa7097ad",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20rood%20took(Acapela).mp3"
@@ -3286,7 +3739,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Francais",
       "Studio Master"
     ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673692040_image_20261204_171309.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20sourire%20est%20une%20lumi%C3%A8re.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Ton sourire est une lumière.wav",
@@ -3630,7 +4083,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Francais",
       "Studio Master"
     ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673962589_image_20261204_132250_3.jpg",
     "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20va%20ecrire%20notre%20histoire.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "On va ecrire notre histoire.wav",
@@ -4249,8 +4702,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "type": "instrumental",
         "label": "Instrumental",
         "url": "https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5",
-        "price": 2.0,
-        "status": "released",
+        "price": 30.0,
+        "status": "unreleased",
         "trackId": "0f154a2b-a97a-463c-8b31-7077388f7c1f",
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
       }

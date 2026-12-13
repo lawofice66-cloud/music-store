@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Zero-dependency PDF 1.4 generator for FALLEN75 Official Licenses 2026.
-Outputs identical 7-page English black & gold PDFs to:
+Outputs identical 8-page English black & gold PDFs to:
   - /public/FALLEN75_Official_Licenses_2026.pdf
   - /public/licenses.pdf
 Rules enforced:
-  - 7 pages, black & gold design, Licensor: FALLEN75 only (zero AZZOULA anywhere)
+  - 8 pages, black & gold design, Licensor: FALLEN75 only (zero AZZOULA anywhere)
   - Consistent 2026 pricing: Released $2, Acapella $5, Unreleased $15,
-    Instrumental $30, Pack of 10 $60, Lifetime $100, Exclusive $500
+    Instrumental $30, Stems + MIDI Pack $50, Pack of 10 $60, Lifetime $100, Exclusive $500
   - Lifetime $100 = UNLIMITED - NO REMOVAL (track REMAINS on sale on fallen75.com)
   - Exclusive $500 = WITH REMOVAL (removed from fallen75.com within 24 hours)
   - Round vector stamp "FALLEN75 2026 TOUS DROITS RESERVE" + cursive "AZL" signature
@@ -100,7 +100,7 @@ def wrap_text(text: str, max_w: float, font_size: float, bold: bool = False) -> 
 
 
 class PageCanvas:
-    def __init__(self, page_num: int, total_pages: int = 7):
+    def __init__(self, page_num: int, total_pages: int = 8):
         self.page_num = page_num
         self.total_pages = total_pages
         self.ops: list[str] = []
@@ -280,47 +280,47 @@ def build_pages() -> list[PageCanvas]:
     pages: list[PageCanvas] = []
 
     # =========================================================================
-    # PAGE 1: COVER + 7-TIER LICENSE SUMMARY TABLE + COMMON RULES + CONTACT
+    # PAGE 1: COVER + 8-TIER LICENSE SUMMARY TABLE + COMMON RULES + CONTACT
     # =========================================================================
-    p1 = PageCanvas(1, 7)
+    p1 = PageCanvas(1, 8)
 
-    card_top = PAGE_H - 48
-    card_h = 98
+    card_top = PAGE_H - 46
+    card_h = 92
     p1.rect(MARGIN, card_top - card_h, CONTENT_W, card_h, fill=BLACK, stroke=GOLD, stroke_w=2.0)
     p1.rect(MARGIN + 5, card_top - card_h + 5, CONTENT_W - 10, card_h - 10, fill=None, stroke=GOLD, stroke_w=0.6)
-    p1.text(PAGE_W / 2, card_top - 29, "FALLEN75", size=22, font="F2", color=GOLD_BRIGHT, align="center")
-    p1.text(PAGE_W / 2, card_top - 47, "OFFICIAL LICENSES  -  2026", size=11.5, font="F2", color=WHITE, align="center")
-    p1.line(PAGE_W / 2 - 70, card_top - 55, PAGE_W / 2 + 70, card_top - 55, color=GOLD, width=0.9)
+    p1.text(PAGE_W / 2, card_top - 27, "FALLEN75", size=21.5, font="F2", color=GOLD_BRIGHT, align="center")
+    p1.text(PAGE_W / 2, card_top - 44, "OFFICIAL LICENSES  -  2026", size=11.2, font="F2", color=WHITE, align="center")
+    p1.line(PAGE_W / 2 - 70, card_top - 52, PAGE_W / 2 + 70, card_top - 52, color=GOLD, width=0.9)
     p1.text(
         PAGE_W / 2,
-        card_top - 69,
+        card_top - 66,
         "Official English Licensing Terms for fallen75.com & Creem Digital Delivery",
-        size=8.9,
+        size=8.8,
         font="F1",
         color=(0.88, 0.86, 0.80),
         align="center",
     )
     p1.text(
         PAGE_W / 2,
-        card_top - 84,
+        card_top - 80,
         "Read-Only Official Reference  -  Valid Worldwide  -  Licensor: FALLEN75",
-        size=7.8,
+        size=7.7,
         font="F1",
         color=GOLD_BRIGHT,
         align="center",
     )
 
-    # 7-Tier License Summary Table
-    y = card_top - card_h - 16
-    y = p1.section_heading(y, "LICENSE SUMMARY - 2026 OFFICIAL PRICING")
+    # 8-Tier License Summary Table
+    y = card_top - card_h - 14
+    y = p1.section_heading(y, "LICENSE SUMMARY - 2026 OFFICIAL PRICING (8 TIERS)")
 
-    col_x = [MARGIN, MARGIN + 86, MARGIN + 142, MARGIN + 294]
-    row_h = 20.5
+    col_x = [MARGIN, MARGIN + 92, MARGIN + 146, MARGIN + 298]
+    row_h = 19.0
 
     p1.rect(MARGIN, y - row_h, CONTENT_W, row_h, fill=DARK_BAR, stroke=GOLD, stroke_w=0.8)
     headers = ["LICENSE TIER", "PRICE", "FORMAT / CONTENT", "KEY RIGHTS & TERMS"]
     for i, h in enumerate(headers):
-        p1.text(col_x[i] + 6, y - 13.5, h, size=7.5, font="F2", color=GOLD_BRIGHT)
+        p1.text(col_x[i] + 6, y - 12.8, h, size=7.4, font="F2", color=GOLD_BRIGHT)
     y -= row_h
 
     rows = [
@@ -328,49 +328,50 @@ def build_pages() -> list[PageCanvas]:
         ("ACAPELLA", "$5.00", "WAV - Vocals Only", "Remixes with credit Prod. FALLEN75. Non-exclusive."),
         ("UNRELEASED", "$15.00", "WAV 24-bit - Full Song", "Listening & recording. Non-exclusive."),
         ("INSTRUMENTAL", "$30.00", "WAV Stereo - 1 Mixed File", "Record vocals over beat. Stems not included."),
+        ("STEMS + MIDI", "$50.00", "10 Stems WAV + MIDI + Inst.", "Custom mix, streaming & socials. Credit required."),
         ("PACK OF 10", "$60.00", "10 Unreleased Titles (WAV)", "Pre-selected list (custom pick via email)."),
         ("LIFETIME", "$100.00", "WAV 24-bit + MP3 - Unlimited", "Unlimited lifetime use. Track REMAINS on sale."),
         ("EXCLUSIVE", "$500.00", "WAV 24-bit + MP3 - Removal", "Removed from fallen75.com within 24h. Sole user."),
     ]
     for idx, r in enumerate(rows):
-        is_special = idx >= 5
-        bg = (0.98, 0.94, 0.83) if idx == 6 else ((0.99, 0.96, 0.88) if idx == 5 else (GOLD_LIGHT if idx % 2 == 0 else WHITE))
+        is_special = idx >= 6
+        bg = (0.98, 0.94, 0.83) if idx == 7 else ((0.99, 0.96, 0.88) if idx == 6 else (GOLD_LIGHT if idx % 2 == 0 else WHITE))
         p1.rect(MARGIN, y - row_h, CONTENT_W, row_h, fill=bg, stroke=GOLD if is_special else LINE_GRAY, stroke_w=0.9 if is_special else 0.5)
-        p1.text(col_x[0] + 6, y - 13.5, r[0], size=7.7, font="F2", color=BLACK)
-        p1.text(col_x[1] + 6, y - 13.5, r[1], size=8.2, font="F2", color=BLACK if is_special else GOLD)
-        p1.text(col_x[2] + 6, y - 13.5, r[2], size=7.2, font="F1", color=CHARCOAL)
-        p1.text(col_x[3] + 6, y - 13.5, r[3], size=7.1, font="F2" if is_special else "F1", color=BLACK if is_special else CHARCOAL)
+        p1.text(col_x[0] + 6, y - 12.8, r[0], size=7.5, font="F2", color=BLACK)
+        p1.text(col_x[1] + 6, y - 12.8, r[1], size=8.0, font="F2", color=BLACK if is_special else GOLD)
+        p1.text(col_x[2] + 6, y - 12.8, r[2], size=7.1, font="F1", color=CHARCOAL)
+        p1.text(col_x[3] + 6, y - 12.8, r[3], size=7.0, font="F2" if is_special else "F1", color=BLACK if is_special else CHARCOAL)
         y -= row_h
 
     # Common Rules
-    y -= 15
+    y -= 13
     y = p1.section_heading(y, "COMMON RULES FOR ALL LICENSES")
     y = p1.bullet_list(
         MARGIN,
         y,
         [
-            "Non-Exclusivity: Released ($2), Acapella ($5), Unreleased ($15), Instrumental ($30), and Pack of 10 ($60) are non-exclusive licenses, unless upgraded to Lifetime ($100) or Exclusive ($500).",
+            "Non-Exclusivity: Released ($2), Acapella ($5), Unreleased ($15), Instrumental ($30), Stems + MIDI Pack ($50), and Pack of 10 ($60) are non-exclusive licenses, unless upgraded to Lifetime ($100) or Exclusive ($500).",
             "ORIGIN & COMMERCIAL RIGHTS: All FALLEN75 productions are created under a Suno Pro subscription, with full commercial rights held by FALLEN75. Suno Pro payment receipts are available upon request at contact@fallen75.com.",
-            "CREDIT: Mandatory credit for Released $2, Acapella $5, Unreleased $15, Instrumental $30, and Pack of 10 $60: Prod. FALLEN75 / Beat by FALLEN75 / Music by FALLEN75, to be placed in the video or song description. Example: Prod. FALLEN75 - fallen75.com. For Lifetime $100 and Exclusive $500: Credit recommended, but not mandatory.",
+            "CREDIT: Mandatory credit for Released $2, Acapella $5, Unreleased $15, Instrumental $30, Stems + MIDI Pack $50, and Pack of 10 $60: Prod. FALLEN75 / Beat by FALLEN75 / Music by FALLEN75, to be placed in the video or song description. Example: Prod. FALLEN75 - fallen75.com. For Lifetime $100 and Exclusive $500: Credit recommended, but not mandatory.",
             "Lifetime ($100) vs. Exclusive ($500): Under Lifetime ($100), the track REMAINS on sale on fallen75.com for other customers. Under Exclusive ($500), the track is permanently removed from fallen75.com within 24 hours after payment and Creem Order ID verification.",
             "Copyright & Final Delivery: Copyright of every beat and composition remains with FALLEN75 (no reselling as-is or claiming authorship). All digital audio deliveries are final once download links are generated via Creem on fallen75.com.",
         ],
         CONTENT_W,
-        size=8.0,
-        leading=11.1,
+        size=7.9,
+        leading=10.8,
     )
 
     # Official Contact & Delivery Box
-    y -= 6
-    box_h = 56
+    y -= 5
+    box_h = 52
     p1.rect(MARGIN, y - box_h, CONTENT_W, box_h, fill=DARK_BAR, stroke=GOLD, stroke_w=1.1)
-    p1.text(MARGIN + 14, y - 16, "OFFICIAL CONTACT & DELIVERY", size=8.6, font="F2", color=GOLD_BRIGHT)
-    p1.text(MARGIN + 14, y - 31, "Storefront: https://fallen75.com   |   Email: contact@fallen75.com", size=8.2, font="F1", color=WHITE)
+    p1.text(MARGIN + 14, y - 15, "OFFICIAL CONTACT & DELIVERY", size=8.4, font="F2", color=GOLD_BRIGHT)
+    p1.text(MARGIN + 14, y - 29, "Storefront: https://fallen75.com   |   Email: contact@fallen75.com", size=8.0, font="F1", color=WHITE)
     p1.text(
         MARGIN + 14,
-        y - 45,
+        y - 42,
         "For Pack of 10 ($60) tracklist selection or Exclusive ($500) removal confirmation, email contact@fallen75.com.",
-        size=7.7,
+        size=7.5,
         font="F1",
         color=(0.88, 0.86, 0.80),
     )
@@ -380,7 +381,7 @@ def build_pages() -> list[PageCanvas]:
     # =========================================================================
     # PAGE 2: LICENSE 1 — RELEASED ($2.00) & LICENSE 2 — ACAPELLA ($5.00)
     # =========================================================================
-    p2 = PageCanvas(2, 7)
+    p2 = PageCanvas(2, 8)
     y = PAGE_H - 60
 
     # LICENSE 1: RELEASED $2
@@ -453,7 +454,7 @@ def build_pages() -> list[PageCanvas]:
     # =========================================================================
     # PAGE 3: LICENSE 3 — UNRELEASED ($15.00) — WAV 24-BIT
     # =========================================================================
-    p3 = PageCanvas(3, 7)
+    p3 = PageCanvas(3, 8)
     y = PAGE_H - 62
     p3.text(MARGIN, y, "LICENSE 3  -  UNRELEASED", size=15.0, font="F2", color=BLACK)
     y -= 14
@@ -511,7 +512,7 @@ def build_pages() -> list[PageCanvas]:
     # =========================================================================
     # PAGE 4: LICENSE 4 — INSTRUMENTAL ($30.00) & LICENSE 5 — PACK OF 10 ($60.00)
     # =========================================================================
-    p4 = PageCanvas(4, 7)
+    p4 = PageCanvas(4, 8)
     y = PAGE_H - 60
 
     # LICENSE 4: INSTRUMENTAL $30
@@ -570,7 +571,7 @@ def build_pages() -> list[PageCanvas]:
     # =========================================================================
     # PAGE 5: LICENSE 6 — LIFETIME ($100.00) — UNLIMITED — NO REMOVAL
     # =========================================================================
-    p5 = PageCanvas(5, 7)
+    p5 = PageCanvas(5, 8)
     y = PAGE_H - 62
     p5.text(MARGIN, y, "LICENSE 6  -  LIFETIME (UNLIMITED - NO REMOVAL)", size=14.6, font="F2", color=BLACK)
     y -= 14
@@ -639,7 +640,7 @@ def build_pages() -> list[PageCanvas]:
     # =========================================================================
     # PAGE 6: LICENSE 7 — EXCLUSIVE ($500.00) — WITH REMOVAL WITHIN 24H
     # =========================================================================
-    p6 = PageCanvas(6, 7)
+    p6 = PageCanvas(6, 8)
     y = PAGE_H - 62
     p6.text(MARGIN, y, "LICENSE 7  -  EXCLUSIVE (WITH REMOVAL WITHIN 24H)", size=14.4, font="F2", color=BLACK)
     y -= 14
@@ -706,33 +707,112 @@ def build_pages() -> list[PageCanvas]:
     pages.append(p6)
 
     # =========================================================================
-    # PAGE 7: END OF DOCUMENT + ROUND STAMP "FALLEN75 2026 TOUS DROITS RESERVE" + AZL
+    # PAGE 7: LICENSE 8 — STEMS + MIDI PACK ($50.00)
     # =========================================================================
-    p7 = PageCanvas(7, 7)
+    p7 = PageCanvas(7, 8)
+    y = PAGE_H - 62
+    p7.text(MARGIN, y, "LICENSE 8  -  STEMS + MIDI PACK", size=14.8, font="F2", color=BLACK)
+    y -= 14
+    bar_h = 28
+    p7.rect(MARGIN, y - bar_h, CONTENT_W, bar_h, fill=DARK_BAR, stroke=GOLD, stroke_w=1.2)
+    p7.text(MARGIN + 12, y - 17, "PRICE: $50.00 USD", size=9.6, font="F2", color=GOLD_BRIGHT)
+    p7.text(MARGIN + 145, y - 17, "LICENSE NO.: F75-STEMS-MIDI-2026", size=8.8, font="F2", color=WHITE)
+    p7.text(PAGE_W - MARGIN - 12, y - 17, "10 STEMS WAV + MIDI + INST.", size=8.0, font="F2", color=GOLD_BRIGHT, align="right")
+    y -= bar_h + 14
+
+    # Format Summary Strip
+    fmt_h = 34
+    p7.rect(MARGIN, y - fmt_h, CONTENT_W, fmt_h, fill=GOLD_LIGHT, stroke=GOLD, stroke_w=0.9)
+    p7.text(
+        MARGIN + 12,
+        y - 14,
+        "FORMAT: 10 STEMS WAV 24-BIT + 1 MIDI FILE + 1 INSTRUMENTAL STEREO WAV",
+        size=8.4,
+        font="F2",
+        color=BLACK,
+    )
+    p7.text(
+        MARGIN + 12,
+        y - 26,
+        "Applies to 1 track only (the track named in your Creem Order). Keep this license with your Creem Order ID.",
+        size=7.8,
+        font="F1",
+        color=CHARCOAL,
+    )
+    y -= fmt_h + 16
+
+    stems_midi_sections = [
+        (
+            "1. WHAT YOU RECEIVE",
+            [
+                "10 Separated Stems in WAV 24-bit: Drums, Bass, 808, Melody, Keys, Pads, Strings, FX, Percussion, Vocals.",
+                "1 MIDI File: Melody + Bass + Chords, compatible with FL Studio, Ableton Live, and Logic Pro.",
+                "1 Instrumental Stereo WAV, fully mixed and ready for vocal recording.",
+                "This license applies to 1 track only, the track named in your Creem Order.",
+            ],
+        ),
+        (
+            "2. PERMITTED USES",
+            [
+                "Make your own mix, change instruments, mute, cut, arrange, and add your own vocals.",
+                "Release your version on Spotify, Apple Music, Deezer, Tidal, and YouTube, with mandatory credit \"Prod. FALLEN75\".",
+                "Use on TikTok, Instagram, Facebook, YouTube Shorts, and live shows, with mandatory credit \"Prod. FALLEN75\".",
+            ],
+        ),
+        (
+            "3. NOT PERMITTED",
+            [
+                "No resale, redistribution, or sublicensing of the Stems or MIDI files as-is.",
+                "No uploading the Stems or MIDI alone as your own beat.",
+                "No claiming you created the original beat. Copyright remains 100% with FALLEN75.",
+            ],
+        ),
+        (
+            "4. DELIVERY & GENERAL TERMS",
+            [
+                "Instant delivery via Creem after purchase. You receive your download link directly from Creem (ZIP file with all Stems + MIDI + Instrumental + License PDF).",
+                "All digital audio deliveries are final once download links are generated.",
+                "Origin: Created under Suno Pro subscription, with full commercial rights held by FALLEN75. Receipts available on request at contact@fallen75.com.",
+                "Mandatory Credit: Prod. FALLEN75 - fallen75.com",
+            ],
+        ),
+    ]
+    for heading, bullets in stems_midi_sections:
+        y = p7.section_heading(y, heading)
+        y = p7.bullet_list(MARGIN, y, bullets, CONTENT_W, size=8.6, leading=12.0)
+        y -= 6
+
+    p7.draw_signature_block(128)
+    pages.append(p7)
+
+    # =========================================================================
+    # PAGE 8: END OF DOCUMENT + ROUND STAMP "FALLEN75 2026 TOUS DROITS RESERVE" + AZL
+    # =========================================================================
+    p8 = PageCanvas(8, 8)
 
     top_y = PAGE_H - 124
     banner_h = 114
-    p7.rect(MARGIN + 16, top_y - banner_h, CONTENT_W - 32, banner_h, fill=BLACK, stroke=GOLD, stroke_w=1.8)
-    p7.rect(MARGIN + 21, top_y - banner_h + 5, CONTENT_W - 42, banner_h - 10, fill=None, stroke=GOLD, stroke_w=0.6)
-    p7.text(PAGE_W / 2, top_y - 34, "-  END OF DOCUMENT  -", size=13.5, font="F2", color=GOLD_BRIGHT, align="center")
-    p7.text(PAGE_W / 2, top_y - 57, "FALLEN75  -  https://fallen75.com  -  contact@fallen75.com", size=9.4, font="F1", color=WHITE, align="center")
-    p7.text(PAGE_W / 2, top_y - 76, "© 2026 FALLEN75. All Rights Reserved.  -  Licensor: FALLEN75", size=8.8, font="F2", color=GOLD_BRIGHT, align="center")
-    p7.text(
+    p8.rect(MARGIN + 16, top_y - banner_h, CONTENT_W - 32, banner_h, fill=BLACK, stroke=GOLD, stroke_w=1.8)
+    p8.rect(MARGIN + 21, top_y - banner_h + 5, CONTENT_W - 42, banner_h - 10, fill=None, stroke=GOLD, stroke_w=0.6)
+    p8.text(PAGE_W / 2, top_y - 34, "-  END OF DOCUMENT  -", size=13.5, font="F2", color=GOLD_BRIGHT, align="center")
+    p8.text(PAGE_W / 2, top_y - 57, "FALLEN75  -  https://fallen75.com  -  contact@fallen75.com", size=9.4, font="F1", color=WHITE, align="center")
+    p8.text(PAGE_W / 2, top_y - 76, "© 2026 FALLEN75. All Rights Reserved.  -  Licensor: FALLEN75", size=8.8, font="F2", color=GOLD_BRIGHT, align="center")
+    p8.text(
         PAGE_W / 2,
         top_y - 96,
-        "Released $2 | Acapella $5 | Unreleased $15 | Instrumental $30 | Pack of 10 $60 | Lifetime $100 | Exclusive $500",
-        size=7.3,
+        "Released $2 | Acapella $5 | Unreleased $15 | Instrumental $30 | Stems+MIDI $50 | Pack 10 $60 | Lifetime $100 | Exclusive $500",
+        size=6.8,
         font="F1",
         color=(0.86, 0.84, 0.78),
         align="center",
     )
 
-    # Official Round Vector Stamp (refined compact size) centered cleanly on page 7
-    p7.draw_round_stamp(PAGE_W / 2, 445.0, radius=56.0)
+    # Official Round Vector Stamp (compact size) centered cleanly on page 8
+    p8.draw_round_stamp(PAGE_W / 2, 445.0, radius=56.0)
 
     # Verification Caption below stamp
-    p7.line(MARGIN + 75, 355, PAGE_W - MARGIN - 75, 355, color=GOLD, width=0.9)
-    p7.text(
+    p8.line(MARGIN + 75, 355, PAGE_W - MARGIN - 75, 355, color=GOLD, width=0.9)
+    p8.text(
         PAGE_W / 2,
         334,
         "AUTHENTICATED OFFICIAL LICENSING DOCUMENT - 2026 EDITION",
@@ -741,7 +821,7 @@ def build_pages() -> list[PageCanvas]:
         color=BLACK,
         align="center",
     )
-    p7.text(
+    p8.text(
         PAGE_W / 2,
         316,
         "FALLEN75 2026 TOUS DROITS RESERVE   |   SIGNED: AZL",
@@ -750,17 +830,17 @@ def build_pages() -> list[PageCanvas]:
         color=GOLD,
         align="center",
     )
-    p7.text(
+    p8.text(
         PAGE_W / 2,
         296,
-        "Official 7-page English licensing agreement for fallen75.com and Creem Digital Delivery.",
+        "Official 8-page English licensing agreement for fallen75.com and Creem Digital Delivery.",
         size=8.4,
         font="F1",
         color=MUTED,
         align="center",
     )
 
-    pages.append(p7)
+    pages.append(p8)
     return pages
 
 
