@@ -11,9 +11,13 @@ import {
   isOnGuetteLHorizonTitle,
   ON_GUETTE_LHORIZON_STEM_LINKS,
   CANONICAL_STEMS_MIDI_LINKS,
+  resolveTrackStemPreviewUrls,
+  DEFAULT_HOW_TO_BUY_TEXT,
+  resolveCreemStoreUrl,
+  sanitizeCatalogSection,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v27';
+const TRACKS_KEY = 'fallen75_tracks_v29';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
@@ -22,7 +26,7 @@ const ORDERS_KEY = 'fallen75_orders_v1';
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 26; i++) {
+    for (let i = 1; i <= 28; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -162,12 +166,23 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
       plays: track.plays,
       adminModified: true,
       priceVersion: track.priceVersion ?? existing.priceVersion,
+      catalogSection:
+        track.catalogSection !== undefined
+          ? sanitizeCatalogSection(track.catalogSection)
+          : sanitizeCatalogSection(existing.catalogSection),
+      updatedAt: track.updatedAt || new Date().toISOString(),
     };
     if (cleanCover) {
       entry.coverImage = cleanCover;
     }
     if (track.audioPreviewUrl && !track.audioPreviewUrl.startsWith('blob:')) {
       entry.audioPreviewUrl = track.audioPreviewUrl;
+    }
+    if (track.instrumentalPreviewUrl !== undefined && !track.instrumentalPreviewUrl.startsWith('blob:')) {
+      entry.instrumentalPreviewUrl = track.instrumentalPreviewUrl;
+    }
+    if (track.acapellaPreviewUrl !== undefined && !track.acapellaPreviewUrl.startsWith('blob:')) {
+      entry.acapellaPreviewUrl = track.acapellaPreviewUrl;
     }
     overrides[track.id] = entry;
     const normTitle = normalizeTrackTitle(track.title);
@@ -356,6 +371,16 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
             override.audioPreviewUrl && !override.audioPreviewUrl.startsWith('blob:')
               ? override.audioPreviewUrl
               : rawTrack.audioPreviewUrl,
+          instrumentalPreviewUrl:
+            override.instrumentalPreviewUrl !== undefined &&
+            !override.instrumentalPreviewUrl.startsWith('blob:')
+              ? override.instrumentalPreviewUrl
+              : rawTrack.instrumentalPreviewUrl,
+          acapellaPreviewUrl:
+            override.acapellaPreviewUrl !== undefined &&
+            !override.acapellaPreviewUrl.startsWith('blob:')
+              ? override.acapellaPreviewUrl
+              : rawTrack.acapellaPreviewUrl,
           adminModified: true,
           priceVersion: override.priceVersion ?? rawTrack.priceVersion,
         }
@@ -561,6 +586,18 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           : chansonItem?.cleanTitle || primaryItem.cleanTitle,
       audioPreviewUrl:
         chansonItem?.track.audioPreviewUrl || primaryItem.track.audioPreviewUrl,
+      instrumentalPreviewUrl:
+        baseOverride?.instrumentalPreviewUrl !== undefined
+          ? baseOverride.instrumentalPreviewUrl
+          : primaryItem.track.instrumentalPreviewUrl !== undefined
+          ? primaryItem.track.instrumentalPreviewUrl
+          : instrumentalItem?.track.audioPreviewUrl,
+      acapellaPreviewUrl:
+        baseOverride?.acapellaPreviewUrl !== undefined
+          ? baseOverride.acapellaPreviewUrl
+          : primaryItem.track.acapellaPreviewUrl !== undefined
+          ? primaryItem.track.acapellaPreviewUrl
+          : acapellaItem?.track.audioPreviewUrl,
       creemUrl:
         baseOverride?.creemUrl !== undefined
           ? baseOverride.creemUrl
@@ -582,9 +619,18 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
         CANONICAL_STEMS_MIDI_LINKS[key],
       stems: Object.values(stemMap).filter(Boolean) as TrackStemVersion[],
       stemTrackIds: Array.from(new Set(items.map((x) => x.track.id))),
+      catalogSection:
+        baseOverride && 'catalogSection' in baseOverride
+          ? sanitizeCatalogSection(baseOverride.catalogSection)
+          : sanitizeCatalogSection(primaryItem.track.catalogSection),
     };
 
-    const resolvedButtons = getTrackStemButtons(candidateUnified);
+    const resolvedPreviews = resolveTrackStemPreviewUrls(candidateUnified);
+    const resolvedButtons = getTrackStemButtons({
+      ...candidateUnified,
+      instrumentalPreviewUrl: resolvedPreviews.instrumental,
+      acapellaPreviewUrl: resolvedPreviews.acapella,
+    });
     const finalStems: TrackStemVersion[] = resolvedButtons.map((b) => ({
       type: b.type,
       label: b.label,
@@ -592,7 +638,8 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       price: b.price,
       status: b.status,
       trackId: stemMap[b.type]?.trackId || candidateUnified.id,
-      audioPreviewUrl: stemMap[b.type]?.audioPreviewUrl || candidateUnified.audioPreviewUrl,
+      audioPreviewUrl:
+        b.type === 'chanson' ? candidateUnified.audioPreviewUrl : b.audioPreviewUrl,
     }));
 
     const hasChanson = finalStems.find((s) => s.type === 'chanson');
@@ -614,6 +661,8 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
       ...candidateUnified,
       category: primaryCategory,
       tags: Array.from(tagSet),
+      instrumentalPreviewUrl: resolvedPreviews.instrumental,
+      acapellaPreviewUrl: resolvedPreviews.acapella,
       creemUrl: hasChanson?.url || (finalStems.length === 1 ? finalStems[0].url : undefined),
       creemInstrumentalUrl: hasInstrumental?.url,
       creemAcapellaUrl: hasAcapella?.url,
@@ -675,6 +724,11 @@ export function getStoredPaymentConfig(): PaymentConfig {
     const merged: PaymentConfig = {
       ...INITIAL_PAYMENT_CONFIG,
       ...config,
+      howToBuyText:
+        config.howToBuyText && config.howToBuyText.trim()
+          ? config.howToBuyText
+          : DEFAULT_HOW_TO_BUY_TEXT,
+      creemStoreUrl: resolveCreemStoreUrl(config.creemStoreUrl),
       creem: {
         ...INITIAL_PAYMENT_CONFIG.creem!,
         ...(config.creem || {}),

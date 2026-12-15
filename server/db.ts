@@ -9,6 +9,10 @@ import {
   normalizeTrackTitle,
   detectStemAndBaseTitle,
   getTrackStemButtons,
+  resolveTrackStemPreviewUrls,
+  DEFAULT_HOW_TO_BUY_TEXT,
+  resolveCreemStoreUrl,
+  sanitizeCatalogSection,
 } from '../src/config/creem';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -115,9 +119,12 @@ function loadDatabase(): DatabaseSchema {
           }
         }
 
-        // Ensure Creem config, contact details & social links exist (and pack price is synced to $60.00)
+        // Ensure Creem config, storefront texts, contact details & social links exist
         if (
           !data.paymentConfig?.creem ||
+          !data.paymentConfig?.howToBuyText ||
+          !data.paymentConfig?.creemStoreUrl ||
+          data.paymentConfig.creemStoreUrl !== resolveCreemStoreUrl(data.paymentConfig.creemStoreUrl) ||
           data.paymentConfig.creem.unreleasedPack10Price !== CREEM_CONFIG.products.unreleasedPack10.price ||
           data.paymentConfig.creem.releasedMp3Price !== CREEM_CONFIG.products.releasedMp3.price ||
           data.paymentConfig.creem.unreleasedWavPrice !== CREEM_CONFIG.products.unreleasedWav.price ||
@@ -126,6 +133,11 @@ function loadDatabase(): DatabaseSchema {
         ) {
           data.paymentConfig = {
             creem: INITIAL_PAYMENT_CONFIG.creem,
+            howToBuyText:
+              data.paymentConfig?.howToBuyText && data.paymentConfig.howToBuyText.trim()
+                ? data.paymentConfig.howToBuyText
+                : DEFAULT_HOW_TO_BUY_TEXT,
+            creemStoreUrl: resolveCreemStoreUrl(data.paymentConfig?.creemStoreUrl),
             adminPasswordHash: data.paymentConfig?.adminPasswordHash || INITIAL_PAYMENT_CONFIG.adminPasswordHash,
             contactEmail: data.paymentConfig?.contactEmail || INITIAL_PAYMENT_CONFIG.contactEmail,
             contactAddress: data.paymentConfig?.contactAddress || INITIAL_PAYMENT_CONFIG.contactAddress,
@@ -179,13 +191,20 @@ export function getTracks(): Track[] {
   return db.tracks.map((t) => {
     const creemLink = getTrackCreemLink(t);
     const cover = getR2CoverForTrack(t.title, t.coverImage);
-    const stems = getTrackStemButtons(t);
+    const stemPreviews = resolveTrackStemPreviewUrls(t);
+    const stems = getTrackStemButtons({
+      ...t,
+      instrumentalPreviewUrl: stemPreviews.instrumental,
+      acapellaPreviewUrl: stemPreviews.acapella,
+    });
     const chansonStem = stems.find((s) => s.type === 'chanson');
     const instrStem = stems.find((s) => s.type === 'instrumental');
     const acapStem = stems.find((s) => s.type === 'acapella');
     return {
       ...t,
       coverImage: cover,
+      instrumentalPreviewUrl: stemPreviews.instrumental,
+      acapellaPreviewUrl: stemPreviews.acapella,
       creemUrl: chansonStem?.url || (creemLink ? creemLink.url : undefined),
       creemInstrumentalUrl: instrStem?.url,
       creemAcapellaUrl: acapStem?.url,
@@ -223,6 +242,7 @@ export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Tra
   const autoCategory =
     trackData.category && validCategories.has(trackData.category) ? trackData.category : 'anglais';
 
+  const cleanSection = sanitizeCatalogSection(trackData.catalogSection);
   const newTrack: Track = {
     ...trackData,
     id,
@@ -234,7 +254,9 @@ export function createTrack(trackData: Omit<Track, 'id'> & { id?: string }): Tra
     tags: Array.isArray(trackData.tags) ? trackData.tags : ['Beat', 'Trap'],
     currency: trackData.currency || '$',
     adminModified: true,
+    ...(cleanSection ? { catalogSection: cleanSection } : {}),
   };
+  if (!cleanSection) delete newTrack.catalogSection;
   newTrack.stems = getTrackStemButtons(newTrack);
 
   // Remove from deletedIds if re-created
@@ -277,6 +299,11 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
       ? prev.category
       : 'anglais';
 
+  const nextSection =
+    updates.catalogSection !== undefined
+      ? sanitizeCatalogSection(updates.catalogSection)
+      : sanitizeCatalogSection(prev.catalogSection);
+
   const updated: Track = {
     ...prev,
     ...updates,
@@ -288,6 +315,11 @@ export function updateTrack(id: string, updates: Partial<Track>): Track | null {
     wavPrice: updates.wavPrice !== undefined ? Number(updates.wavPrice) : (prev.wavPrice ?? defaultWav),
     adminModified: true,
   } as Track;
+  if (nextSection) {
+    updated.catalogSection = nextSection;
+  } else {
+    delete updated.catalogSection;
+  }
   updated.stems = getTrackStemButtons(updated);
 
   db.tracks[index] = updated;

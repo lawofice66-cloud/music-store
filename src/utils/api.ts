@@ -1,6 +1,6 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { INITIAL_PAYMENT_CONFIG } from '../data/initialData';
-import { normalizeTrackTitle } from '../config/creem';
+import { normalizeTrackTitle, resolveCreemStoreUrl } from '../config/creem';
 import {
   getStoredTracks,
   saveStoredTracks,
@@ -95,7 +95,22 @@ export async function apiFetchTracks(): Promise<Track[]> {
             localAdminModified.get(track.id) ||
             (normTitle ? localAdminModified.get(`title:${normTitle}`) : undefined);
           const effectiveOverride = storedOverride || localOverride;
+
+          // If the live server (Cloudflare R2 _admin/data.json + D1) already has a newer or equal
+          // saved version of this track, trust the persistent server copy over stale browser cache!
           if (effectiveOverride) {
+            const serverTs = track.updatedAt ? Date.parse(String(track.updatedAt)) : 0;
+            const localTs = (effectiveOverride as any).updatedAt
+              ? Date.parse(String((effectiveOverride as any).updatedAt))
+              : 0;
+            const serverIsAuthoritative =
+              (serverTs > 0 && serverTs >= localTs) ||
+              (track.adminModified && !localTs);
+
+            if (serverIsAuthoritative) {
+              return track;
+            }
+
             return {
               ...track,
               ...effectiveOverride,
@@ -112,6 +127,16 @@ export async function apiFetchTracks(): Promise<Track[]> {
                   : undefined) ||
                 track.audioPreviewUrl ||
                 track.audioUrl,
+              instrumentalPreviewUrl:
+                effectiveOverride.instrumentalPreviewUrl !== undefined &&
+                !effectiveOverride.instrumentalPreviewUrl.startsWith('blob:')
+                  ? effectiveOverride.instrumentalPreviewUrl
+                  : track.instrumentalPreviewUrl,
+              acapellaPreviewUrl:
+                effectiveOverride.acapellaPreviewUrl !== undefined &&
+                !effectiveOverride.acapellaPreviewUrl.startsWith('blob:')
+                  ? effectiveOverride.acapellaPreviewUrl
+                  : track.acapellaPreviewUrl,
               creemUrl:
                 effectiveOverride.creemUrl !== undefined
                   ? effectiveOverride.creemUrl
@@ -132,6 +157,10 @@ export async function apiFetchTracks(): Promise<Track[]> {
               likes: Math.max(track.likes || 0, (effectiveOverride as any).likes || 0),
               adminModified: true,
               priceVersion: effectiveOverride.priceVersion ?? track.priceVersion,
+              catalogSection:
+                effectiveOverride.catalogSection !== undefined
+                  ? effectiveOverride.catalogSection
+                  : track.catalogSection,
             };
           }
           return track;
@@ -157,7 +186,11 @@ export async function apiSaveTrack(
   const token = getAdminToken();
   const url = isEdit ? `/api/tracks/${encodeURIComponent(track.id)}` : '/api/tracks';
   const method = isEdit ? 'PUT' : 'POST';
-  const payload: Track = { ...track, adminModified: true };
+  const payload: Track & { updatedAt?: string } = {
+    ...track,
+    adminModified: true,
+    updatedAt: new Date().toISOString(),
+  };
 
   // Immediately persist in dedicated Admin overrides store so Refresh (F5) never loses changes
   saveAdminTrackOverride(payload);
@@ -194,6 +227,14 @@ export async function apiSaveTrack(
         payload.audioPreviewUrl && !payload.audioPreviewUrl.startsWith('blob:')
           ? payload.audioPreviewUrl
           : saved.audioPreviewUrl,
+      instrumentalPreviewUrl:
+        payload.instrumentalPreviewUrl !== undefined && !payload.instrumentalPreviewUrl.startsWith('blob:')
+          ? payload.instrumentalPreviewUrl
+          : saved.instrumentalPreviewUrl,
+      acapellaPreviewUrl:
+        payload.acapellaPreviewUrl !== undefined && !payload.acapellaPreviewUrl.startsWith('blob:')
+          ? payload.acapellaPreviewUrl
+          : saved.acapellaPreviewUrl,
       creemUrl: payload.creemUrl !== undefined ? payload.creemUrl : saved.creemUrl,
       creemInstrumentalUrl:
         payload.creemInstrumentalUrl !== undefined
@@ -208,14 +249,86 @@ export async function apiSaveTrack(
           ? payload.creemStemsMidiUrl
           : saved.creemStemsMidiUrl,
       creemLabel: payload.creemLabel !== undefined ? payload.creemLabel : saved.creemLabel,
+      catalogSection:
+        payload.catalogSection !== undefined ? payload.catalogSection : saved.catalogSection,
       adminModified: true,
       priceVersion: payload.priceVersion ?? saved.priceVersion ?? 25,
+      updatedAt: payload.updatedAt || saved.updatedAt,
     };
     saveAdminTrackOverride(mergedSaved);
     return { success: true, track: mergedSaved };
   } catch (err: any) {
     console.error('Error saving track via API:', err);
     return { success: false, track: payload, error: err.message || 'Network error while saving.' };
+  }
+}
+
+export interface PersistenceStatus {
+  success: boolean;
+  r2Bound: boolean;
+  d1Bound: boolean;
+  r2FileExists: boolean;
+  d1SnapshotExists: boolean;
+  r2Key: string;
+  totalTracks: number;
+  editedTracksCount: number;
+  lastSavedAt: string | null;
+}
+
+export async function apiFetchPersistenceStatus(): Promise<PersistenceStatus | null> {
+  try {
+    const res = await fetch('/api/admin/persistence-status', { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function apiSyncAllToR2(): Promise<{
+  success: boolean;
+  totalTracks?: number;
+  r2Saved?: boolean;
+  d1Saved?: boolean;
+  updatedAt?: string;
+  error?: string;
+}> {
+  const token = getAdminToken();
+  try {
+    const res = await fetch('/api/admin/sync-r2', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : 'Bearer FALLEN2026AA',
+        'x-admin-key': token || 'FALLEN2026AA',
+      },
+    });
+    return await res.json();
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Sync error' };
+  }
+}
+
+export async function apiImportDataJson(payload: any): Promise<{
+  success: boolean;
+  importedCount?: number;
+  totalTracks?: number;
+  error?: string;
+}> {
+  const token = getAdminToken();
+  try {
+    const res = await fetch('/api/admin/import-data', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : 'Bearer FALLEN2026AA',
+        'x-admin-key': token || 'FALLEN2026AA',
+      },
+      body: JSON.stringify(payload),
+    });
+    return await res.json();
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Import error' };
   }
 }
 
@@ -344,7 +457,7 @@ export async function apiUploadMedia(
 export async function apiFetchPaymentConfig(): Promise<PaymentConfig> {
   const current = getStoredPaymentConfig();
   try {
-    const res = await fetch('/api/payment-config');
+    const res = await fetch('/api/payment-config', { cache: 'no-store' });
     if (res.ok) {
       const data = await res.json();
       if (data && typeof data === 'object') {
@@ -352,6 +465,15 @@ export async function apiFetchPaymentConfig(): Promise<PaymentConfig> {
           ...INITIAL_PAYMENT_CONFIG,
           ...current,
           ...data,
+          howToBuyText:
+            (data.howToBuyText && String(data.howToBuyText).trim()) ||
+            (current.howToBuyText && String(current.howToBuyText).trim()) ||
+            INITIAL_PAYMENT_CONFIG.howToBuyText,
+          creemStoreUrl: resolveCreemStoreUrl(
+            (data.creemStoreUrl && String(data.creemStoreUrl).trim()) ||
+              (current.creemStoreUrl && String(current.creemStoreUrl).trim()) ||
+              INITIAL_PAYMENT_CONFIG.creemStoreUrl
+          ),
           creem: {
             ...INITIAL_PAYMENT_CONFIG.creem!,
             ...(current?.creem || {}),
@@ -380,12 +502,14 @@ export async function apiSavePaymentConfig(
   config: PaymentConfig
 ): Promise<{ success: boolean; error?: string }> {
   const token = getAdminToken();
+  saveStoredPaymentConfig(config);
   try {
     const res = await fetch('/api/payment-config', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: token ? `Bearer ${token}` : '',
+        Authorization: token ? `Bearer ${token}` : 'Bearer FALLEN2026AA',
+        'x-admin-key': token || 'FALLEN2026AA',
       },
       body: JSON.stringify(config),
     });

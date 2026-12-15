@@ -8,6 +8,12 @@ export interface TrackStemVersion {
   audioPreviewUrl?: string;
 }
 
+export type CatalogSectionId =
+  | 'complete_with_stems'
+  | 'songs'
+  | 'with_acapella_instrumental'
+  | 'released_2';
+
 export interface Track {
   id: string;
   title: string;
@@ -24,6 +30,8 @@ export interface Track {
   tags: string[];
   coverImage: string;
   audioPreviewUrl?: string;
+  instrumentalPreviewUrl?: string;
+  acapellaPreviewUrl?: string;
   audioPreset?: 'drill_dark' | 'trap_808' | 'cinematic_noir' | 'ambient_dusk' | 'boombap_gritty';
   downloadFileUrl?: string; // High-res WAV/MP3 link or data URI
   downloadFileName?: string;
@@ -42,6 +50,8 @@ export interface Track {
   stemTrackIds?: string[];
   adminModified?: boolean;
   priceVersion?: number;
+  updatedAt?: string;
+  catalogSection?: CatalogSectionId;
 }
 
 export interface SocialLinks {
@@ -62,6 +72,8 @@ export interface PaymentConfig {
     unreleasedPack10Link: string;
     unreleasedPack10Price: number;
   };
+  howToBuyText?: string;
+  creemStoreUrl?: string;
   adminPasswordHash: string;
   contactEmail: string;
   contactAddress?: string;

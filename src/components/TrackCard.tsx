@@ -7,10 +7,12 @@ interface TrackCardProps {
   track: Track;
   isPlaying: boolean;
   isLoading?: boolean;
+  activeStem?: 'song' | 'instrumental' | 'acapella' | null;
   currentTime: number;
   duration: number;
   isLiked?: boolean;
   onTogglePlay: (track: Track) => void;
+  onToggleStemPlay?: (track: Track, stemType: 'instrumental' | 'acapella', mp3Url: string) => void;
   onToggleLike?: (track: Track) => void;
   onBuy: (track: Track) => void;
   onOpenPdf?: () => void;
@@ -27,6 +29,9 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   onTogglePlay,
   onToggleLike,
 }) => {
+  const isSongPlaying = isPlaying;
+  const isSongLoading = isLoading;
+
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const cover =
     track.coverImage ||
@@ -147,18 +152,18 @@ export const TrackCard: React.FC<TrackCardProps> = ({
               onTogglePlay(track);
             }}
             className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-all duration-200 focus:outline-none cursor-pointer"
-            aria-label={isPlaying ? 'Pause' : 'Play preview'}
+            aria-label={isSongPlaying ? 'Pause' : 'Play preview'}
           >
             <div
               className={`flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition-transform hover:scale-110 active:scale-95 ${
-                isPlaying || isLoading
+                isSongPlaying || isSongLoading
                   ? 'bg-amber-500 text-black ring-4 ring-amber-500/40'
                   : 'bg-white/90 text-black hover:bg-amber-400'
               }`}
             >
-              {isLoading ? (
+              {isSongLoading ? (
                 <Loader2 className="h-6 w-6 animate-spin text-black" />
-              ) : isPlaying ? (
+              ) : isSongPlaying ? (
                 <Pause className="h-6 w-6 fill-current" />
               ) : (
                 <Play className="h-6 w-6 fill-current ml-1" />
@@ -218,29 +223,39 @@ export const TrackCard: React.FC<TrackCardProps> = ({
         >
           <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1.5">
             <span className="flex items-center gap-1.5 text-amber-400/90 font-semibold">
-              {isLoading ? (
+              {isSongLoading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-400" />
-              ) : isPlaying ? (
+              ) : isSongPlaying ? (
                 <Pause className="h-3.5 w-3.5 fill-current text-amber-400" />
               ) : (
                 <Play className="h-3.5 w-3.5 fill-current text-amber-400" />
               )}
-              <Disc className={`h-3 w-3 ${isPlaying || isLoading ? 'animate-spin' : ''}`} />
-              {isLoading ? 'Loading...' : isPlaying ? 'Playing Preview' : 'Audio Preview'}
+              <Disc className={`h-3 w-3 ${isSongPlaying || isSongLoading ? 'animate-spin' : ''}`} />
+              {isSongLoading
+                ? 'Loading...'
+                : isSongPlaying
+                ? 'Playing Full Preview'
+                : 'Audio Preview (30s)'}
             </span>
             <span>
-              {isLoading && currentTime === 0
+              {isSongLoading && currentTime === 0
                 ? 'Loading...'
-                : `${isPlaying ? formatTime(currentTime) : '0:00'} / ${formatTime(duration || 30)}`}
+                : `${isSongPlaying ? formatTime(currentTime) : '0:00'} / ${formatTime(
+                    isSongPlaying ? duration || 30 : 30
+                  )}`}
             </span>
           </div>
 
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800">
             <div
               className={`h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-100 ${
-                isLoading && currentTime === 0 ? 'w-1/3 animate-pulse' : ''
+                isSongLoading && currentTime === 0 ? 'w-1/3 animate-pulse' : ''
               }`}
-              style={isLoading && currentTime === 0 ? undefined : { width: `${isPlaying ? progressPercent : 0}%` }}
+              style={
+                isSongLoading && currentTime === 0
+                  ? undefined
+                  : { width: `${isSongPlaying ? progressPercent : 0}%` }
+              }
             />
           </div>
         </div>
@@ -273,7 +288,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
               </a>
             )}
 
-            {/* 2. INSTRUMENTAL - $30 */}
+            {/* 2. INSTRUMENTAL - $30 (Buy button only, no stem preview) */}
             {instrumentalBtn && (
               <a
                 href={instrumentalBtn.url}
@@ -281,7 +296,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
                 rel="noopener noreferrer"
                 id={`buy-stem-instrumental-${track.id}`}
                 title={`${track.title} — INSTRUMENTAL - ${formatDisplayPrice(instrumentalBtn.price)}`}
-                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/45 bg-[#12141e] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/50 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
@@ -298,7 +313,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
               </a>
             )}
 
-            {/* 3. ACAPELLA - $5 */}
+            {/* 3. ACAPELLA - $5 (Buy button only, no stem preview) */}
             {acapellaBtn && (
               <a
                 href={acapellaBtn.url}
@@ -306,7 +321,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
                 rel="noopener noreferrer"
                 id={`buy-stem-acapella-${track.id}`}
                 title={`${track.title} — ACAPELLA - ${formatDisplayPrice(acapellaBtn.price)}`}
-                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/45 bg-[#12141e] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
+                className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/50 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">

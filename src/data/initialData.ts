@@ -1,6 +1,13 @@
 import { Track, PaymentConfig, Order } from '../types';
 import { GLOBAL_TRACKS_CATALOG } from './tracksData';
-import { CREEM_CONFIG, getTrackCreemLink, getR2CoverForTrack } from '../config/creem';
+import {
+  CREEM_CONFIG,
+  DEFAULT_HOW_TO_BUY_TEXT,
+  DEFAULT_CREEM_STORE_URL,
+  getTrackCreemLink,
+  getR2CoverForTrack,
+  resolveTrackStemPreviewUrls,
+} from '../config/creem';
 
 export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
   creem: {
@@ -11,6 +18,8 @@ export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
     unreleasedPack10Link: '',
     unreleasedPack10Price: CREEM_CONFIG.products.unreleasedPack10.price,
   },
+  howToBuyText: DEFAULT_HOW_TO_BUY_TEXT,
+  creemStoreUrl: DEFAULT_CREEM_STORE_URL,
   adminPasswordHash: 'FALLEN2026AA',
   contactEmail: 'contact@fallen75.com',
   contactAddress: 'fallen75.com Official Studio',
@@ -30,11 +39,14 @@ export const INITIAL_PAYMENT_CONFIG: PaymentConfig = {
 export const INITIAL_TRACKS: Track[] = GLOBAL_TRACKS_CATALOG.map((track) => {
   const creemLink = getTrackCreemLink(track);
   const officialCover = getR2CoverForTrack(track.title, track.coverImage);
+  const stemPreviews = resolveTrackStemPreviewUrls(track);
   return {
     ...track,
     coverImage: officialCover,
     creemUrl: creemLink ? creemLink.url : undefined,
     creemLabel: creemLink ? creemLink.label : undefined,
+    instrumentalPreviewUrl: stemPreviews.instrumental,
+    acapellaPreviewUrl: stemPreviews.acapella,
   };
 });
 

@@ -1,15 +1,21 @@
 import React from 'react';
 import {
   ShoppingCart,
-  Disc,
   Sparkles,
-  Headphones,
   ExternalLink,
   FileText,
+  Store,
+  HelpCircle,
 } from 'lucide-react';
-import { CREEM_CONFIG } from '../config/creem';
+import {
+  CREEM_CONFIG,
+  DEFAULT_HOW_TO_BUY_TEXT,
+  resolveCreemStoreUrl,
+} from '../config/creem';
+import { PaymentConfig } from '../types';
 
 interface FeaturedPackCardsProps {
+  paymentConfig?: PaymentConfig;
   onOpenPdf?: () => void;
 }
 
@@ -17,7 +23,7 @@ interface PackCardItem {
   id: string;
   title: string;
   subtitle: string;
-  description: string;
+  shortDesc: string;
   priceFormatted: string;
   badgeText: string;
   badgeClassName: string;
@@ -25,175 +31,186 @@ interface PackCardItem {
   coverAlt: string;
   buttonText: string;
   buttonLink: string;
-  tags: string[];
   footerLabel: string;
 }
 
 const FEATURED_PACK_CARDS: PackCardItem[] = [
   {
     id: 'pack-10-unreleased-fallen75',
-    title: '10-Item Pack - UNRELEASED - FALLEN75',
-    subtitle: '10 Unreleased Beats - WAV 24-bit',
-    description:
-      'How it works: We have pre-selected these 10 titles for you, because we cannot know your choices.\nDelivery: Instant download by Creem. You get your download link immediately after payment, no waiting, no manual email.',
+    title: '10-Item Pack - UNRELEASED',
+    subtitle: '10 Pre-Selected Unreleased Beats • WAV 24-bit',
+    shortDesc: 'Instant Creem download right after payment + License PDF included.',
     priceFormatted: '$60.00',
-    badgeText: 'UNRELEASED ($60.00)',
+    badgeText: 'PACK OF 10 • $60',
     badgeClassName:
-      'rounded-md bg-emerald-500 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1',
-    coverImage: 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg',
+      'rounded bg-emerald-500 text-black px-1.5 py-0.5 text-[10px] font-black tracking-wide',
+    coverImage:
+      'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg',
     coverAlt: '10-Item Pack - UNRELEASED - FALLEN75',
-    buttonText: 'Buy in Creem - $60.00',
+    buttonText: 'Buy Pack of 10 - $60.00',
     buttonLink: 'https://www.creem.io/payment/prod_7kcKZnJ8lwBorM0zHm5DLg',
-    tags: ['Unreleased', '10-Item Pack', 'WAV 24-bit'],
-    footerLabel: '10 Unreleased Beats • $60.00',
+    footerLabel: '10 Unreleased WAVs • Instant Delivery',
   },
   {
     id: 'lifetime-license-1-unreleased-beat',
-    title: 'Lifetime License for 1 Unreleased Beat',
-    subtitle: 'LIFETIME LICENSE $100 - UNLIMITED - WAV 24-bit',
-    description:
-      'LIFETIME LICENSE $100 - UNLIMITED - Unlimited streams, unlimited videos, unlimited live shows, unlimited commercial sync, unlimited radio. Track remains on sale on fallen75.com (for 24h store removal, see Exclusive $500). Send your exact title + email + Creem Order ID to contact@fallen75.com to receive MP3 + WAV + Lyrics.',
+    title: 'Lifetime License (1 Unreleased Beat)',
+    subtitle: 'UNLIMITED Streams, Videos, Live, Sync & Radio • WAV 24-bit',
+    shortDesc:
+      'Send title + email + Creem Order ID to contact@fallen75.com (Exclusive 24h removal: $500).',
     priceFormatted: '$100.00',
-    badgeText: 'LIFETIME ($100.00)',
+    badgeText: 'LIFETIME • $100',
     badgeClassName:
-      'rounded-md bg-amber-400 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1',
-    coverImage: 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180221.jpg',
+      'rounded bg-amber-400 text-black px-1.5 py-0.5 text-[10px] font-black tracking-wide',
+    coverImage:
+      'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180221.jpg',
     coverAlt: 'Lifetime License for 1 Unreleased Beat',
-    buttonText: 'Buy in Creem - $100.00',
+    buttonText: 'Buy Lifetime - $100.00',
     buttonLink: 'https://www.creem.io/payment/prod_5u3cTuuduQTUfXCIjzVzsl',
-    tags: ['Lifetime', 'Unlimited', 'WAV 24-bit'],
-    footerLabel: 'Lifetime License • $100.00',
+    footerLabel: 'Lifetime Unlimited License • $100.00',
   },
 ];
 
 export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
-  onOpenPdf,
+  paymentConfig,
 }) => {
+  const rawHowToBuy = (paymentConfig?.howToBuyText || DEFAULT_HOW_TO_BUY_TEXT).trim();
+  const lines = rawHowToBuy
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const headingLine = lines[0] || 'HOW TO BUY';
+  const stepLines = lines.slice(1);
+
+  const creemStoreUrl = resolveCreemStoreUrl(paymentConfig?.creemStoreUrl);
+
   return (
-    <div
-      id="featured-packs-grid"
-      className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10"
-    >
-      {FEATURED_PACK_CARDS.map((card) => (
-        <div
-          key={card.id}
-          id={`track-card-${card.id}`}
-          className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#12141d] to-[#0c0d14] p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
-        >
-          <div>
-            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-900 border border-neutral-800">
-              <img
-                src={card.coverImage}
-                alt={card.coverAlt}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-              <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
-                <span className={card.badgeClassName}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
-                  {card.badgeText}
-                </span>
-                <span className="rounded-md bg-black/75 backdrop-blur-md px-2 py-0.5 text-xs font-mono font-bold text-amber-400 border border-amber-500/30">
-                  WAV 24-bit
-                </span>
-              </div>
-
-              <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
-                <div className="flex items-center gap-1 rounded-md bg-amber-500/90 backdrop-blur-md px-2 py-0.5 text-[11px] font-bold text-black shadow-md">
-                  <Sparkles className="h-3 w-3" />
+    <div className="space-y-4 mb-8">
+      {/* Compact Side-by-Side Top 2 Cards: Pack of 10 ($60) & Lifetime ($100) */}
+      <div
+        id="featured-packs-grid"
+        className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+      >
+        {FEATURED_PACK_CARDS.map((card) => (
+          <div
+            key={card.id}
+            id={`track-card-${card.id}`}
+            className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-gradient-to-br from-[#131622] to-[#0b0d14] p-3.5 shadow-lg transition-all duration-200 hover:border-amber-500/50"
+          >
+            <div className="flex items-start gap-3">
+              {/* Compact Square Cover Thumbnail */}
+              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-900 border border-neutral-800">
+                <img
+                  src={card.coverImage}
+                  alt={card.coverAlt}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute top-1 right-1 flex items-center gap-0.5 rounded bg-amber-500/95 px-1 py-0.5 text-[9px] font-black text-black shadow">
+                  <Sparkles className="h-2.5 w-2.5" />
                   HOT
                 </div>
               </div>
 
-              <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-md bg-black/80 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono text-neutral-300 border border-neutral-700/80">
-                <Headphones className="h-3 w-3 text-amber-400" />
-                <span>{CREEM_CONFIG.brandName}</span>
-              </div>
-            </div>
+              {/* Compact Info */}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className={card.badgeClassName}>{card.badgeText}</span>
+                  <span className="text-sm sm:text-base font-mono font-black text-amber-300">
+                    {card.priceFormatted}
+                  </span>
+                </div>
 
-            <div className="mt-4">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors tracking-wide">
+                <h3 className="mt-1 text-sm sm:text-base font-black text-white group-hover:text-amber-400 transition-colors leading-snug">
                   {card.title}
                 </h3>
-                <span className="text-xs font-mono text-neutral-400 shrink-0">
-                  {CREEM_CONFIG.brandName}
-                </span>
-              </div>
 
-              <p className="mt-0.5 text-xs font-semibold text-amber-400/90">
-                {card.subtitle}
-              </p>
+                <p className="mt-0.5 text-[11px] font-semibold text-amber-400/90 leading-snug">
+                  {card.subtitle}
+                </p>
 
-              <p className="mt-1.5 text-xs text-neutral-400 leading-relaxed whitespace-pre-line">
-                {card.description}
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {card.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded bg-neutral-800/80 px-2 py-0.5 text-[11px] font-medium text-neutral-300 border border-neutral-700/60"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Audio Preview Area (No Preview - Pack / License) & Buy in Creem Button */}
-          <div className="mt-5 space-y-3 pt-3 border-t border-neutral-800/80">
-            <div className="rounded-xl bg-[#090a0f] p-2.5 border border-neutral-800">
-              <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1.5">
-                <span className="flex items-center gap-1 text-amber-400/90 font-semibold">
-                  <Disc className="h-3 w-3" />
-                  Audio Preview
-                </span>
-                <span>No Preview - Pack / License</span>
-              </div>
-
-              <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800">
-                <div
-                  className="h-full bg-gradient-to-r from-amber-500 to-amber-300"
-                  style={{ width: '0%' }}
-                />
+                <p className="mt-1 text-[11px] text-neutral-400 leading-snug line-clamp-2">
+                  {card.shortDesc}
+                </p>
               </div>
             </div>
 
-            <a
-              href={card.buttonLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              id={`buy-track-btn-${card.id}`}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 px-4 py-2.5 text-xs font-black text-black shadow-lg shadow-amber-500/20 active:scale-95 transition-all cursor-pointer"
-            >
-              <ShoppingCart className="h-4 w-4 fill-black/20" />
-              <span>{card.buttonText}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+            {/* Compact Buy Action Row */}
+            <div className="mt-3 pt-2.5 border-t border-neutral-800/80 flex items-center justify-between gap-2.5 flex-wrap">
+              <a
+                href={card.buttonLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                id={`buy-track-btn-${card.id}`}
+                className="flex-1 min-w-[175px] flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 px-3 py-2 text-xs font-black text-black shadow-md shadow-amber-500/15 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <ShoppingCart className="h-3.5 w-3.5 fill-black/20 shrink-0" />
+                <span>{card.buttonText}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
+              </a>
 
-            {/* Quick Footer Link */}
-            <div className="flex items-center justify-between gap-2 text-[10px] pt-1 border-t border-neutral-800/60 font-mono">
-              <span className="text-emerald-400/90 font-semibold">
-                {card.footerLabel}
-              </span>
               <a
                 href="/?view=licenses"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-amber-400 hover:text-amber-300 underline cursor-pointer shrink-0 flex items-center gap-1"
+                className="text-[11px] font-mono text-amber-400 hover:text-amber-300 underline flex items-center gap-1 shrink-0"
               >
                 <FileText className="h-3 w-3" />
                 <span>PDF Terms</span>
               </a>
             </div>
           </div>
+        ))}
+      </div>
+
+      {/* HOW TO BUY Text Block + Big SEE FULL STORE ON CREEM Button */}
+      <div
+        id="how-to-buy-section"
+        className="rounded-2xl border border-amber-500/35 bg-gradient-to-b from-[#131624] to-[#0b0d14] p-4 sm:p-5 shadow-xl"
+      >
+        <div className="flex items-center gap-2 mb-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 shrink-0">
+            <HelpCircle className="h-4 w-4" />
+          </div>
+          <h3 className="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">
+            {headingLine}
+          </h3>
+          <span className="ml-auto text-[10px] font-mono uppercase tracking-widest text-neutral-400 hidden sm:inline">
+            {CREEM_CONFIG.brandName} • Instant WAV + License PDF
+          </span>
         </div>
-      ))}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[13px] text-neutral-200 leading-relaxed">
+          {stepLines.length > 0 ? (
+            stepLines.map((line, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border border-neutral-800/90 bg-black/40 px-3 py-2 font-medium text-neutral-100"
+              >
+                {line}
+              </div>
+            ))
+          ) : (
+            <p className="whitespace-pre-line text-neutral-200 sm:col-span-2">{rawHowToBuy}</p>
+          )}
+        </div>
+
+        {/* Big Prominent SEE FULL STORE ON CREEM Button Directly Below HOW TO BUY */}
+        <div className="mt-4">
+          <a
+            href={creemStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="see-full-creem-store-btn"
+            className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:via-yellow-300 hover:to-amber-400 px-5 py-3.5 text-sm sm:text-base font-black uppercase tracking-wide text-black shadow-xl shadow-amber-500/25 active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <Store className="h-5 w-5 shrink-0" />
+            <span className="text-center">
+              SEE FULL STORE ON CREEM - VOIR TOUTE LA BOUTIQUE
+            </span>
+            <ExternalLink className="h-4 w-4 shrink-0" />
+          </a>
+        </div>
+      </div>
     </div>
   );
 };

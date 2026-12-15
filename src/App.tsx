@@ -30,7 +30,6 @@ import { audioEngine } from './utils/audioSynth';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TrackCard } from './components/TrackCard';
-import { BottomPlayer } from './components/BottomPlayer';
 import { PaymentModal } from './components/PaymentModal';
 import { OrderStatusModal } from './components/OrderStatusModal';
 import { AdminPanel } from './components/AdminPanel';
@@ -41,8 +40,14 @@ import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
 import { LicensesPdfViewerPage } from './components/LicensesPdfViewerPage';
 import { FeaturedPackCards } from './components/FeaturedPackCards';
-import { CREEM_CONFIG, getTrackCreemLink } from './config/creem';
-import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown } from 'lucide-react';
+import {
+  CREEM_CONFIG,
+  CATALOG_SECTIONS,
+  resolveTrackSection,
+  StorefrontSectionId,
+  getTrackCreemLink,
+} from './config/creem';
+import { Music, Disc3, Sparkles, Heart, Flame, ArrowUpDown, ChevronDown, ChevronUp } from 'lucide-react';
 
 function isLicensesPdfPage(): boolean {
   if (typeof window === 'undefined') return false;
@@ -111,9 +116,22 @@ function StoreApp() {
     setIsLicenseModalOpen(true);
   };
 
-  // Store Filtering & Search
+  // Store Filtering, Search & 4-Section Collapse State (2 visible per section by default)
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('all');
+  const [expandedSections, setExpandedSections] = useState<Record<StorefrontSectionId, boolean>>({
+    complete_with_stems: false,
+    songs: false,
+    with_acapella_instrumental: false,
+    released_2: false,
+  });
+
+  const toggleSection = (sectionId: StorefrontSectionId) => {
+    setExpandedSections((prev) => ({
+      ...prev,
+      [sectionId]: !prev[sectionId],
+    }));
+  };
 
   // Audio Playback Engine State
   const [audioState, setAudioState] = useState({
@@ -122,8 +140,9 @@ function StoreApp() {
     currentTime: 0,
     duration: 30,
     trackId: null as string | null,
+    activeKey: null as string | null,
+    activeStem: null as 'song' | 'instrumental' | 'acapella' | null,
   });
-  const [volume, setVolume] = useState(0.8);
 
   // Subscribe to Audio Engine events
   useEffect(() => {
@@ -172,12 +191,6 @@ function StoreApp() {
       mounted = false;
     };
   }, []);
-
-  // Currently playing track object
-  const currentPlayingTrack = useMemo(() => {
-    if (!audioState.trackId) return null;
-    return tracks.find((t) => t.id === audioState.trackId) || null;
-  }, [audioState.trackId, tracks]);
 
   // Extract all unique tags
   const availableTags = useMemo(() => {
@@ -279,6 +292,24 @@ function StoreApp() {
     });
   }, [tracks, selectedTag, searchQuery, likedTrackIds, sortBy]);
 
+  // Group filtered tracks into strictly 1 of the 4 sections (never duplicated, never dropped)
+  const tracksBySection = useMemo(() => {
+    const grouped: Record<StorefrontSectionId, Track[]> = {
+      complete_with_stems: [],
+      songs: [],
+      with_acapella_instrumental: [],
+      released_2: [],
+    };
+    const seenIds = new Set<string>();
+    for (const track of filteredTracks) {
+      if (seenIds.has(track.id)) continue;
+      seenIds.add(track.id);
+      const sectionId = resolveTrackSection(track);
+      grouped[sectionId].push(track);
+    }
+    return grouped;
+  }, [filteredTracks]);
+
   // Likes Handler
   const handleToggleLike = async (track: Track) => {
     const isCurrentlyLiked = likedTrackIds.has(track.id);
@@ -298,9 +329,10 @@ function StoreApp() {
     await apiToggleLike(track.id, !isCurrentlyLiked);
   };
 
-  // Audio Handlers with Play count recording
+  // Audio Handlers with Play count recording (strictly 1 sound at a time, plays inline inside card)
   const handleTogglePlay = (track: Track) => {
-    const wasSameAndPlaying = audioState.trackId === track.id && audioState.isPlaying;
+    const wasSameAndPlaying =
+      audioState.activeKey === `${track.id}:song` && audioState.isPlaying;
     // Call audioEngine.playTrack FIRST synchronously inside the user click gesture for instant Chrome PC playback
     audioEngine.playTrack(track);
 
@@ -314,13 +346,23 @@ function StoreApp() {
     }
   };
 
-  const handleSeek = (seconds: number) => {
-    audioEngine.seek(seconds);
-  };
+  const handleToggleStemPlay = (
+    track: Track,
+    stemType: 'instrumental' | 'acapella',
+    mp3Url: string
+  ) => {
+    const targetKey = `${track.id}:${stemType}`;
+    const wasSameAndPlaying = audioState.activeKey === targetKey && audioState.isPlaying;
+    audioEngine.playStemPreview(track.id, stemType, mp3Url);
 
-  const handleVolumeChange = (newVol: number) => {
-    setVolume(newVol);
-    audioEngine.setVolume(newVol);
+    if (!wasSameAndPlaying) {
+      setTimeout(() => {
+        setTracks((prev) =>
+          prev.map((t) => (t.id === track.id ? { ...t, plays: (t.plays || 0) + 1 } : t))
+        );
+        apiRecordPlay(track.id).catch(() => {});
+      }, 0);
+    }
   };
 
   const handleSubmitOrder = () => {
@@ -419,7 +461,7 @@ function StoreApp() {
           />
         </main>
       ) : (
-        <main className="flex-1 pb-32">
+        <main className="flex-1 pb-16">
           {/* Public Store Hero Banner */}
           <Hero
             searchQuery={searchQuery}
@@ -479,8 +521,8 @@ function StoreApp() {
               </div>
             </div>
 
-            {/* Featured Pack & Lifetime License Cards (Top of Catalog, Before Song List) */}
-            <FeaturedPackCards />
+            {/* Featured Pack & Lifetime License Cards + HOW TO BUY + SEE FULL STORE ON CREEM */}
+            <FeaturedPackCards paymentConfig={paymentConfig} />
 
             {filteredTracks.length === 0 ? (
               <div className="text-center py-20 rounded-3xl border border-neutral-800 bg-[#0f111a] p-8 space-y-3">
@@ -504,122 +546,117 @@ function StoreApp() {
                 </button>
               </div>
             ) : selectedTag === 'all' && !searchQuery ? (
-              <div className="space-y-12">
-                {/* SECTION 1: UNRELEASED */}
-                <div className="space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/60 to-emerald-900/20 border border-emerald-500/40">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 text-lg font-black border border-emerald-500/40">
-                        🟢
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-xl font-black text-white font-['Plus_Jakarta_Sans']">
-                            Unreleased Beats
-                          </h3>
-                          <span className="rounded-full bg-emerald-400/20 text-emerald-300 font-mono text-xs px-2.5 py-0.5 font-extrabold border border-emerald-400/30">
-                            {unreleasedTracks.length} Tracks
-                          </span>
+              <div className="space-y-14">
+                {CATALOG_SECTIONS.map((section, sectionIdx) => {
+                  const sectionTracks = tracksBySection[section.id] || [];
+                  const isExpanded = Boolean(expandedSections[section.id]);
+                  const visibleTracks = isExpanded ? sectionTracks : sectionTracks.slice(0, 2);
+                  const hiddenCount = Math.max(0, sectionTracks.length - 2);
+                  const hasMore = sectionTracks.length > 2;
+                  const isStemsSection = section.id === 'complete_with_stems';
+
+                  return (
+                    <div
+                      key={section.id}
+                      id={`section-${section.id}`}
+                      className={`space-y-6 ${sectionIdx > 0 ? 'pt-10 border-t border-neutral-800/80' : ''}`}
+                    >
+                      {/* Clean editorial section header */}
+                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-neutral-800/70">
+                        <div>
+                          <div className="flex items-baseline gap-3 flex-wrap">
+                            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
+                              {section.title}
+                            </h3>
+                            <span className="text-xs font-mono text-neutral-400 tabular-nums">
+                              {sectionTracks.length} {sectionTracks.length === 1 ? 'song' : 'songs'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-neutral-400 mt-1">
+                            {section.subtitle}
+                          </p>
                         </div>
-                        <p className="text-xs text-emerald-200/80 mt-0.5">
-                          Never distributed, never released • <strong className="text-emerald-300 font-mono">WAV {CREEM_CONFIG.products.wavUnreleased.priceFormatted}</strong> • <strong className="text-amber-300 font-mono">10-Track Pack {CREEM_CONFIG.products.pack.priceFormatted}</strong> • <strong className="text-purple-300 font-mono">Permanent {CREEM_CONFIG.products.permanent.priceFormatted}</strong>
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenLicenses('unreleased')}
-                        className="rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0"
-                      >
-                        📄 Unreleased License ({CREEM_CONFIG.products.wavUnreleased.priceFormatted})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedTag('unreleased')}
-                        className="self-start sm:self-auto rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer shrink-0"
-                      >
-                        View Unreleased Only ({unreleasedTracks.length})
-                      </button>
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {unreleasedTracks.map((track) => (
-                      <TrackCard
-                        key={track.id}
-                        track={track}
-                        isPlaying={audioState.isPlaying && audioState.trackId === track.id}
-                        isLoading={audioState.isLoading && audioState.trackId === track.id}
-                        currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
-                        duration={audioState.trackId === track.id ? audioState.duration : 30}
-                        isLiked={likedTrackIds.has(track.id)}
-                        onTogglePlay={handleTogglePlay}
-                        onToggleLike={handleToggleLike}
-                        onBuy={(t) => setSelectedTrackForBuy(t)}
-                        onOpenLicenses={handleOpenLicenses}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* SECTION 2: RELEASED */}
-                <div className="space-y-6 pt-4 border-t border-neutral-800/80">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-rose-950/60 to-rose-900/20 border border-rose-500/40">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400 text-lg font-black border border-rose-500/40">
-                        🔴
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-xl font-black text-white font-['Plus_Jakarta_Sans']">
-                            Released Catalog
-                          </h3>
-                          <span className="rounded-full bg-rose-400/20 text-rose-300 font-mono text-xs px-2.5 py-0.5 font-extrabold border border-rose-400/30">
-                            {releasedTracks.length} Tracks
+                        {hasMore && (
+                          <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
+                            {isExpanded
+                              ? `Showing all ${sectionTracks.length}`
+                              : `Showing 2 of ${sectionTracks.length}`}
                           </span>
-                        </div>
-                        <p className="text-xs text-rose-200/80 mt-0.5">
-                          Already distributed tracks • <strong className="text-amber-300 font-mono">MP3 {CREEM_CONFIG.products.releasedMp3.priceFormatted}</strong> • <strong className="text-emerald-300 font-mono">WAV {CREEM_CONFIG.products.wavUnreleased.priceFormatted}</strong> • <strong className="text-amber-200 font-mono">10-Track Pack {CREEM_CONFIG.products.pack.priceFormatted}</strong> • <strong className="text-purple-300 font-mono">Permanent {CREEM_CONFIG.products.permanent.priceFormatted}</strong>
-                        </p>
+                        )}
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenLicenses('released')}
-                        className="rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 px-3.5 py-2 text-xs font-bold transition-all cursor-pointer shrink-0"
-                      >
-                        📄 Released License ({CREEM_CONFIG.products.releasedMp3.priceFormatted})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedTag('released')}
-                        className="self-start sm:self-auto rounded-xl bg-rose-500 hover:bg-rose-400 text-white px-4 py-2 text-xs font-bold transition-all shadow-md cursor-pointer shrink-0"
-                      >
-                        View Released Only ({releasedTracks.length})
-                      </button>
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {releasedTracks.map((track) => (
-                      <TrackCard
-                        key={track.id}
-                        track={track}
-                        isPlaying={audioState.isPlaying && audioState.trackId === track.id}
-                        isLoading={audioState.isLoading && audioState.trackId === track.id}
-                        currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
-                        duration={audioState.trackId === track.id ? audioState.duration : 30}
-                        isLiked={likedTrackIds.has(track.id)}
-                        onTogglePlay={handleTogglePlay}
-                        onToggleLike={handleToggleLike}
-                        onBuy={(t) => setSelectedTrackForBuy(t)}
-                        onOpenLicenses={handleOpenLicenses}
-                      />
-                    ))}
-                  </div>
-                </div>
+                      {sectionTracks.length === 0 ? (
+                        <div className="rounded-2xl border border-neutral-800/80 bg-[#0d0f17] px-6 py-8 text-center text-xs text-neutral-500">
+                          No songs in this section yet.
+                        </div>
+                      ) : (
+                        <>
+                          <div
+                            className={`grid grid-cols-1 md:grid-cols-2 ${
+                              isExpanded ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+                            } gap-6`}
+                          >
+                            {visibleTracks.map((track) => (
+                              <TrackCard
+                                key={track.id}
+                                track={track}
+                                isPlaying={audioState.isPlaying && audioState.trackId === track.id}
+                                isLoading={audioState.isLoading && audioState.trackId === track.id}
+                                activeStem={audioState.trackId === track.id ? audioState.activeStem : null}
+                                currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
+                                duration={audioState.trackId === track.id ? audioState.duration : 30}
+                                isLiked={likedTrackIds.has(track.id)}
+                                onTogglePlay={handleTogglePlay}
+                                onToggleStemPlay={handleToggleStemPlay}
+                                onToggleLike={handleToggleLike}
+                                onBuy={(t) => setSelectedTrackForBuy(t)}
+                                onOpenLicenses={handleOpenLicenses}
+                              />
+                            ))}
+                          </div>
+
+                          {hasMore && (
+                            <div className="flex justify-center pt-2">
+                              <button
+                                type="button"
+                                onClick={() => toggleSection(section.id)}
+                                aria-expanded={isExpanded}
+                                className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs sm:text-sm font-bold tracking-wide transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-amber-400/50 ${
+                                  isStemsSection
+                                    ? isExpanded
+                                      ? 'border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                                      : 'bg-amber-500 text-black hover:bg-amber-400 shadow-lg shadow-amber-500/15'
+                                    : isExpanded
+                                    ? 'border border-neutral-700 bg-neutral-900 text-neutral-200 hover:border-neutral-500 hover:text-white'
+                                    : 'border border-neutral-700 bg-[#141724] text-white hover:border-amber-400/60 hover:bg-[#1a1e2e]'
+                                }`}
+                              >
+                                <span>
+                                  {isExpanded ? section.collapseLabel : section.expandLabel}
+                                </span>
+                                {!isExpanded && (
+                                  <span
+                                    className={`font-mono text-xs tabular-nums ${
+                                      isStemsSection ? 'text-black/75' : 'text-neutral-400'
+                                    }`}
+                                  >
+                                    (+{hiddenCount})
+                                  </span>
+                                )}
+                                {isExpanded ? (
+                                  <ChevronUp className="h-4 w-4 shrink-0" />
+                                ) : (
+                                  <ChevronDown className="h-4 w-4 shrink-0" />
+                                )}
+                              </button>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -629,10 +666,12 @@ function StoreApp() {
                     track={track}
                     isPlaying={audioState.isPlaying && audioState.trackId === track.id}
                     isLoading={audioState.isLoading && audioState.trackId === track.id}
+                    activeStem={audioState.trackId === track.id ? audioState.activeStem : null}
                     currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
                     duration={audioState.trackId === track.id ? audioState.duration : 30}
                     isLiked={likedTrackIds.has(track.id)}
                     onTogglePlay={handleTogglePlay}
+                    onToggleStemPlay={handleToggleStemPlay}
                     onToggleLike={handleToggleLike}
                     onBuy={(t) => setSelectedTrackForBuy(t)}
                     onOpenLicenses={handleOpenLicenses}
@@ -656,25 +695,6 @@ function StoreApp() {
         onNavigateLegal={(page) => navigateTo(page)}
         config={paymentConfig}
       />
-
-      {/* Persistent Bottom Audio Player */}
-      {currentPlayingTrack && (
-        <BottomPlayer
-          track={currentPlayingTrack}
-          isPlaying={audioState.isPlaying}
-          isLoading={audioState.isLoading}
-          currentTime={audioState.currentTime}
-          duration={audioState.duration}
-          volume={volume}
-          isLiked={likedTrackIds.has(currentPlayingTrack.id)}
-          onToggleLike={handleToggleLike}
-          onTogglePlay={() => audioEngine.toggleCurrent()}
-          onSeek={handleSeek}
-          onVolumeChange={handleVolumeChange}
-          onBuy={(t) => setSelectedTrackForBuy(t)}
-          onClose={() => audioEngine.stop()}
-        />
-      )}
 
       {/* Payment Checkout Modal */}
       {selectedTrackForBuy && (

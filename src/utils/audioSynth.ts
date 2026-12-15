@@ -125,18 +125,54 @@ function buildCandidateUrls(rawUrl?: string, title?: string, id?: string): strin
   return candidates;
 }
 
+function buildStrictStemPreviewCandidates(mp3Url: string): string[] {
+  const trimmed = (mp3Url || '').trim();
+  if (!trimmed) return [];
+  // Strictly refuse WAV files — previews must ONLY be 30s MP3 files
+  if (/\.wav(\?.*)?$/i.test(trimmed) || trimmed.includes('/wav/')) {
+    return [];
+  }
+  const candidates: string[] = [];
+  const add = (u: string) => {
+    if (u && !candidates.includes(u)) candidates.push(u);
+  };
+  if (
+    trimmed.startsWith('/api/media/') ||
+    trimmed.startsWith('/uploads/') ||
+    trimmed.startsWith('data:')
+  ) {
+    add(trimmed);
+    return candidates;
+  }
+  const mp3Path = extractMp3Path(trimmed);
+  if (mp3Path) {
+    add(`/api/audio-proxy?path=${encodeURIComponent(mp3Path)}&strict=1`);
+    add(`${MUSIC_DOMAIN_BASE}${mp3Path}`);
+    add(`${R2_DIRECT_BASE}${mp3Path}`);
+  } else if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    add(trimmed);
+  }
+  return candidates;
+}
+
+export type ActiveStemType = 'song' | 'instrumental' | 'acapella';
+
 export interface AudioEngineState {
   isPlaying: boolean;
   isLoading: boolean;
   currentTime: number;
   duration: number;
   trackId: string | null;
+  activeKey: string | null;
+  activeStem: ActiveStemType | null;
 }
 
 class AudioEngine {
   private isPlaying = false;
   private isLoading = false;
   private currentTrackId: string | null = null;
+  private currentActiveKey: string | null = null;
+  private currentActiveStem: ActiveStemType | null = null;
   private currentTime = 0;
   private duration = 30;
   private volume = 0.8;
@@ -169,6 +205,8 @@ class AudioEngine {
       currentTime: this.currentTime,
       duration: this.duration,
       trackId: this.currentTrackId,
+      activeKey: this.currentActiveKey,
+      activeStem: this.currentActiveStem,
     };
   }
 
@@ -356,22 +394,23 @@ class AudioEngine {
     bpm?: number;
     audioPreset?: string;
   }) {
-    const isSameTrack = this.currentTrackId === track.id;
+    const targetKey = `${track.id}:song`;
+    const isSameKey = this.currentActiveKey === targetKey;
     const isActuallyPlaying =
-      isSameTrack &&
+      isSameKey &&
       this.isPlaying &&
       this.audioElement !== null &&
       !this.audioElement.paused;
 
-    // If clicking play on the currently playing track, pause it
+    // If clicking play on the currently playing song, pause it
     if (isActuallyPlaying) {
       this.pause();
       return;
     }
 
-    // If clicking play on the currently selected but paused track, resume it immediately
+    // If clicking play on the currently selected but paused song, resume it immediately
     if (
-      isSameTrack &&
+      isSameKey &&
       this.audioElement &&
       this.audioElement.src &&
       this.candidateQueue.length > 0
@@ -388,10 +427,77 @@ class AudioEngine {
       return;
     }
 
+    // Stop any previous playback before starting the new sound
+    if (this.audioElement && !this.audioElement.paused) {
+      try {
+        this.audioElement.pause();
+      } catch {}
+    }
+
     this.playRequestNonce += 1;
     const currentNonce = this.playRequestNonce;
 
     this.currentTrackId = track.id;
+    this.currentActiveKey = targetKey;
+    this.currentActiveStem = 'song';
+    this.currentTime = 0;
+    this.duration = 30;
+    this.candidateQueue = candidates;
+    this.candidateIndex = 0;
+    this.lastFailedIndex = -1;
+
+    this.startCurrentCandidate(currentNonce);
+  }
+
+  public playStemPreview(
+    trackId: string,
+    stemType: 'instrumental' | 'acapella',
+    mp3Url: string
+  ) {
+    const targetKey = `${trackId}:${stemType}`;
+    const isSameKey = this.currentActiveKey === targetKey;
+    const isActuallyPlaying =
+      isSameKey &&
+      this.isPlaying &&
+      this.audioElement !== null &&
+      !this.audioElement.paused;
+
+    // Clicking an active stem preview stops/pauses it
+    if (isActuallyPlaying) {
+      this.pause();
+      return;
+    }
+
+    // Resume if paused on the exact same stem preview
+    if (
+      isSameKey &&
+      this.audioElement &&
+      this.audioElement.src &&
+      this.candidateQueue.length > 0
+    ) {
+      this.resume();
+      return;
+    }
+
+    const candidates = buildStrictStemPreviewCandidates(mp3Url);
+    if (candidates.length === 0) {
+      this.stop();
+      return;
+    }
+
+    // Strictly stop any previously playing sound (only 1 sound at a time)
+    if (this.audioElement && !this.audioElement.paused) {
+      try {
+        this.audioElement.pause();
+      } catch {}
+    }
+
+    this.playRequestNonce += 1;
+    const currentNonce = this.playRequestNonce;
+
+    this.currentTrackId = trackId;
+    this.currentActiveKey = targetKey;
+    this.currentActiveStem = stemType;
     this.currentTime = 0;
     this.duration = 30;
     this.candidateQueue = candidates;
@@ -451,6 +557,8 @@ class AudioEngine {
     this.clearWatchdog();
     this.playRequestNonce += 1;
     this.currentTrackId = null;
+    this.currentActiveKey = null;
+    this.currentActiveStem = null;
     this.candidateQueue = [];
     this.candidateIndex = 0;
     this.isPlaying = false;

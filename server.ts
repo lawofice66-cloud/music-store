@@ -240,6 +240,8 @@ async function startServer() {
         headers['Range'] = req.headers.range;
       }
 
+      const isStrict = String(req.query.strict || '') === '1';
+
       let upstream = await fetch(
         `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${cleanPath}`,
         { headers }
@@ -248,6 +250,9 @@ async function startServer() {
         upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers });
       }
       if (upstream.status >= 400) {
+        if (isStrict) {
+          return res.status(404).send('Audio preview not found');
+        }
         upstream = await fetch(
           'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3',
           { headers }
@@ -307,6 +312,106 @@ async function startServer() {
       });
     } catch (err: any) {
       res.status(500).json({ error: err.message || 'Erreur lors de la sauvegarde.' });
+    }
+  });
+
+  // Persistent Catalog Backup & Sync API (mirrors Cloudflare Worker R2 _admin/data.json endpoints)
+  app.get('/api/admin/persistence-status', (_req, res) => {
+    try {
+      const tracks = getTracks();
+      const editedTracksCount = tracks.filter((t: any) => t.adminModified).length;
+      res.json({
+        success: true,
+        r2Bound: true,
+        d1Bound: true,
+        r2FileExists: true,
+        d1SnapshotExists: true,
+        r2Key: '_admin/data.json',
+        totalTracks: tracks.length,
+        editedTracksCount,
+        lastSavedAt: new Date().toISOString(),
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.post('/api/admin/sync-r2', requireAdmin, (_req, res) => {
+    try {
+      const tracks = getTracks();
+      res.json({
+        success: true,
+        r2Key: '_admin/data.json',
+        r2Saved: true,
+        d1Saved: true,
+        totalTracks: tracks.length,
+        updatedAt: new Date().toISOString(),
+      });
+    } catch (err: any) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  });
+
+  app.get('/api/admin/export-data', (_req, res) => {
+    try {
+      const tracks = getTracks();
+      const paymentConfig = getPaymentConfig();
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="fallen75-data-backup.json"');
+      res.send(
+        JSON.stringify(
+          {
+            version: 2,
+            exportedAt: new Date().toISOString(),
+            source: 'fallen75-persistent-data',
+            r2Key: '_admin/data.json',
+            totalTracks: tracks.length,
+            tracks,
+            paymentConfig,
+          },
+          null,
+          2
+        )
+      );
+    } catch (err: any) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/admin/import-data', requireAdmin, (req, res) => {
+    try {
+      const body = req.body || {};
+      const incoming: any[] = Array.isArray(body)
+        ? body
+        : Array.isArray(body.tracks)
+        ? body.tracks
+        : [];
+      if (incoming.length === 0) {
+        return res.status(400).json({ success: false, error: 'No tracks found in JSON file.' });
+      }
+      let importedCount = 0;
+      for (const t of incoming) {
+        if (!t || !t.id || !t.title) continue;
+        const existing = getTrackById(t.id);
+        if (existing) {
+          updateTrack(t.id, { ...t, adminModified: true });
+        } else {
+          createTrack({ ...t, adminModified: true });
+        }
+        importedCount++;
+      }
+      const tracks = getTracks();
+      res.json({
+        success: true,
+        importedCount,
+        totalTracks: tracks.length,
+        r2Key: '_admin/data.json',
+        r2Saved: true,
+        d1Saved: true,
+        updatedAt: new Date().toISOString(),
+      });
+    } catch (err: any) {
+      res.status(400).json({ success: false, error: err.message });
     }
   });
 

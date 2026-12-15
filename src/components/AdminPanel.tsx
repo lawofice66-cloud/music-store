@@ -51,8 +51,26 @@ import {
   apiUploadMedia,
   apiSavePaymentConfig,
   apiUpdateOrderStatus,
+  apiFetchTracks,
+  apiFetchPersistenceStatus,
+  apiSyncAllToR2,
+  apiImportDataJson,
+  PersistenceStatus,
 } from '../utils/api';
-import { CREEM_CONFIG, TRACK_CREEM_LINKS, getTrackCreemLink, getTrackStemButtons } from '../config/creem';
+import {
+  CREEM_CONFIG,
+  CATALOG_SECTIONS,
+  TRACK_CREEM_LINKS,
+  DEFAULT_HOW_TO_BUY_TEXT,
+  DEFAULT_CREEM_STORE_URL,
+  resolveCreemStoreUrl,
+  resolveTrackSection,
+  sanitizeCatalogSection,
+  StorefrontSectionId,
+  getTrackCreemLink,
+  getTrackStemButtons,
+  resolveTrackStemPreviewUrls,
+} from '../config/creem';
 
 interface AdminPanelProps {
   tracks: Track[];
@@ -102,6 +120,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   // Upload States for Cloudflare R2 / Permanent Server Storage
   const [isUploadingAudio, setIsUploadingAudio] = useState(false);
   const [audioUploadProgress, setAudioUploadProgress] = useState<number>(0);
+  const [isUploadingInstrAudio, setIsUploadingInstrAudio] = useState(false);
+  const [isUploadingAcapAudio, setIsUploadingAcapAudio] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [coverUploadProgress, setCoverUploadProgress] = useState<number>(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -125,20 +145,87 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     tags: ['Trap', 'Dark'],
     coverImage: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
     audioPreviewUrl: '',
+    instrumentalPreviewUrl: '',
+    acapellaPreviewUrl: '',
     audioPreset: 'drill_dark',
     downloadFileName: 'FALLEN75_Beat_Master_WAV.zip',
     featured: false,
   });
 
-  // Local copy of Payment Config for editing
+  // Local copy of Payment Config for editing (always sync when backend config arrives)
   const [editablePaymentConfig, setEditablePaymentConfig] = useState<PaymentConfig>(paymentConfig);
+  useEffect(() => {
+    setEditablePaymentConfig(paymentConfig);
+  }, [paymentConfig]);
+
+  // Persistent Cloudflare R2 (_admin/data.json) + D1 Backup Status
+  const [persistenceStatus, setPersistenceStatus] = useState<PersistenceStatus | null>(null);
+  const [isSyncingR2, setIsSyncingR2] = useState(false);
+  const [isImportingDataJson, setIsImportingDataJson] = useState(false);
+
+  const refreshPersistenceStatus = async () => {
+    const status = await apiFetchPersistenceStatus();
+    if (status) setPersistenceStatus(status);
+  };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      refreshPersistenceStatus();
+    }
+  }, [isAuthenticated, tracks.length]);
+
+  const handleSyncAllToR2 = async () => {
+    setIsSyncingR2(true);
+    try {
+      const res = await apiSyncAllToR2();
+      if (res.success) {
+        await refreshPersistenceStatus();
+        triggerSuccessMessage(
+          `✓ All ${res.totalTracks ?? tracks.length} tracks saved permanently to Cloudflare R2 (_admin/data.json) + D1!`
+        );
+      } else {
+        setUploadError(res.error || 'Error syncing to R2.');
+      }
+    } finally {
+      setIsSyncingR2(false);
+    }
+  };
+
+  const handleImportDataJsonFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setIsImportingDataJson(true);
+    setUploadError(null);
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const res = await apiImportDataJson(parsed);
+      if (res.success) {
+        const refreshed = await apiFetchTracks();
+        onUpdateTracks(refreshed);
+        await refreshPersistenceStatus();
+        triggerSuccessMessage(
+          `✓ Imported ${res.importedCount} tracks into persistent R2 (_admin/data.json) without deleting any live song!`
+        );
+      } else {
+        setUploadError(res.error || 'Invalid data.json file.');
+      }
+    } catch (err: any) {
+      setUploadError(err.message || 'Could not parse JSON file.');
+    } finally {
+      setIsImportingDataJson(false);
+    }
+  };
 
   // Orders Filter
   const [orderFilter, setOrderFilter] = useState<'all' | 'pending' | 'confirmed'>('all');
   const [orderSearch, setOrderSearch] = useState('');
 
   // Admin Tracks Filter & Search
-  const [adminTrackFilter, setAdminTrackFilter] = useState<'all' | 'unreleased' | 'released'>('all');
+  const [adminTrackFilter, setAdminTrackFilter] = useState<
+    'all' | 'unreleased' | 'released' | StorefrontSectionId
+  >('all');
   const [adminTrackSearch, setAdminTrackSearch] = useState('');
 
   // Authentication logic via secure backend API + client-side fallback
@@ -195,17 +282,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       tags: ['Studio Master'],
       coverImage: '',
       audioPreviewUrl: '',
+      instrumentalPreviewUrl: '',
+      acapellaPreviewUrl: '',
       audioPreset: 'drill_dark',
       downloadFileName: 'FALLEN75_NewTrack_Master.zip',
       creemUrl: '',
       creemInstrumentalUrl: '',
       creemAcapellaUrl: '',
       creemStemsMidiUrl: '',
+      catalogSection: undefined,
       featured: false,
     });
     setAudioStorageType(null);
     setUploadError(null);
     setIsUploadingAudio(false);
+    setIsUploadingInstrAudio(false);
+    setIsUploadingAcapAudio(false);
     setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
@@ -232,6 +324,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         ? latestTrack.category
         : 'anglais';
     const stemButtons = getTrackStemButtons(latestTrack);
+    const stemPreviews = resolveTrackStemPreviewUrls(latestTrack);
     const chansonStem = stemButtons.find((s) => s.type === 'chanson');
     const instrStem = stemButtons.find((s) => s.type === 'instrumental');
     const acapStem = stemButtons.find((s) => s.type === 'acapella');
@@ -247,6 +340,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       creemInstrumentalUrl: instrStem?.url || latestTrack.creemInstrumentalUrl || '',
       creemAcapellaUrl: acapStem?.url || latestTrack.creemAcapellaUrl || '',
       creemStemsMidiUrl: latestTrack.creemStemsMidiUrl || '',
+      catalogSection: sanitizeCatalogSection(latestTrack.catalogSection),
+      instrumentalPreviewUrl: stemPreviews.instrumental || '',
+      acapellaPreviewUrl: stemPreviews.acapella || '',
       mp3Price:
         latestTrack.mp3Price !== undefined
           ? Number(latestTrack.mp3Price)
@@ -264,6 +360,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     );
     setUploadError(null);
     setIsUploadingAudio(false);
+    setIsUploadingInstrAudio(false);
+    setIsUploadingAcapAudio(false);
     setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
@@ -304,6 +402,36 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
     triggerSuccessMessage(
       `✓ Saved! "${track.title}" → ${targetCase === 'unreleased' ? 'Unreleased ($15.00)' : 'Released ($2.00)'}`
+    );
+  };
+
+  // 1-Click Quick Change Storefront Section (persisted to R2 _admin/data.json + D1 + localStorage)
+  const handleQuickChangeSection = async (track: Track, rawSection: string) => {
+    const cleanSection = sanitizeCatalogSection(rawSection);
+    const updatedTrack: Track = {
+      ...track,
+      catalogSection: (cleanSection ?? '') as any,
+      adminModified: true,
+      priceVersion: 25,
+    };
+
+    const result = await apiSaveTrack(updatedTrack, true);
+    const mergedTrack: Track = {
+      ...(result.success && result.track ? result.track : updatedTrack),
+      catalogSection: cleanSection,
+    };
+    const updatedList = tracks.map((t) => (t.id === track.id ? mergedTrack : t));
+    onUpdateTracks(updatedList);
+    if (isEditingTrack && editingTrackId === track.id) {
+      setTrackForm((prev) => ({
+        ...prev,
+        catalogSection: cleanSection,
+      }));
+    }
+    const resolvedId = resolveTrackSection(mergedTrack);
+    const sectionMeta = CATALOG_SECTIONS.find((s) => s.id === resolvedId);
+    triggerSuccessMessage(
+      `✓ Saved! "${track.title}" → ${sectionMeta ? sectionMeta.title : resolvedId}${cleanSection ? '' : ' (Auto)'}`
     );
   };
 
@@ -367,6 +495,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           ? existingTrack.audioPreviewUrl
           : '';
 
+      const cleanInstrPreviewUrl =
+        trackForm.instrumentalPreviewUrl !== undefined &&
+        !trackForm.instrumentalPreviewUrl.startsWith('blob:')
+          ? trackForm.instrumentalPreviewUrl.trim()
+          : '';
+
+      const cleanAcapPreviewUrl =
+        trackForm.acapellaPreviewUrl !== undefined &&
+        !trackForm.acapellaPreviewUrl.startsWith('blob:')
+          ? trackForm.acapellaPreviewUrl.trim()
+          : '';
+
       const cleanChansonUrl = trackForm.creemUrl !== undefined ? trackForm.creemUrl.trim() : '';
       const cleanInstrumentalUrl =
         trackForm.creemInstrumentalUrl !== undefined ? trackForm.creemInstrumentalUrl.trim() : '';
@@ -383,6 +523,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               url: cleanChansonUrl,
               price: numPrice,
               status: targetStatus,
+              audioPreviewUrl: cleanFormAudio || undefined,
             }
           : null,
         cleanInstrumentalUrl.startsWith('https://')
@@ -392,6 +533,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               url: cleanInstrumentalUrl,
               price: CREEM_CONFIG.products.instrumentalWav.price,
               status: targetStatus,
+              audioPreviewUrl: cleanInstrPreviewUrl || undefined,
             }
           : null,
         cleanAcapellaUrl.startsWith('https://')
@@ -401,6 +543,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               url: cleanAcapellaUrl,
               price: CREEM_CONFIG.products.acapellaWav.price,
               status: targetStatus,
+              audioPreviewUrl: cleanAcapPreviewUrl || undefined,
             }
           : null,
       ].filter(Boolean) as Track['stems'];
@@ -416,6 +559,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         baseTags.push('Acapella');
       }
 
+      const cleanCatalogSection = sanitizeCatalogSection(trackForm.catalogSection);
+
       const trackToSave: Track = {
         ...(existingTrack || {}),
         id: editingTrackId || `track_${Date.now()}`,
@@ -423,6 +568,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         description: trackForm.description || 'HQ Studio Master • 320kbps',
         status: targetStatus,
         category: targetCategory,
+        catalogSection: (cleanCatalogSection ?? '') as any,
         price: numPrice,
         mp3Price: CREEM_CONFIG.products.releasedMp3.price,
         wavPrice: CREEM_CONFIG.products.unreleasedWav.price,
@@ -432,6 +578,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         tags: baseTags,
         coverImage: cleanFormCover,
         audioPreviewUrl: cleanFormAudio,
+        instrumentalPreviewUrl: cleanInstrPreviewUrl,
+        acapellaPreviewUrl: cleanAcapPreviewUrl,
         audioPreset: trackForm.audioPreset || 'drill_dark',
         downloadFileName:
           trackForm.downloadFileName || `${trackForm.title.trim().replace(/\s+/g, '_')}_Master.zip`,
@@ -449,7 +597,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       };
 
       const result = await apiSaveTrack(trackToSave, isEdit);
-      const finalTrack = result.track ? result.track : trackToSave;
+      const finalTrack: Track = {
+        ...(result.track ? result.track : trackToSave),
+        catalogSection: cleanCatalogSection,
+      };
 
       if (isEdit) {
         const updated = tracks.map((t) => (t.id === editingTrackId ? finalTrack : t));
@@ -597,12 +748,69 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   };
 
+  // Stem 30s MP3 Preview Upload helper (Instrumental or Acapella -> Cloudflare R2)
+  const handleStemAudioUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    stemType: 'instrumental' | 'acapella'
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError(null);
+    if (stemType === 'instrumental') setIsUploadingInstrAudio(true);
+    else setIsUploadingAcapAudio(true);
+
+    try {
+      const result = await apiUploadMedia(file);
+      if (result.success && result.url && !result.url.startsWith('blob:')) {
+        const field = stemType === 'instrumental' ? 'instrumentalPreviewUrl' : 'acapellaPreviewUrl';
+        setTrackForm((prev) => ({
+          ...prev,
+          [field]: result.url,
+        }));
+        if (editingTrackId) {
+          const existingTrack = tracks.find((t) => t.id === editingTrackId);
+          if (existingTrack) {
+            const updatedTrack: Track = {
+              ...existingTrack,
+              ...trackForm,
+              id: editingTrackId,
+              [field]: result.url,
+              adminModified: true,
+            };
+            const saveRes = await apiSaveTrack(updatedTrack, true);
+            const finalTrack = saveRes.track ? saveRes.track : updatedTrack;
+            onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
+          }
+        }
+        triggerSuccessMessage(
+          `✓ Saved! ${stemType === 'instrumental' ? 'Instrumental' : 'Acapella'} 30s MP3 uploaded to R2.`
+        );
+      } else {
+        setUploadError(result.error || 'Error uploading stem MP3 file.');
+      }
+    } catch (err: any) {
+      setUploadError(err.message || 'Error uploading stem MP3 file.');
+    } finally {
+      if (stemType === 'instrumental') setIsUploadingInstrAudio(false);
+      else setIsUploadingAcapAudio(false);
+    }
+  };
+
   // Payment Config Saving
   const handleSavePayments = async (e: React.FormEvent) => {
     e.preventDefault();
-    await apiSavePaymentConfig(editablePaymentConfig);
-    onUpdatePaymentConfig(editablePaymentConfig);
-    triggerSuccessMessage('✓ Settings saved permanently!');
+    const cleanedConfig: PaymentConfig = {
+      ...editablePaymentConfig,
+      howToBuyText:
+        editablePaymentConfig.howToBuyText && editablePaymentConfig.howToBuyText.trim()
+          ? editablePaymentConfig.howToBuyText.trim()
+          : DEFAULT_HOW_TO_BUY_TEXT,
+      creemStoreUrl: resolveCreemStoreUrl(editablePaymentConfig.creemStoreUrl),
+    };
+    await apiSavePaymentConfig(cleanedConfig);
+    setEditablePaymentConfig(cleanedConfig);
+    onUpdatePaymentConfig(cleanedConfig);
+    triggerSuccessMessage('✓ Settings saved permanently (PC, Mobile & Server)!');
   };
 
   // Order status actions
@@ -899,6 +1107,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </a>
                 <button
                   type="button"
+                  onClick={() => setCurrentTab('payments')}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2.5 text-xs font-bold text-amber-300 hover:bg-amber-500/25 transition-all cursor-pointer"
+                  title="Edit HOW TO BUY text & SEE FULL STORE ON CREEM link"
+                >
+                  <Edit2 className="h-3.5 w-3.5" />
+                  <span>Edit How To Buy &amp; Creem Store</span>
+                </button>
+                <button
+                  type="button"
                   id="add-new-track-btn"
                   onClick={handleOpenAddTrack}
                   className="flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-black text-black hover:bg-amber-400 active:scale-95 transition-all shadow-lg shadow-amber-500/20 cursor-pointer"
@@ -909,12 +1126,68 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </div>
 
+            {/* Deploy-Proof Persistent Cloud Backup Bar (Cloudflare R2 _admin/data.json + D1) */}
+            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <Database className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="text-xs leading-relaxed">
+                  <div className="font-bold text-emerald-300">
+                    Persistent Cloud Storage Active: Cloudflare R2 (<span className="font-mono">_admin/data.json</span>) + D1
+                  </div>
+                  <p className="text-[11px] text-neutral-300">
+                    Every Edition change (songs, covers, Creem links, prices, STEMS) is saved outside the code bundle and stays intact after every deploy.
+                    {persistenceStatus?.lastSavedAt
+                      ? ` Last R2 save: ${new Date(persistenceStatus.lastSavedAt).toLocaleString()} (${persistenceStatus.totalTracks} tracks).`
+                      : ''}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleSyncAllToR2}
+                  disabled={isSyncingR2}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 px-3 py-2 text-[11px] font-black text-black transition-all cursor-pointer"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>{isSyncingR2 ? 'Saving to R2...' : 'Save All to R2 Now'}</span>
+                </button>
+                <a
+                  href="/api/admin/export-data"
+                  download="fallen75-data-backup.json"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-2 text-[11px] font-bold text-emerald-200 transition-all"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download data.json</span>
+                </a>
+                <label className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-900 hover:border-amber-400/50 px-3 py-2 text-[11px] font-bold text-neutral-200 transition-all cursor-pointer">
+                  <Upload className="h-3.5 w-3.5 text-amber-400" />
+                  <span>{isImportingDataJson ? 'Importing...' : 'Import data.json'}</span>
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={handleImportDataJsonFile}
+                    disabled={isImportingDataJson}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
             {/* Track Modal Editor & Track List */}
             {(() => {
               const visibleAdminTracks = tracks.filter((track) => {
                 const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
                 if (adminTrackFilter === 'unreleased' && !isUnreleased) return false;
                 if (adminTrackFilter === 'released' && isUnreleased) return false;
+                if (
+                  adminTrackFilter === 'complete_with_stems' ||
+                  adminTrackFilter === 'songs' ||
+                  adminTrackFilter === 'with_acapella_instrumental' ||
+                  adminTrackFilter === 'released_2'
+                ) {
+                  if (resolveTrackSection(track) !== adminTrackFilter) return false;
+                }
                 if (adminTrackSearch.trim()) {
                   const q = adminTrackSearch.toLowerCase().trim();
                   return (
@@ -1034,6 +1307,48 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <option value="accapella">🎙️ Acapella</option>
                           </select>
                         </div>
+                      </div>
+
+                      {/* STOREFRONT SECTION (4 SECTIONS) */}
+                      <div className="rounded-2xl border border-amber-500/25 bg-[#0a0b12] p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                          <label className="block text-xs font-bold text-white">
+                            Storefront Section (4 Sections)
+                          </label>
+                          <span className="text-[11px] font-mono text-amber-300">
+                            Active:{' '}
+                            {CATALOG_SECTIONS.find(
+                              (s) => s.id === resolveTrackSection(trackForm)
+                            )?.title || 'SONGS'}
+                          </span>
+                        </div>
+                        <select
+                          value={sanitizeCatalogSection(trackForm.catalogSection) || ''}
+                          onChange={(e) =>
+                            setTrackForm({
+                              ...trackForm,
+                              catalogSection: sanitizeCatalogSection(e.target.value),
+                            })
+                          }
+                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3.5 py-2.5 text-sm font-bold text-white focus:border-amber-400 focus:outline-none cursor-pointer"
+                        >
+                          <option value="">
+                            Auto —{' '}
+                            {CATALOG_SECTIONS.find(
+                              (s) =>
+                                s.id ===
+                                resolveTrackSection({ ...trackForm, catalogSection: undefined })
+                            )?.title || 'SONGS'}
+                          </option>
+                          {CATALOG_SECTIONS.map((sec, idx) => (
+                            <option key={sec.id} value={sec.id}>
+                              {idx + 1}. {sec.title}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="text-[11px] text-neutral-400 mt-1.5">
+                          Auto puts tracks with STEMS in Section 1, Song-only in Section 2, Acapella/Instrumental in Section 3, and Released $2 in Section 4. Pick a section to move this song manually.
+                        </p>
                       </div>
 
                       {/* 3. STATUS (RELEASED / UNRELEASED) & 4. PRICE ($2 / $15 / $60 / $100) */}
@@ -1318,6 +1633,124 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             />
                           </div>
                         )}
+
+                        {/* 7B. INSTRUMENTAL 30s MP3 PREVIEW (R2 ONLY - SHOWS PREVIEW BUTTON ONLY IF SET) */}
+                        <div className="pt-3 mt-3 border-t border-neutral-800/80 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <label className="block text-xs font-bold text-amber-300">
+                              🎹 Instrumental 30s Preview MP3 (R2 URL)
+                            </label>
+                            <span className="text-[10px] font-mono text-neutral-400">
+                              Leave empty = Buy button only (no fake preview)
+                            </span>
+                          </div>
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              id="admin-instr-preview-input"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/...(instrumental).mp3"
+                              value={trackForm.instrumentalPreviewUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, instrumentalPreviewUrl: e.target.value })
+                              }
+                              className="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                            {trackForm.instrumentalPreviewUrl && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setTrackForm({ ...trackForm, instrumentalPreviewUrl: '' })
+                                }
+                                className="rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-2 text-[11px] font-bold text-red-300 hover:bg-red-500/20 cursor-pointer shrink-0"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
+                          {isUploadingInstrAudio ? (
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2 text-xs text-amber-300 flex items-center gap-2 font-bold">
+                              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                              Uploading Instrumental 30s MP3 to R2...
+                            </div>
+                          ) : (
+                            <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:border-amber-500/50 transition-all">
+                              <Upload className="h-3.5 w-3.5" />
+                              <span>Upload Instrumental 30s MP3 (R2)</span>
+                              <input
+                                type="file"
+                                accept="audio/mp3,audio/mpeg"
+                                onChange={(e) => handleStemAudioUpload(e, 'instrumental')}
+                                className="hidden"
+                              />
+                            </label>
+                          )}
+                          {trackForm.instrumentalPreviewUrl && (
+                            <audio
+                              controls
+                              src={trackForm.instrumentalPreviewUrl}
+                              className="w-full h-8 rounded-lg"
+                            />
+                          )}
+                        </div>
+
+                        {/* 7C. ACAPELLA 30s MP3 PREVIEW (R2 ONLY - SHOWS PREVIEW BUTTON ONLY IF SET) */}
+                        <div className="pt-3 mt-3 border-t border-neutral-800/80 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <label className="block text-xs font-bold text-amber-300">
+                              🎙️ Acapella 30s Preview MP3 (R2 URL)
+                            </label>
+                            <span className="text-[10px] font-mono text-neutral-400">
+                              Leave empty = Buy button only (no fake preview)
+                            </span>
+                          </div>
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              id="admin-acap-preview-input"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/...(acapella).mp3"
+                              value={trackForm.acapellaPreviewUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, acapellaPreviewUrl: e.target.value })
+                              }
+                              className="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                            {trackForm.acapellaPreviewUrl && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setTrackForm({ ...trackForm, acapellaPreviewUrl: '' })
+                                }
+                                className="rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-2 text-[11px] font-bold text-red-300 hover:bg-red-500/20 cursor-pointer shrink-0"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
+                          {isUploadingAcapAudio ? (
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2 text-xs text-amber-300 flex items-center gap-2 font-bold">
+                              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                              Uploading Acapella 30s MP3 to R2...
+                            </div>
+                          ) : (
+                            <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:border-amber-500/50 transition-all">
+                              <Upload className="h-3.5 w-3.5" />
+                              <span>Upload Acapella 30s MP3 (R2)</span>
+                              <input
+                                type="file"
+                                accept="audio/mp3,audio/mpeg"
+                                onChange={(e) => handleStemAudioUpload(e, 'acapella')}
+                                className="hidden"
+                              />
+                            </label>
+                          )}
+                          {trackForm.acapellaPreviewUrl && (
+                            <audio
+                              controls
+                              src={trackForm.acapellaPreviewUrl}
+                              className="w-full h-8 rounded-lg"
+                            />
+                          )}
+                        </div>
                       </div>
 
                       {/* SINGLE MAIN SAVE BUTTON */}
@@ -1394,6 +1827,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           Released ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased').length})
                         </span>
                       </button>
+
+                      {CATALOG_SECTIONS.map((sec, idx) => {
+                        const secCount = tracks.filter((t) => resolveTrackSection(t) === sec.id).length;
+                        const active = adminTrackFilter === sec.id;
+                        return (
+                          <button
+                            key={sec.id}
+                            type="button"
+                            onClick={() => setAdminTrackFilter(sec.id)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                              active
+                                ? 'bg-amber-400 text-black shadow-md'
+                                : 'bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-amber-500/40'
+                            }`}
+                          >
+                            S{idx + 1}: {sec.title} ({secCount})
+                          </button>
+                        );
+                      })}
                     </div>
 
                     <div className="w-full sm:w-72">
@@ -1459,6 +1911,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                 <p className="text-xs text-neutral-400 mt-1 truncate">
                                   Category: {track.category || 'english'}
                                 </p>
+                                <div className="mt-1.5 flex items-center gap-1.5">
+                                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 shrink-0">
+                                    Section:
+                                  </span>
+                                  <select
+                                    aria-label={`Section for ${track.title}`}
+                                    value={sanitizeCatalogSection(track.catalogSection) || ''}
+                                    onChange={(e) => handleQuickChangeSection(track, e.target.value)}
+                                    className="min-w-0 flex-1 rounded-lg border border-neutral-700 bg-neutral-900/90 px-2 py-1 text-[11px] font-bold text-amber-200 focus:border-amber-400 focus:outline-none cursor-pointer"
+                                  >
+                                    <option value="">
+                                      Auto ({CATALOG_SECTIONS.find((s) => s.id === resolveTrackSection({ ...track, catalogSection: undefined }))?.title})
+                                    </option>
+                                    {CATALOG_SECTIONS.map((sec, idx) => (
+                                      <option key={sec.id} value={sec.id}>
+                                        {idx + 1}. {sec.title}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
                                 <div className="flex flex-wrap gap-1 mt-1.5">
                                   {(() => {
                                     const activeStems = getTrackStemButtons(track);
@@ -1568,6 +2040,75 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <Save className="h-4 w-4" />
                 <span>Save Settings</span>
               </button>
+            </div>
+
+            {/* STOREFRONT HOW TO BUY TEXT & SEE FULL STORE ON CREEM BUTTON */}
+            <div className="rounded-2xl border border-amber-500/40 bg-[#0f111a] p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2 text-sm font-black text-amber-400 uppercase tracking-wider">
+                  <Sparkles className="h-5 w-5" />
+                  <span>Top of Page: &quot;HOW TO BUY&quot; &amp; &quot;SEE FULL STORE ON CREEM&quot;</span>
+                </div>
+                <span className="rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold px-2 py-0.5 border border-emerald-500/30">
+                  Saved to Server (PC &amp; Mobile)
+                </span>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <label className="block text-xs font-bold text-white">
+                      1. &quot;HOW TO BUY&quot; Text (shown at top of catalog above songs)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditablePaymentConfig({
+                          ...editablePaymentConfig,
+                          howToBuyText: DEFAULT_HOW_TO_BUY_TEXT,
+                        })
+                      }
+                      className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 underline cursor-pointer"
+                    >
+                      Reset default text
+                    </button>
+                  </div>
+                  <textarea
+                    id="admin-how-to-buy-textarea"
+                    rows={5}
+                    value={editablePaymentConfig.howToBuyText ?? DEFAULT_HOW_TO_BUY_TEXT}
+                    onChange={(e) =>
+                      setEditablePaymentConfig({
+                        ...editablePaymentConfig,
+                        howToBuyText: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-xl border border-neutral-700 bg-black/60 px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono leading-relaxed focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-white mb-1.5">
+                    2. &quot;SEE FULL STORE ON CREEM - VOIR TOUTE LA BOUTIQUE&quot; Button URL (Your full Creem Storefront / Vitrine)
+                  </label>
+                  <input
+                    id="admin-creem-store-url-input"
+                    type="url"
+                    placeholder="https://creem.io/stores/fallen75"
+                    value={editablePaymentConfig.creemStoreUrl ?? DEFAULT_CREEM_STORE_URL}
+                    onChange={(e) =>
+                      setEditablePaymentConfig({
+                        ...editablePaymentConfig,
+                        creemStoreUrl: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-xl border border-amber-500/40 bg-black/60 px-3.5 py-2.5 text-xs sm:text-sm text-emerald-300 font-mono focus:border-amber-400 focus:outline-none"
+                  />
+                  <p className="mt-1 text-[11px] text-neutral-400">
+                    Paste your full Creem Storefront (Vitrine) link here, then click <strong className="text-amber-300">Save Settings</strong>. Opens in a new tab.
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Active Creem Payment Links */}
