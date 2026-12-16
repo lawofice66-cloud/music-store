@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bgDark" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1d2233" />
+      <stop offset="55%" stop-color="#0d0f17" />
+      <stop offset="100%" stop-color="#06070b" />
+    </radialGradient>
+    <linearGradient id="amberAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <linearGradient id="emeraldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#bgDark)" />
+
+  <!-- Subtle Studio Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="150" x2="600" y2="150" />
+    <line x1="0" y1="300" x2="600" y2="300" />
+    <line x1="0" y1="450" x2="600" y2="450" />
+    <line x1="150" y1="0" x2="150" y2="600" />
+    <line x1="300" y1="0" x2="300" y2="600" />
+    <line x1="450" y1="0" x2="450" y2="600" />
+  </g>
+
+  <!-- Concentric Vinyl / Sound Rings -->
+  <circle cx="300" cy="300" r="210" fill="none" stroke="#f59e0b" stroke-opacity="0.14" stroke-width="2" />
+  <circle cx="300" cy="300" r="165" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5" stroke-dasharray="8 8" />
+  <circle cx="300" cy="300" r="120" fill="none" stroke="#10b981" stroke-opacity="0.2" stroke-width="2" />
+
+  <!-- Audio Waveform Bars -->
+  <g fill="url(#amberAccent)" fill-opacity="0.22">
+    <rect x="132" y="275" width="10" height="50" rx="5" />
+    <rect x="154" y="255" width="10" height="90" rx="5" />
+    <rect x="176" y="235" width="10" height="130" rx="5" />
+    <rect x="198" y="265" width="10" height="70" rx="5" />
+    <rect x="392" y="265" width="10" height="70" rx="5" />
+    <rect x="414" y="235" width="10" height="130" rx="5" />
+    <rect x="436" y="255" width="10" height="90" rx="5" />
+    <rect x="458" y="275" width="10" height="50" rx="5" />
+  </g>
+
+  <!-- Outer Frame -->
+  <rect x="28" y="28" width="544" height="544" rx="20" fill="none" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Top Brand -->
+  <text x="300" y="132" text-anchor="middle" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="8">
+    FALLEN75
+  </text>
+
+  <!-- Main Heading -->
+  <text x="300" y="315" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="900" letter-spacing="2">
+    10-ITEM PACK
+  </text>
+
+  <!-- Divider -->
+  <rect x="210" y="348" width="180" height="4" rx="2" fill="url(#emeraldAccent)" />
+
+  <!-- Subtitle -->
+  <text x="300" y="394" text-anchor="middle" fill="#a7f3d0" font-family="monospace, sans-serif" font-size="20" font-weight="700" letter-spacing="3">
+    UNRELEASED • WAV 24-BIT
+  </text>
+
+  <!-- Bottom Price Tag -->
+  <text x="300" y="476" text-anchor="middle" fill="#9ca3af" font-family="monospace, sans-serif" font-size="16" font-weight="600" letter-spacing="4">
+    INSTANT CREEM DELIVERY
+  </text>
+</svg>
