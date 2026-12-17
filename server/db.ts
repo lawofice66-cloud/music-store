@@ -77,7 +77,11 @@ function loadDatabase(): DatabaseSchema {
             changed = true;
           }
           const isUnrel = t.status === 'unreleased';
-          const expectedPrice = isUnrel ? CREEM_CONFIG.products.unreleasedWav.price : CREEM_CONFIG.products.releasedMp3.price;
+          const expectedPrice = t.onlyInstrumental
+            ? CREEM_CONFIG.products.instrumentalWav.price
+            : isUnrel
+            ? CREEM_CONFIG.products.unreleasedWav.price
+            : CREEM_CONFIG.products.releasedMp3.price;
           if (!(t as any).adminModified) {
             if (t.price !== expectedPrice || t.mp3Price !== CREEM_CONFIG.products.releasedMp3.price || t.wavPrice !== CREEM_CONFIG.products.unreleasedWav.price) {
               t.price = expectedPrice;

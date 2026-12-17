@@ -1,8 +1,45 @@
 import { Track } from '../types';
 
-// Full official unified catalog for FALLEN 75 FRANCE (1 card = 1 song, all Creem links synced with live Edition)
-// Released MP3: $2.00 | Unreleased WAV: $15.00 | Instrumental: $30.00 | Acapella: $5.00 | Stems + MIDI Pack: $50.00
 export const GLOBAL_TRACKS_CATALOG: Track[] = [
+  {
+    "id": "track_instrumental_standalone",
+    "title": "Instrumental",
+    "description": "HQ Studio Instrumental Master • WAV",
+    "status": "unreleased",
+    "category": "instrumentale",
+    "type": "instrumental",
+    "onlyInstrumental": true,
+    "price": 30,
+    "mp3Price": 2,
+    "wavPrice": 30,
+    "currency": "$",
+    "bpm": 120,
+    "key": "Am",
+    "tags": [
+      "Instrumental",
+      "Studio Master"
+    ],
+    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/instrumental%20(2).jpg",
+    "audioPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/instrumental.mp3",
+    "acapellaPreviewUrl": "",
+    "releasedPreviewUrl": "",
+    "audioPreset": "drill_dark",
+    "downloadFileName": "instrumental.wav",
+    "fileSize": "45 MB",
+    "featured": false,
+    "likes": 42,
+    "plays": 750,
+    "creemUrl": "",
+    "creemInstrumentalUrl": "",
+    "creemAcapellaUrl": "",
+    "creemStemsMidiUrl": "",
+    "creemLabel": "Instrumental • WAV License",
+    "stems": [],
+    "stemTrackIds": [
+      "track_instrumental_standalone"
+    ]
+  },
   {
     "id": "track-1796733993372",
     "title": "On guette l'horizon",
@@ -23,7 +60,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796733944756_image_20261208_134049.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20gu%C3%A8tte%20l'horizon.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "On_guette_l'horizon_Master.zip",
     "fileSize": "45 MB",
@@ -46,7 +83,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track-1796733993372",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1796733965978_On_gu_tte_l_horizon.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20gu%C3%A8tte%20l'horizon.mp3"
       },
       {
         "type": "instrumental",
@@ -64,7 +101,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "status": "unreleased",
         "trackId": "track-1796733993372"
       }
-    ]
+    ],
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "track_1797104153881",
@@ -85,7 +125,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104055630_when_you_re_in_my_arms.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "when you're in my arms.mp3",
     "fileSize": "45 MB",
@@ -108,7 +148,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_1797104153881",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104132004_when_you_re_in_my_arms.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms.mp3"
       },
       {
         "type": "instrumental",
@@ -116,7 +156,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5vJGWv4MSBRJLLKt2WaMal",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track_1797104153881"
+        "trackId": "track_1797104153881",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -124,9 +165,13 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_jnig85zmdYhw5QQ2mA0Qp",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_1797104153881"
+        "trackId": "track_1797104153881",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
       }
-    ]
+    ],
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
   },
   {
     "id": "track_1797104358498",
@@ -147,7 +192,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797104272890_Under_the_same_stars.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Under the same stars.mp3",
     "fileSize": "45 MB",
@@ -170,7 +215,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_1797104358498",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797104335978_Under_the_same_stars.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars.mp3"
       },
       {
         "type": "instrumental",
@@ -178,7 +223,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1OdnOEbkpIzZCwGtrwebEL",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track_1797104358498"
+        "trackId": "track_1797104358498",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -186,9 +232,13 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1w4oKFuh7K30zkGr5LH4dm",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_1797104358498"
+        "trackId": "track_1797104358498",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(Acapella).mp3"
       }
-    ]
+    ],
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(Acapella).mp3"
   },
   {
     "id": "track_1797105487063",
@@ -209,7 +259,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797105478596_Istill_feel_you.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "I still feel you.mp3",
     "fileSize": "45 MB",
@@ -232,7 +282,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_1797105487063",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797105448894_I_still_feel_you.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you.mp3"
       },
       {
         "type": "instrumental",
@@ -240,7 +290,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_46AMiUrvFAXSfja6ZCtk0m",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track_1797105487063"
+        "trackId": "track_1797105487063",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -248,9 +299,13 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1qwqusX998OOKDi7uINqcd",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_1797105487063"
+        "trackId": "track_1797105487063",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(Acapella).mp3"
       }
-    ]
+    ],
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(Acapella).mp3"
   },
   {
     "id": "track_1797159598343",
@@ -271,7 +326,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797159566356_Forever_stars_tonight.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Forever starts tonight.mp3",
     "fileSize": "45 MB",
@@ -294,7 +349,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_1797159598343",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797159589221_Forever_starts_tonight.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight.mp3"
       },
       {
         "type": "instrumental",
@@ -302,7 +357,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2OXQDpN6OFp58IYLHjmdYM",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track_1797159598343"
+        "trackId": "track_1797159598343",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -310,9 +366,13 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2S4G7IJ6iBVlYl6DdU4hGU",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_1797159598343"
+        "trackId": "track_1797159598343",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(Acapella).mp3"
       }
-    ]
+    ],
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(Acapella).mp3"
   },
   {
     "id": "df7515ab-d64d-414e-83ce-658b22a0090e",
@@ -356,7 +416,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "df7515ab-d64d-414e-83ce-658b22a0090e"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "df24ad30-1771-47d9-b5c9-30cb0b35ec23",
@@ -403,7 +464,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_KzS5bHlbKgAznKm9RFuFZ",
         "price": 30,
         "status": "unreleased",
-        "trackId": "df24ad30-1771-47d9-b5c9-30cb0b35ec23"
+        "trackId": "df24ad30-1771-47d9-b5c9-30cb0b35ec23",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -411,7 +473,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_a4WVcokJnP8pGGGJbTI2X",
         "price": 5,
         "status": "unreleased",
-        "trackId": "df24ad30-1771-47d9-b5c9-30cb0b35ec23"
+        "trackId": "df24ad30-1771-47d9-b5c9-30cb0b35ec23",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -419,7 +482,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_KzS5bHlbKgAznKm9RFuFZ",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_a4WVcokJnP8pGGGJbTI2X",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_CHxExjHJ0gnbTehzins58"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_CHxExjHJ0gnbTehzins58",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(Acapella).mp3"
   },
   {
     "id": "track_b380ac19",
@@ -442,7 +508,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_174153.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/where%20the%20dust%20meet%20the%20sky.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/where%20the%20dust%20meet%20the%20sky.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "where the dust meet the sky.wav",
     "fileSize": "35 MB",
@@ -460,7 +526,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_b380ac19",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/where%20the%20dust%20meet%20the%20sky.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/where%20the%20dust%20meet%20the%20sky.mp3"
       },
       {
         "type": "instrumental",
@@ -485,7 +551,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_b380ac19"
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "db75ac05-ef0e-4e54-be5e-32944393da51",
@@ -532,7 +600,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5zTeh4JzM8KY6JKFgyqRJo",
         "price": 30,
         "status": "unreleased",
-        "trackId": "db75ac05-ef0e-4e54-be5e-32944393da51"
+        "trackId": "db75ac05-ef0e-4e54-be5e-32944393da51",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -540,7 +609,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5eT0Ul6JjPvic5fluywIcq",
         "price": 5,
         "status": "unreleased",
-        "trackId": "db75ac05-ef0e-4e54-be5e-32944393da51"
+        "trackId": "db75ac05-ef0e-4e54-be5e-32944393da51",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -548,7 +618,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_5zTeh4JzM8KY6JKFgyqRJo",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5eT0Ul6JjPvic5fluywIcq",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2OB6dfiFFi2NnLgk25rOdi"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2OB6dfiFFi2NnLgk25rOdi",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(Acapella).mp3"
   },
   {
     "id": "07573d49-5f46-4712-92b8-c843bdaec886",
@@ -595,7 +668,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_dzzmP3I8vJlVzqLOmW449",
         "price": 30,
         "status": "unreleased",
-        "trackId": "07573d49-5f46-4712-92b8-c843bdaec886"
+        "trackId": "07573d49-5f46-4712-92b8-c843bdaec886",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -603,7 +677,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_6dzNXSM5wb2vtOfVdoNHKM",
         "price": 5,
         "status": "unreleased",
-        "trackId": "07573d49-5f46-4712-92b8-c843bdaec886"
+        "trackId": "07573d49-5f46-4712-92b8-c843bdaec886",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -611,7 +686,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_dzzmP3I8vJlVzqLOmW449",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6dzNXSM5wb2vtOfVdoNHKM",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1gz52NKuU6Tg6P6yemkwJ9"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1gz52NKuU6Tg6P6yemkwJ9",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(Acapella).mp3"
   },
   {
     "id": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
@@ -635,7 +713,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_154708.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "Tonight we run ( instrumental).wav",
     "fileSize": "45 MB",
@@ -652,8 +730,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/product/prod_4r9lmFCXE0ZUKqTTXPicfV",
         "price": 15,
         "status": "unreleased",
-        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
+        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19"
       },
       {
         "type": "instrumental",
@@ -677,7 +754,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19"
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "2397cfc4-170a-418c-84e2-6e706b781138",
@@ -721,7 +800,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "2397cfc4-170a-418c-84e2-6e706b781138"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_the_world_is_still_awake",
@@ -745,7 +825,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_172153.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "The world is still awake.wav",
     "fileSize": "45 MB",
@@ -763,8 +843,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7UPvFSeDS45rXAhDtHfBJt",
         "price": 15,
         "status": "unreleased",
-        "trackId": "track_the_world_is_still_awake",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3"
+        "trackId": "track_the_world_is_still_awake"
       },
       {
         "type": "instrumental",
@@ -791,7 +870,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_the_world_is_still_awake"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3"
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "190a3728-2e21-473e-97cc-8e3f03d86045",
@@ -838,7 +918,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_353ejxlOm7BHFuAEHQzoUa",
         "price": 30,
         "status": "unreleased",
-        "trackId": "190a3728-2e21-473e-97cc-8e3f03d86045"
+        "trackId": "190a3728-2e21-473e-97cc-8e3f03d86045",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -846,7 +927,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5EeJjqHdAcsLrEPPN8Dh5B",
         "price": 5,
         "status": "unreleased",
-        "trackId": "190a3728-2e21-473e-97cc-8e3f03d86045"
+        "trackId": "190a3728-2e21-473e-97cc-8e3f03d86045",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -854,7 +936,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_353ejxlOm7BHFuAEHQzoUa",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5EeJjqHdAcsLrEPPN8Dh5B",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5WjvyM198jkZg4R5BzkVZP"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5WjvyM198jkZg4R5BzkVZP",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(Acapella).mp3"
   },
   {
     "id": "4cb8afc8-349b-4d6f-b391-2d01c13d7442",
@@ -887,7 +972,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "stemTrackIds": [
       "4cb8afc8-349b-4d6f-b391-2d01c13d7442"
     ],
-    "creemLabel": "MP3 License"
+    "creemLabel": "MP3 License",
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sous%20les%20toits.mp3"
   },
   {
     "id": "ce2b2c0f-9705-4ca9-b820-363affe400d2",
@@ -931,7 +1017,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "ce2b2c0f-9705-4ca9-b820-363affe400d2"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "74bd8109-21db-407e-b189-6aa20c918b26",
@@ -978,7 +1065,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2oqD60WuyOxgjaKlMxrRCM",
         "price": 30,
         "status": "unreleased",
-        "trackId": "74bd8109-21db-407e-b189-6aa20c918b26"
+        "trackId": "74bd8109-21db-407e-b189-6aa20c918b26",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -986,7 +1074,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1J5pgN6i9YJ1gz8tbg0zqn",
         "price": 5,
         "status": "unreleased",
-        "trackId": "74bd8109-21db-407e-b189-6aa20c918b26"
+        "trackId": "74bd8109-21db-407e-b189-6aa20c918b26",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -994,7 +1083,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_2oqD60WuyOxgjaKlMxrRCM",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_1J5pgN6i9YJ1gz8tbg0zqn",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_6c3wpvza3yVavQMBB2idta"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_6c3wpvza3yVavQMBB2idta",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(Acapella).mp3"
   },
   {
     "id": "63d716f4-15bc-4099-93bc-feef61c1d609",
@@ -1041,7 +1133,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_13dgSRj05OYCKcVbUnwBag",
         "price": 30,
         "status": "unreleased",
-        "trackId": "63d716f4-15bc-4099-93bc-feef61c1d609"
+        "trackId": "63d716f4-15bc-4099-93bc-feef61c1d609",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -1049,7 +1142,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2mDMTlwxMFHb8CLo54t3vg",
         "price": 5,
         "status": "unreleased",
-        "trackId": "63d716f4-15bc-4099-93bc-feef61c1d609"
+        "trackId": "63d716f4-15bc-4099-93bc-feef61c1d609",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -1057,7 +1151,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_13dgSRj05OYCKcVbUnwBag",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2mDMTlwxMFHb8CLo54t3vg",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_3dxlguroyHxKMSiqg8eXS5"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_3dxlguroyHxKMSiqg8eXS5",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(Acapella).mp3"
   },
   {
     "id": "22a9382f-0dc2-4452-ba2a-bd46361fec4d",
@@ -1104,7 +1201,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_3ZFjM25N5ji7mLzgfDeEUc",
         "price": 30,
         "status": "unreleased",
-        "trackId": "22a9382f-0dc2-4452-ba2a-bd46361fec4d"
+        "trackId": "22a9382f-0dc2-4452-ba2a-bd46361fec4d",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -1112,7 +1210,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_6INqcgcy8wg02b06v1nL5f",
         "price": 5,
         "status": "unreleased",
-        "trackId": "22a9382f-0dc2-4452-ba2a-bd46361fec4d"
+        "trackId": "22a9382f-0dc2-4452-ba2a-bd46361fec4d",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -1120,7 +1219,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_3ZFjM25N5ji7mLzgfDeEUc",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6INqcgcy8wg02b06v1nL5f",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5ih0ZMkGe1tCjDO5dn1U4T"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5ih0ZMkGe1tCjDO5dn1U4T",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning%20(Acapella).mp3"
   },
   {
     "id": "9bed8490-019c-4667-bf32-be347f37b050",
@@ -1167,7 +1269,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1xlJmJSBvoHHSUNEZwEknm",
         "price": 30,
         "status": "unreleased",
-        "trackId": "9bed8490-019c-4667-bf32-be347f37b050"
+        "trackId": "9bed8490-019c-4667-bf32-be347f37b050",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -1175,7 +1278,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2yRVbZgwRNEQCjelPmhxLO",
         "price": 5,
         "status": "unreleased",
-        "trackId": "9bed8490-019c-4667-bf32-be347f37b050"
+        "trackId": "9bed8490-019c-4667-bf32-be347f37b050",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(Acapella.mp3"
       }
     ],
     "stemTrackIds": [
@@ -1183,7 +1287,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1xlJmJSBvoHHSUNEZwEknm",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2yRVbZgwRNEQCjelPmhxLO",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1W7nDnIQjYyx2ef4Iq0mhV"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1W7nDnIQjYyx2ef4Iq0mhV",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(Acapella.mp3"
   },
   {
     "id": "4ee02e82-8314-436e-bc26-638c1fa354b0",
@@ -1227,7 +1334,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "4ee02e82-8314-436e-bc26-638c1fa354b0"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "f983c458-b111-4143-bc59-dfbe45afb086",
@@ -1274,7 +1382,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7dceriR6o95Bfg8NyTW39A",
         "price": 30,
         "status": "unreleased",
-        "trackId": "f983c458-b111-4143-bc59-dfbe45afb086"
+        "trackId": "f983c458-b111-4143-bc59-dfbe45afb086",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -1282,7 +1391,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_4XhqOrqoaM27VIm7LZs9NI",
         "price": 5,
         "status": "unreleased",
-        "trackId": "f983c458-b111-4143-bc59-dfbe45afb086"
+        "trackId": "f983c458-b111-4143-bc59-dfbe45afb086",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -1290,7 +1400,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7dceriR6o95Bfg8NyTW39A",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_4XhqOrqoaM27VIm7LZs9NI",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2eKnooPXWMuYiCrbpMvNrc"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2eKnooPXWMuYiCrbpMvNrc",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(Acapella).mp3"
   },
   {
     "id": "track_no_sleep_tonight",
@@ -1314,7 +1427,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_151808.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "No sleep tonight.wav",
     "fileSize": "45 MB",
@@ -1332,8 +1445,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_3LzXbD08HUgyiJEIXR5QLT",
         "price": 15,
         "status": "unreleased",
-        "trackId": "track_no_sleep_tonight",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3"
+        "trackId": "track_no_sleep_tonight"
       },
       {
         "type": "instrumental",
@@ -1360,7 +1472,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_no_sleep_tonight"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3"
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "1eb4a5ec-97a6-404d-9c99-30a70400a137",
@@ -1404,7 +1517,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "1eb4a5ec-97a6-404d-9c99-30a70400a137"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "63ecc66f-a2f2-490e-921a-5bd4349694e1",
@@ -1448,7 +1562,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "63ecc66f-a2f2-490e-921a-5bd4349694e1"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "31e7e8a0-598b-46a0-b457-56022b4348f7",
@@ -1492,7 +1607,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "31e7e8a0-598b-46a0-b457-56022b4348f7"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_lost_in_the_lights",
@@ -1516,7 +1632,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_183155.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "Lost in the lights.wav",
     "fileSize": "45 MB",
@@ -1534,8 +1650,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_4Qa6g1VKKAhnLicBA2XGCe",
         "price": 15,
         "status": "unreleased",
-        "trackId": "track_lost_in_the_lights",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3"
+        "trackId": "track_lost_in_the_lights"
       },
       {
         "type": "instrumental",
@@ -1562,7 +1677,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_lost_in_the_lights"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3"
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "af6af599-12d6-4d3f-841a-95debf93543a",
@@ -1606,7 +1722,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "af6af599-12d6-4d3f-841a-95debf93543a"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "39e877c4-3582-4526-8919-2917fc94863a",
@@ -1650,7 +1767,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "39e877c4-3582-4526-8919-2917fc94863a"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "f2766e77-b261-42b0-a41a-b2d401f39c43",
@@ -1717,7 +1835,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "504435fe-d9d6-41fb-9b26-8faee058ca65"
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "999fb67c-c1a3-4638-a1f3-12027c786fb8",
@@ -1761,7 +1881,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "999fb67c-c1a3-4638-a1f3-12027c786fb8"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "db207c7c-f572-4665-9cf7-45f727f7c1ac",
@@ -1828,7 +1949,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "89c488a0-877e-4bb7-afbc-302606aca791"
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "29eac18c-5d4e-4178-a041-174eadd823b5",
@@ -1872,7 +1995,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "29eac18c-5d4e-4178-a041-174eadd823b5"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e",
@@ -1939,7 +2063,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "41679036-ed3d-4646-94ff-51345e4f6077"
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "91713d9a-7be9-4795-80a6-958c78fc1e76",
@@ -1983,7 +2109,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "91713d9a-7be9-4795-80a6-958c78fc1e76"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "d6be028a-4189-4992-a472-b2dc9b44da73",
@@ -2040,7 +2167,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "d6be028a-4189-4992-a472-b2dc9b44da73",
       "50e08d92-7d1a-420a-be61-e4be1df311a0"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "4901539b-783d-46bf-8612-527d910d1e15",
@@ -2107,7 +2235,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "7a65b10c-8533-4b5d-8cc9-0be073372c5d"
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "31d0ec9e-4a94-438e-9690-228941852d5a",
@@ -2171,7 +2301,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "31d0ec9e-4a94-438e-9690-228941852d5a"
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
-    "creemAcapellaUrl": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l"
+    "creemAcapellaUrl": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "712a6bcb-a70f-447a-8540-032bba905db8",
@@ -2218,7 +2351,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_T5ZIjqtwb3cJiOSSu5PUS",
         "price": 30,
         "status": "unreleased",
-        "trackId": "712a6bcb-a70f-447a-8540-032bba905db8"
+        "trackId": "712a6bcb-a70f-447a-8540-032bba905db8",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2226,7 +2360,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1QyyuSnDJMcdRQu7qJTMol",
         "price": 5,
         "status": "unreleased",
-        "trackId": "712a6bcb-a70f-447a-8540-032bba905db8"
+        "trackId": "712a6bcb-a70f-447a-8540-032bba905db8",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2234,7 +2369,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_T5ZIjqtwb3cJiOSSu5PUS",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_1QyyuSnDJMcdRQu7qJTMol",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_20MqIo6O7PwoHzEeGBBKmi"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_20MqIo6O7PwoHzEeGBBKmi",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(Acapella).mp3"
   },
   {
     "id": "d8671a4f-0327-48fd-a9ff-c826f6fa2982",
@@ -2258,7 +2396,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797025152291_chasing_the_horizon.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797025198769_Chasing_the_horizon.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Chasing the horizon.wav",
     "fileSize": "45 MB",
@@ -2276,7 +2414,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "d8671a4f-0327-48fd-a9ff-c826f6fa2982",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/1797025198769_Chasing_the_horizon.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon.mp3"
       },
       {
         "type": "instrumental",
@@ -2301,7 +2439,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "9d89e0b8-14fb-406a-af5c-5966424ad62a"
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "ef230398-bbd9-4209-836a-5051301ae45a",
@@ -2368,7 +2508,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "312b2107-e033-42b8-908d-08e288b799f4"
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "497d5519-d482-4bf7-883b-f0b4ea3cc244",
@@ -2435,7 +2577,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "a137d502-b344-4af1-8c57-7619b2d95d89"
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx",
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3",
+    "releasedPreviewUrl": "",
+    "acapellaPreviewUrl": ""
   },
   {
     "id": "b854b816-3784-436b-bb88-4b2aff4e656b",
@@ -2482,7 +2626,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1ZOj8ImeHnyfpMe35Az8ZF",
         "price": 30,
         "status": "unreleased",
-        "trackId": "b854b816-3784-436b-bb88-4b2aff4e656b"
+        "trackId": "b854b816-3784-436b-bb88-4b2aff4e656b",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2490,7 +2635,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_3g24RTMjRHrGHOKu98yDEx",
         "price": 5,
         "status": "unreleased",
-        "trackId": "b854b816-3784-436b-bb88-4b2aff4e656b"
+        "trackId": "b854b816-3784-436b-bb88-4b2aff4e656b",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2498,7 +2644,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1ZOj8ImeHnyfpMe35Az8ZF",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_3g24RTMjRHrGHOKu98yDEx",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_dn2WbtFdlZIRYfl6s8cSw"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_dn2WbtFdlZIRYfl6s8cSw",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(Acapella).mp3"
   },
   {
     "id": "4c2ff5c1-0fce-4680-a062-c202224b3967",
@@ -2545,7 +2694,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7O0Ne8AZhFKlT7lOwOHssl",
         "price": 30,
         "status": "unreleased",
-        "trackId": "4c2ff5c1-0fce-4680-a062-c202224b3967"
+        "trackId": "4c2ff5c1-0fce-4680-a062-c202224b3967",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2553,7 +2703,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_648cSCWyj5PEjFNk5jvGfR",
         "price": 5,
         "status": "unreleased",
-        "trackId": "4c2ff5c1-0fce-4680-a062-c202224b3967"
+        "trackId": "4c2ff5c1-0fce-4680-a062-c202224b3967",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2561,7 +2712,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7O0Ne8AZhFKlT7lOwOHssl",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_648cSCWyj5PEjFNk5jvGfR",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5cbuGF30qfZaBqkhOlCess"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5cbuGF30qfZaBqkhOlCess",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(Acapella).mp3"
   },
   {
     "id": "f1cc0d4b-1852-41af-961a-8159c4f36fb8",
@@ -2608,7 +2762,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5q9sID57eief0BJ4wMFA3N",
         "price": 30,
         "status": "unreleased",
-        "trackId": "f1cc0d4b-1852-41af-961a-8159c4f36fb8"
+        "trackId": "f1cc0d4b-1852-41af-961a-8159c4f36fb8",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2616,7 +2771,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7RHhC8t8w5Ie1TT6sBKZ8W",
         "price": 5,
         "status": "unreleased",
-        "trackId": "f1cc0d4b-1852-41af-961a-8159c4f36fb8"
+        "trackId": "f1cc0d4b-1852-41af-961a-8159c4f36fb8",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2624,7 +2780,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_5q9sID57eief0BJ4wMFA3N",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_7RHhC8t8w5Ie1TT6sBKZ8W",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5UC4qgqK0S3dOcOEpn7urq"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5UC4qgqK0S3dOcOEpn7urq",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(Acapella).mp3"
   },
   {
     "id": "track_5c7463ab",
@@ -2667,7 +2826,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "track_5c7463ab"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3"
   },
   {
     "id": "track_e8cec7af",
@@ -2698,7 +2858,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "stems": [],
     "stemTrackIds": [
       "track_e8cec7af"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20as%20rougie%20pour%20moi.mp3"
   },
   {
     "id": "track_238c52ef",
@@ -2721,7 +2882,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_190352.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Love looks good on us.wav",
     "fileSize": "35 MB",
@@ -2740,7 +2901,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_238c52ef",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us.mp3"
       },
       {
         "type": "instrumental",
@@ -2749,7 +2910,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_238c52ef",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us%20(instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2758,7 +2919,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_238c52ef",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2766,8 +2927,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_48f9d385",
       "track_238c52ef"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_2ac34f71",
@@ -2790,7 +2952,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_165254.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Best part of my day.wav",
     "fileSize": "35 MB",
@@ -2809,7 +2971,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_2ac34f71",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day.mp3"
       },
       {
         "type": "instrumental",
@@ -2818,7 +2980,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_2ac34f71",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2827,7 +2989,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_2ac34f71",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2835,8 +2997,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_67e4d914",
       "track_2ac34f71"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_a7836fe7",
@@ -2859,7 +3022,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261203_172145.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Dancing into your heart.wav",
     "fileSize": "35 MB",
@@ -2878,7 +3041,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_a7836fe7",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart.mp3"
       },
       {
         "type": "instrumental",
@@ -2887,7 +3050,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_a7836fe7",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2896,7 +3059,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_a7836fe7",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart%20(acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart%20(acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2904,8 +3067,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_3b4e6b4c",
       "track_a7836fe7"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart%20(acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart%20(acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_2c3e0804",
@@ -2928,7 +3092,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_152043.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Drive me home tonight.wav",
     "fileSize": "35 MB",
@@ -2947,7 +3111,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_2c3e0804",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight.mp3"
       },
       {
         "type": "instrumental",
@@ -2956,7 +3120,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_2c3e0804",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2965,7 +3129,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_2c3e0804",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2973,8 +3137,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_2c3e0804",
       "track_f7daa68c"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_4e181532",
@@ -2997,7 +3162,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160944.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Evry%20little%20thing.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Evry%20little%20thing.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Evry little thing.wav",
     "fileSize": "35 MB",
@@ -3016,7 +3181,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_4e181532",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Evry%20little%20thing.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Evry%20little%20thing.mp3"
       },
       {
         "type": "instrumental",
@@ -3025,7 +3190,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_4e181532",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3034,7 +3199,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_4e181532",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3042,8 +3207,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_6b1130ee",
       "track_4e181532"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_c55c9b3b",
@@ -3066,7 +3232,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_184537.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Love found us dancing.wav",
     "fileSize": "35 MB",
@@ -3085,7 +3251,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_c55c9b3b",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing.mp3"
       },
       {
         "type": "instrumental",
@@ -3094,7 +3260,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_c55c9b3b",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing%20(instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3103,7 +3269,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_c55c9b3b",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3111,8 +3277,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_c55c9b3b",
       "track_7406ddfe"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_698ffeeb",
@@ -3135,7 +3302,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_191805.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Make our own sunshine.wav",
     "fileSize": "35 MB",
@@ -3154,7 +3321,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_698ffeeb",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine.mp3"
       },
       {
         "type": "instrumental",
@@ -3163,7 +3330,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_698ffeeb",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3172,7 +3339,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_698ffeeb",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3180,8 +3347,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_1fbbefc5",
       "track_698ffeeb"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_af7ed093",
@@ -3204,7 +3372,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_201236.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Monday feels like friday.wav",
     "fileSize": "35 MB",
@@ -3223,7 +3391,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_af7ed093",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday.mp3"
       },
       {
         "type": "instrumental",
@@ -3232,7 +3400,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_af7ed093",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3241,7 +3409,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_af7ed093",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3249,8 +3417,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_467fab17",
       "track_af7ed093"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_e47a311c",
@@ -3273,7 +3442,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_180026.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "One more song.wav",
     "fileSize": "35 MB",
@@ -3292,7 +3461,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_e47a311c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song.mp3"
       },
       {
         "type": "instrumental",
@@ -3301,7 +3470,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_e47a311c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3310,7 +3479,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_e47a311c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3318,8 +3487,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_c77d2e71",
       "track_e47a311c"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_5a3a1b1c",
@@ -3342,7 +3512,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/tonight%20feel%20like%20for%20ever.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Tonight feels like forever.wav",
     "fileSize": "35 MB",
@@ -3361,7 +3531,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_5a3a1b1c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever.mp3"
       },
       {
         "type": "instrumental",
@@ -3370,7 +3540,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_5a3a1b1c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3379,7 +3549,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_5a3a1b1c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3387,8 +3557,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_c06907b8",
       "track_5a3a1b1c"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_7dd0753a",
@@ -3411,7 +3582,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/under%20the%20city%20lights.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Under the city lights.wav",
     "fileSize": "35 MB",
@@ -3430,7 +3601,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_7dd0753a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights.mp3"
       },
       {
         "type": "instrumental",
@@ -3439,7 +3610,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_7dd0753a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3448,7 +3619,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_7dd0753a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3456,8 +3627,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_cf778ca9",
       "track_7dd0753a"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_f8722a9a",
@@ -3480,7 +3652,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/we%20own%20this%20night.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "We own this night.wav",
     "fileSize": "35 MB",
@@ -3499,7 +3671,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_f8722a9a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night.mp3"
       },
       {
         "type": "instrumental",
@@ -3508,7 +3680,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_f8722a9a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night%20(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3517,7 +3689,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_f8722a9a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night(%20acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night(%20acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3525,8 +3697,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_1d387347",
       "track_f8722a9a"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night(%20acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night%20(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night(%20acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_38aab3f8",
@@ -3549,7 +3722,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_142948.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "Where love leads.wav",
     "fileSize": "35 MB",
@@ -3568,7 +3741,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_38aab3f8",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads.mp3"
       },
       {
         "type": "instrumental",
@@ -3577,7 +3750,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_38aab3f8",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3586,7 +3759,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_38aab3f8",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3594,8 +3767,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_15bde57f",
       "track_38aab3f8"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_18d0bafc",
@@ -3618,7 +3792,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_144558.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "You turned my world around.wav",
     "fileSize": "35 MB",
@@ -3637,7 +3811,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_18d0bafc",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20.mp3"
       },
       {
         "type": "instrumental",
@@ -3646,7 +3820,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_18d0bafc",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(%20instrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(%20instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3655,7 +3829,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_18d0bafc",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(acapila).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(acapila).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3663,8 +3837,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_e0b9eb99",
       "track_18d0bafc"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(acapila).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(%20instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(acapila).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "track_04644b50",
@@ -3687,7 +3862,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Acapella"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/what%20the%20road%20took.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took.mp3",
+    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took.mp3",
     "audioPreset": "drill_dark",
     "downloadFileName": "What the road took.wav",
     "fileSize": "35 MB",
@@ -3706,7 +3881,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 15,
         "status": "unreleased",
         "trackId": "track_04644b50",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took.mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took.mp3"
       },
       {
         "type": "instrumental",
@@ -3715,7 +3890,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 30,
         "status": "unreleased",
         "trackId": "track_04644b50",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took(intrumental).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took(intrumental).mp3"
       },
       {
         "type": "acapella",
@@ -3724,7 +3899,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "price": 5,
         "status": "unreleased",
         "trackId": "track_04644b50",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20rood%20took(Acapela).mp3"
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20rood%20took(Acapela).mp3"
       }
     ],
     "stemTrackIds": [
@@ -3732,8 +3907,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_04644b50",
       "track_d7bd1ce2"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took(intrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20rood%20took(Acapela).mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took(intrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20rood%20took(Acapela).mp3",
+    "releasedPreviewUrl": ""
   },
   {
     "id": "1e949267-e951-4eb3-af4e-47a6e4116c26",
@@ -3776,7 +3952,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "1e949267-e951-4eb3-af4e-47a6e4116c26"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Your%20name%20in%20the%20wall.mp3"
   },
   {
     "id": "0ecfca2e-418d-4f6e-bf74-b05ae66aa133",
@@ -3819,7 +3996,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "0ecfca2e-418d-4f6e-bf74-b05ae66aa133"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20have%20the%20sun.mp3"
   },
   {
     "id": "e4024213-f0e3-4684-b3b2-49a83288ce74",
@@ -3862,7 +4040,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "e4024213-f0e3-4684-b3b2-49a83288ce74"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Valerie%20my%20love.mp3"
   },
   {
     "id": "465a3a92-da44-4fc0-986e-380dd8464e88",
@@ -3905,7 +4084,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "465a3a92-da44-4fc0-986e-380dd8464e88"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Un%20amour%20de%20nuit.mp3"
   },
   {
     "id": "f27a919b-4da4-4218-9929-070f94583565",
@@ -3948,7 +4128,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f27a919b-4da4-4218-9929-070f94583565"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20%C3%A0%20moi.mp3"
   },
   {
     "id": "8b7091fa-cb13-4a52-b681-f8ae1d944768",
@@ -3991,7 +4172,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "8b7091fa-cb13-4a52-b681-f8ae1d944768"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20paertie%20sans%20bruit.mp3"
   },
   {
     "id": "2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9",
@@ -4034,7 +4216,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20sourire%20est%20une%20lumi%C3%A8re.mp3"
   },
   {
     "id": "0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05",
@@ -4077,7 +4260,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20parfum%20sur%20mon%20echarpe.mp3"
   },
   {
     "id": "c9216d41-26e7-4f89-ac67-8ca0fc87e623",
@@ -4120,7 +4304,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "c9216d41-26e7-4f89-ac67-8ca0fc87e623"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20town%20we%20left%20behind.mp3"
   },
   {
     "id": "6ec6a2d0-faed-416c-9f72-832b91cb8b8c",
@@ -4163,7 +4348,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "6ec6a2d0-faed-416c-9f72-832b91cb8b8c"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/T'as%20du%20faire%20un%20choix.mp3"
   },
   {
     "id": "dacebe9e-7204-4a38-871e-e12d7bc7c453",
@@ -4206,7 +4392,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "dacebe9e-7204-4a38-871e-e12d7bc7c453"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sans%20me%20dire%20pourquoi.mp3"
   },
   {
     "id": "6e2f649b-7195-4f3b-afdf-48c772731e1a",
@@ -4249,7 +4436,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "6e2f649b-7195-4f3b-afdf-48c772731e1a"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Rich%20girl%20(duet).mp3"
   },
   {
     "id": "30262458-0a81-4e83-aa01-905d9a94ec73",
@@ -4292,7 +4480,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "30262458-0a81-4e83-aa01-905d9a94ec73"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   },
   {
     "id": "a6fdfdc1-1853-4de2-ab81-5d057326de21",
@@ -4335,7 +4524,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "a6fdfdc1-1853-4de2-ab81-5d057326de21"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Par%20hasard.mp3"
   },
   {
     "id": "cfca0618-55e1-49df-97c0-3f7074fc1807",
@@ -4378,7 +4568,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "cfca0618-55e1-49df-97c0-3f7074fc1807"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20va%20ecrire%20notre%20histoire.mp3"
   },
   {
     "id": "8f561856-be66-47de-8ec7-d45936a99a28",
@@ -4421,7 +4612,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "8f561856-be66-47de-8ec7-d45936a99a28"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20s'est%20aim%C3%A8%20%C3%A0%20paris.mp3"
   },
   {
     "id": "f9f26690-b302-43ac-a4d4-60e947e50e25",
@@ -4464,7 +4656,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f9f26690-b302-43ac-a4d4-60e947e50e25"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20est%20bien.mp3"
   },
   {
     "id": "d6c629cc-50eb-49cc-9866-67461ec3da31",
@@ -4507,7 +4700,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "d6c629cc-50eb-49cc-9866-67461ec3da31"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20dance%20c'est%20tout.mp3"
   },
   {
     "id": "7654c940-09bc-494b-bb07-171a70164719",
@@ -4550,7 +4744,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "7654c940-09bc-494b-bb07-171a70164719"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Now%20you%20came%20back.mp3"
   },
   {
     "id": "028221cf-370d-4d06-8932-071705145ddd",
@@ -4593,7 +4788,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "028221cf-370d-4d06-8932-071705145ddd"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Nos%20levres%20%C3%A0%20minuit.mp3"
   },
   {
     "id": "1d68247f-074c-46ba-98f6-c37f05fafdfa",
@@ -4636,7 +4832,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "1d68247f-074c-46ba-98f6-c37f05fafdfa"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Mon%20coeur%20battait%20pour%20toi.mp3"
   },
   {
     "id": "f41a34f0-9fd0-48f7-b215-848ca5938e35",
@@ -4679,7 +4876,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f41a34f0-9fd0-48f7-b215-848ca5938e35"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Midnight%20in%20paris.mp3"
   },
   {
     "id": "6c0c5868-0d42-4994-a98d-40daa59dfd1a",
@@ -4722,7 +4920,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "6c0c5868-0d42-4994-a98d-40daa59dfd1a"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Les%20mots%20qu'on%20a%20pas%20dit.mp3"
   },
   {
     "id": "94ed6c71-15eb-45f7-a538-68a2523832b4",
@@ -4765,7 +4964,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "94ed6c71-15eb-45f7-a538-68a2523832b4"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/L'amour%20n'est%20qu'illusion.mp3"
   },
   {
     "id": "c51a56fc-4665-4dab-975d-fae0f972221b",
@@ -4808,7 +5008,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "c51a56fc-4665-4dab-975d-fae0f972221b"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Jai%20ecrit%20ton%20nom%20partout.mp3"
   },
   {
     "id": "3b81dd88-a76b-4464-baca-1d548a6dca7a",
@@ -4851,7 +5052,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "3b81dd88-a76b-4464-baca-1d548a6dca7a"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/I%20saw%20you%20dancing.mp3"
   },
   {
     "id": "87ba5ec0-b0be-407a-88a4-77a9b0822539",
@@ -4894,7 +5096,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "87ba5ec0-b0be-407a-88a4-77a9b0822539"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Hearthbeat%20%C3%A0%20paris.mp3"
   },
   {
     "id": "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143",
@@ -4937,7 +5140,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3"
   },
   {
     "id": "0f154a2b-a97a-463c-8b31-7077388f7c1f",
@@ -4992,7 +5196,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "stemTrackIds": [
       "0f154a2b-a97a-463c-8b31-7077388f7c1f"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3",
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
   },
   {
     "id": "5a3299e3-e29a-45a7-b4d4-5930bf6b161f",
@@ -5035,7 +5240,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "5a3299e3-e29a-45a7-b4d4-5930bf6b161f"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20dance%20encore.mp3"
   },
   {
     "id": "d8765a82-7c5f-42f2-b93a-1bf3641faeb8",
@@ -5078,7 +5284,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "d8765a82-7c5f-42f2-b93a-1bf3641faeb8"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20avec%20moi%20ce%20soir.mp3"
   },
   {
     "id": "f047d802-ee11-4cb1-b97e-357d2fb77796",
@@ -5121,7 +5328,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f047d802-ee11-4cb1-b97e-357d2fb77796"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Cette%20nuit%20est%20%C3%A0%20nous.mp3"
   },
   {
     "id": "c94183e8-5cec-4da9-95dd-31bae7676aef",
@@ -5164,7 +5372,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "c94183e8-5cec-4da9-95dd-31bae7676aef"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20une%20evidence.mp3"
   },
   {
     "id": "60494531-d6d1-4796-95d1-ddec2cf89c9e",
@@ -5207,7 +5416,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "60494531-d6d1-4796-95d1-ddec2cf89c9e"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20plus%20fort%20que%20l'amour.mp3"
   },
   {
     "id": "886ef61c-0a45-4931-93c7-9e6f301636c4",
@@ -5250,7 +5460,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "886ef61c-0a45-4931-93c7-9e6f301636c4"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Blackboeard%20heart.mp3"
   },
   {
     "id": "f9e98d32-f785-4bbb-94d7-011e73ccd67c",
@@ -5293,7 +5504,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "f9e98d32-f785-4bbb-94d7-011e73ccd67c"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Aux%20caraibes%20avec%20toi.mp3"
   },
   {
     "id": "4e9f91ab-cf0f-4a51-a1ce-f0a855591a10",
@@ -5336,7 +5548,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "4e9f91ab-cf0f-4a51-a1ce-f0a855591a10"
-    ]
+    ],
+    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Alors%20comme%20t'es%20partie.mp3"
   },
   {
     "id": "track_back_to_the_fire",
@@ -5358,7 +5571,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Studio Master"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_164614.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night.mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "Back to the fire.wav",
     "fileSize": "45 MB",
@@ -5374,8 +5587,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5eXITxgiNTnAtslE5PQwuF",
         "price": 15,
         "status": "unreleased",
-        "trackId": "track_back_to_the_fire",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night.mp3"
+        "trackId": "track_back_to_the_fire"
       },
       {
         "type": "instrumental",
@@ -5383,7 +5595,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7POl4XOaEOq36jSUkEmx2F",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track_back_to_the_fire"
+        "trackId": "track_back_to_the_fire",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -5391,7 +5604,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2xzDHfEkjxwa9jCf9MIBQu",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_back_to_the_fire"
+        "trackId": "track_back_to_the_fire",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -5399,7 +5613,10 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7POl4XOaEOq36jSUkEmx2F",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2xzDHfEkjxwa9jCf9MIBQu",
-    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_45gfsQg1JuHjq6mTUpxpFq"
+    "creemStemsMidiUrl": "https://www.creem.io/payment/prod_45gfsQg1JuHjq6mTUpxpFq",
+    "releasedPreviewUrl": "",
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(Acapella).mp3"
   },
   {
     "id": "track_mon_amour_a_paris",
@@ -5420,7 +5637,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "Studio Master"
     ],
     "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_195006.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3",
+    "audioPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "Mon amour à Paris.wav",
     "fileSize": "35 MB",
@@ -5436,12 +5653,12 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4",
         "price": 2,
         "status": "released",
-        "trackId": "track_mon_amour_a_paris",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3"
+        "trackId": "track_mon_amour_a_paris"
       }
     ],
     "stemTrackIds": [
       "track_mon_amour_a_paris"
-    ]
+    ],
+    "releasedPreviewUrl": ""
   }
 ];

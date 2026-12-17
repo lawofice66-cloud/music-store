@@ -214,11 +214,19 @@ async function startServer() {
     }
   });
 
-  // Same-origin audio proxy for R2 MP3 previews (instant 206 Range streaming)
+  // Same-origin audio proxy for R2 MP3 previews (instant 206 Range streaming, zero wrong-song fallback)
   app.get('/api/audio-proxy', async (req, res) => {
     try {
       const rawPath = String(req.query.path || '');
-      if (!rawPath || !rawPath.startsWith('/mp3/')) {
+      const segments = rawPath.startsWith('/') ? rawPath.slice(1).split('/') : [];
+      const isValidMp3 =
+        rawPath.startsWith('/') &&
+        !rawPath.includes('..') &&
+        !rawPath.includes('\\') &&
+        /\.mp3$/i.test(rawPath) &&
+        ((segments.length === 1 && segments[0].length > 4) ||
+          (segments.length === 2 && segments[0] === 'mp3' && segments[1].length > 4));
+      if (!isValidMp3) {
         return res.status(400).send('Invalid audio path');
       }
       const cleanPath = rawPath
@@ -240,8 +248,6 @@ async function startServer() {
         headers['Range'] = req.headers.range;
       }
 
-      const isStrict = String(req.query.strict || '') === '1';
-
       let upstream = await fetch(
         `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${cleanPath}`,
         { headers }
@@ -250,13 +256,7 @@ async function startServer() {
         upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers });
       }
       if (upstream.status >= 400) {
-        if (isStrict) {
-          return res.status(404).send('Audio preview not found');
-        }
-        upstream = await fetch(
-          'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3',
-          { headers }
-        );
+        return res.status(404).send('Audio preview not found');
       }
 
       res.status(upstream.status);
@@ -512,7 +512,7 @@ async function startServer() {
     fileStream.pipe(res);
   });
 
-  app.get('/api/download/source-zip', (_req, res) => {
+  app.get(['/api/download/source-zip', '/fallen75france-full-source.zip'], (_req, res) => {
     try {
       execFileSync('python3', ['scripts/package_cloudflare.py', '--quick-zip-only'], {
         cwd: process.cwd(),

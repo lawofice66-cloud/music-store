@@ -122,11 +122,10 @@ export async function apiFetchTracks(): Promise<Track[]> {
                 track.coverImage ||
                 track.cover,
               audioPreviewUrl:
-                (effectiveOverride.audioPreviewUrl && !effectiveOverride.audioPreviewUrl.startsWith('blob:')
+                effectiveOverride.audioPreviewUrl !== undefined &&
+                !effectiveOverride.audioPreviewUrl.startsWith('blob:')
                   ? effectiveOverride.audioPreviewUrl
-                  : undefined) ||
-                track.audioPreviewUrl ||
-                track.audioUrl,
+                  : track.audioPreviewUrl || track.audioUrl,
               instrumentalPreviewUrl:
                 effectiveOverride.instrumentalPreviewUrl !== undefined &&
                 !effectiveOverride.instrumentalPreviewUrl.startsWith('blob:')
@@ -137,6 +136,15 @@ export async function apiFetchTracks(): Promise<Track[]> {
                 !effectiveOverride.acapellaPreviewUrl.startsWith('blob:')
                   ? effectiveOverride.acapellaPreviewUrl
                   : track.acapellaPreviewUrl,
+              releasedPreviewUrl:
+                effectiveOverride.releasedPreviewUrl !== undefined &&
+                !effectiveOverride.releasedPreviewUrl.startsWith('blob:')
+                  ? effectiveOverride.releasedPreviewUrl
+                  : track.releasedPreviewUrl,
+              onlyInstrumental:
+                effectiveOverride.onlyInstrumental !== undefined
+                  ? Boolean(effectiveOverride.onlyInstrumental)
+                  : Boolean(track.onlyInstrumental),
               creemUrl:
                 effectiveOverride.creemUrl !== undefined
                   ? effectiveOverride.creemUrl
@@ -224,7 +232,7 @@ export async function apiSaveTrack(
           ? payload.coverImage
           : saved.coverImage,
       audioPreviewUrl:
-        payload.audioPreviewUrl && !payload.audioPreviewUrl.startsWith('blob:')
+        payload.audioPreviewUrl !== undefined && !payload.audioPreviewUrl.startsWith('blob:')
           ? payload.audioPreviewUrl
           : saved.audioPreviewUrl,
       instrumentalPreviewUrl:
@@ -235,6 +243,14 @@ export async function apiSaveTrack(
         payload.acapellaPreviewUrl !== undefined && !payload.acapellaPreviewUrl.startsWith('blob:')
           ? payload.acapellaPreviewUrl
           : saved.acapellaPreviewUrl,
+      releasedPreviewUrl:
+        payload.releasedPreviewUrl !== undefined && !payload.releasedPreviewUrl.startsWith('blob:')
+          ? payload.releasedPreviewUrl
+          : saved.releasedPreviewUrl,
+      onlyInstrumental:
+        payload.onlyInstrumental !== undefined
+          ? Boolean(payload.onlyInstrumental)
+          : Boolean(saved.onlyInstrumental),
       creemUrl: payload.creemUrl !== undefined ? payload.creemUrl : saved.creemUrl,
       creemInstrumentalUrl:
         payload.creemInstrumentalUrl !== undefined

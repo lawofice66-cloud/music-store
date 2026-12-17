@@ -122,6 +122,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [audioUploadProgress, setAudioUploadProgress] = useState<number>(0);
   const [isUploadingInstrAudio, setIsUploadingInstrAudio] = useState(false);
   const [isUploadingAcapAudio, setIsUploadingAcapAudio] = useState(false);
+  const [isUploadingReleasedAudio, setIsUploadingReleasedAudio] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [coverUploadProgress, setCoverUploadProgress] = useState<number>(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -147,6 +148,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     audioPreviewUrl: '',
     instrumentalPreviewUrl: '',
     acapellaPreviewUrl: '',
+    releasedPreviewUrl: '',
+    onlyInstrumental: false,
     audioPreset: 'drill_dark',
     downloadFileName: 'FALLEN75_Beat_Master_WAV.zip',
     featured: false,
@@ -224,7 +227,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   // Admin Tracks Filter & Search
   const [adminTrackFilter, setAdminTrackFilter] = useState<
-    'all' | 'unreleased' | 'released' | StorefrontSectionId
+    'all' | 'unreleased' | 'released' | 'instrumentals' | 'acapellas' | 'stems_midi' | StorefrontSectionId
   >('all');
   const [adminTrackSearch, setAdminTrackSearch] = useState('');
 
@@ -284,6 +287,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       audioPreviewUrl: '',
       instrumentalPreviewUrl: '',
       acapellaPreviewUrl: '',
+      releasedPreviewUrl: '',
+      onlyInstrumental: false,
       audioPreset: 'drill_dark',
       downloadFileName: 'FALLEN75_NewTrack_Master.zip',
       creemUrl: '',
@@ -298,6 +303,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setIsUploadingAudio(false);
     setIsUploadingInstrAudio(false);
     setIsUploadingAcapAudio(false);
+    setIsUploadingReleasedAudio(false);
     setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
@@ -343,6 +349,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       catalogSection: sanitizeCatalogSection(latestTrack.catalogSection),
       instrumentalPreviewUrl: stemPreviews.instrumental || '',
       acapellaPreviewUrl: stemPreviews.acapella || '',
+      releasedPreviewUrl:
+        latestTrack.releasedPreviewUrl ||
+        (computedStatus === 'released' ? latestTrack.audioPreviewUrl || '' : ''),
+      onlyInstrumental: Boolean(latestTrack.onlyInstrumental),
       mp3Price:
         latestTrack.mp3Price !== undefined
           ? Number(latestTrack.mp3Price)
@@ -362,6 +372,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setIsUploadingAudio(false);
     setIsUploadingInstrAudio(false);
     setIsUploadingAcapAudio(false);
+    setIsUploadingReleasedAudio(false);
     setIsUploadingCover(false);
     setIsEditingTrack(true);
   };
@@ -489,10 +500,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80';
 
       const cleanFormAudio =
-        trackForm.audioPreviewUrl && !trackForm.audioPreviewUrl.startsWith('blob:')
+        trackForm.audioPreviewUrl !== undefined && !trackForm.audioPreviewUrl.startsWith('blob:')
           ? trackForm.audioPreviewUrl.trim()
-          : existingTrack?.audioPreviewUrl && !existingTrack.audioPreviewUrl.startsWith('blob:')
-          ? existingTrack.audioPreviewUrl
           : '';
 
       const cleanInstrPreviewUrl =
@@ -505,6 +514,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         trackForm.acapellaPreviewUrl !== undefined &&
         !trackForm.acapellaPreviewUrl.startsWith('blob:')
           ? trackForm.acapellaPreviewUrl.trim()
+          : '';
+
+      const cleanReleasedPreviewUrl =
+        trackForm.releasedPreviewUrl !== undefined &&
+        !trackForm.releasedPreviewUrl.startsWith('blob:')
+          ? trackForm.releasedPreviewUrl.trim()
           : '';
 
       const cleanChansonUrl = trackForm.creemUrl !== undefined ? trackForm.creemUrl.trim() : '';
@@ -580,6 +595,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         audioPreviewUrl: cleanFormAudio,
         instrumentalPreviewUrl: cleanInstrPreviewUrl,
         acapellaPreviewUrl: cleanAcapPreviewUrl,
+        releasedPreviewUrl: cleanReleasedPreviewUrl,
+        onlyInstrumental: Boolean(trackForm.onlyInstrumental),
         audioPreset: trackForm.audioPreset || 'drill_dark',
         downloadFileName:
           trackForm.downloadFileName || `${trackForm.title.trim().replace(/\s+/g, '_')}_Master.zip`,
@@ -748,21 +765,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   };
 
-  // Stem 30s MP3 Preview Upload helper (Instrumental or Acapella -> Cloudflare R2)
+  // Stem 30s MP3 Preview Upload helper (Instrumental / Acapella / Released -> Cloudflare R2)
   const handleStemAudioUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    stemType: 'instrumental' | 'acapella'
+    stemType: 'instrumental' | 'acapella' | 'released'
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadError(null);
     if (stemType === 'instrumental') setIsUploadingInstrAudio(true);
-    else setIsUploadingAcapAudio(true);
+    else if (stemType === 'acapella') setIsUploadingAcapAudio(true);
+    else setIsUploadingReleasedAudio(true);
 
     try {
       const result = await apiUploadMedia(file);
       if (result.success && result.url && !result.url.startsWith('blob:')) {
-        const field = stemType === 'instrumental' ? 'instrumentalPreviewUrl' : 'acapellaPreviewUrl';
+        const field =
+          stemType === 'instrumental'
+            ? 'instrumentalPreviewUrl'
+            : stemType === 'acapella'
+            ? 'acapellaPreviewUrl'
+            : 'releasedPreviewUrl';
         setTrackForm((prev) => ({
           ...prev,
           [field]: result.url,
@@ -782,9 +805,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             onUpdateTracks(tracks.map((t) => (t.id === editingTrackId ? finalTrack : t)));
           }
         }
-        triggerSuccessMessage(
-          `✓ Saved! ${stemType === 'instrumental' ? 'Instrumental' : 'Acapella'} 30s MP3 uploaded to R2.`
-        );
+        const label =
+          stemType === 'instrumental'
+            ? 'Instrumental'
+            : stemType === 'acapella'
+            ? 'Acapella'
+            : 'Released';
+        triggerSuccessMessage(`✓ Saved! ${label} 30s MP3 uploaded to R2.`);
       } else {
         setUploadError(result.error || 'Error uploading stem MP3 file.');
       }
@@ -792,7 +819,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       setUploadError(err.message || 'Error uploading stem MP3 file.');
     } finally {
       if (stemType === 'instrumental') setIsUploadingInstrAudio(false);
-      else setIsUploadingAcapAudio(false);
+      else if (stemType === 'acapella') setIsUploadingAcapAudio(false);
+      else setIsUploadingReleasedAudio(false);
     }
   };
 
@@ -1097,10 +1125,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   <span>Stems+MIDI Addendum PDF</span>
                 </a>
                 <a
-                  href="/fallen75-cloudflare-full-deploy.zip"
-                  download="fallen75-cloudflare-full-deploy.zip"
+                  href="/api/download/source-zip"
+                  download="fallen75france-full-source.zip"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/25 transition-all"
-                  title="Export complete updated site ZIP package"
+                  title="Export complete updated GitHub / Cloudflare Workers source ZIP package"
                 >
                   <Download className="h-4 w-4" />
                   <span>Export Site ZIP</span>
@@ -1178,8 +1206,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             {(() => {
               const visibleAdminTracks = tracks.filter((track) => {
                 const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
-                if (adminTrackFilter === 'unreleased' && !isUnreleased) return false;
-                if (adminTrackFilter === 'released' && isUnreleased) return false;
+                if (adminTrackFilter === 'unreleased' && (!isUnreleased || track.onlyInstrumental)) return false;
+                if (adminTrackFilter === 'released' && (isUnreleased || track.onlyInstrumental)) return false;
+                if (adminTrackFilter === 'instrumentals') {
+                  const hasInstr =
+                    Boolean(track.onlyInstrumental) ||
+                    getTrackStemButtons(track).some((b) => b.type === 'instrumental');
+                  if (!hasInstr) return false;
+                }
+                if (adminTrackFilter === 'acapellas') {
+                  const hasAcap = getTrackStemButtons(track).some((b) => b.type === 'acapella');
+                  if (!hasAcap) return false;
+                }
+                if (adminTrackFilter === 'stems_midi') {
+                  const hasStems = Boolean(
+                    track.creemStemsMidiUrl && track.creemStemsMidiUrl.trim().startsWith('https://')
+                  );
+                  if (!hasStems) return false;
+                }
                 if (
                   adminTrackFilter === 'complete_with_stems' ||
                   adminTrackFilter === 'songs' ||
@@ -1402,6 +1446,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               <span>Unreleased (WAV)</span>
                             </button>
                           </div>
+                          <label className="mt-2.5 flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/70 px-3 py-2 text-[11px] font-semibold text-neutral-300 cursor-pointer hover:border-amber-500/40">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(trackForm.onlyInstrumental)}
+                              onChange={(e) =>
+                                setTrackForm((prev) => ({
+                                  ...prev,
+                                  onlyInstrumental: e.target.checked,
+                                }))
+                              }
+                              className="h-3.5 w-3.5 rounded accent-amber-500"
+                            />
+                            <span>Instrumental uniquement (afficher seulement dans Section 2 INSTRUMENTALS)</span>
+                          </label>
                         </div>
 
                         <div>
@@ -1587,68 +1645,90 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 7. AUDIO MP3 / WAV (R2 LINK OR R2 UPLOAD) */}
-                      <div className="rounded-2xl border border-neutral-800 bg-[#0a0b12] p-4 space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <label className="block text-xs font-bold text-white">
-                            7. Audio MP3 / WAV (Public R2 Link or R2 Upload)
+                      {/* 7. 4 CHAMPS URL PREVIEW R2 SÉPARÉS (CHANSON / INSTRUMENTAL / ACAPELLA / RELEASED) */}
+                      <div className="rounded-2xl border border-amber-500/30 bg-[#0a0b12] p-4 space-y-4">
+                        <div className="flex items-center justify-between flex-wrap gap-2">
+                          <label className="block text-xs font-black text-amber-400 uppercase tracking-wider">
+                            7. URLs Preview MP3 30s R2 (4 champs séparés — aucun morceau de secours)
                           </label>
-                          <span className="text-[10px] font-mono text-emerald-400">Permanent R2</span>
+                          <span className="text-[10px] font-mono text-emerald-400">
+                            Permanent R2 · Vide = pas de bouton Preview
+                          </span>
                         </div>
-                        <input
-                          type="text"
-                          placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/..."
-                          value={trackForm.audioPreviewUrl || ''}
-                          onChange={(e) => setTrackForm({ ...trackForm, audioPreviewUrl: e.target.value })}
-                          className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
-                        />
 
-                        {isUploadingAudio ? (
-                          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-300 flex items-center justify-between">
-                            <span className="flex items-center gap-2 font-bold">
-                              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                              Uploading MP3 to R2...
-                            </span>
-                            <span>{audioUploadProgress}%</span>
+                        {/* 7A. URL Preview Chanson R2 */}
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <label className="block text-xs font-bold text-white">
+                              🎵 1. URL Preview Chanson R2 (Section 1 COMPLETE SONGS)
+                            </label>
+                            <span className="text-[10px] font-mono text-neutral-400">MP3 voix uniquement</span>
                           </div>
-                        ) : (
-                          <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
-                            <Upload className="h-4 w-4" />
-                            <span>Upload MP3 / WAV File (R2)</span>
+                          <div className="flex gap-2">
                             <input
-                              type="file"
-                              accept="audio/mp3,audio/wav,audio/mpeg,audio/*"
-                              onChange={handleAudioUpload}
-                              className="hidden"
+                              type="text"
+                              id="admin-song-preview-input"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/..."
+                              value={trackForm.audioPreviewUrl || ''}
+                              onChange={(e) => setTrackForm({ ...trackForm, audioPreviewUrl: e.target.value })}
+                              className="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
                             />
-                          </label>
-                        )}
+                            {trackForm.audioPreviewUrl && (
+                              <button
+                                type="button"
+                                onClick={() => setTrackForm({ ...trackForm, audioPreviewUrl: '' })}
+                                className="rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-2 text-[11px] font-bold text-red-300 hover:bg-red-500/20 cursor-pointer shrink-0"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
 
-                        {trackForm.audioPreviewUrl && (
-                          <div className="pt-1">
+                          {isUploadingAudio ? (
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2 text-xs text-amber-300 flex items-center justify-between">
+                              <span className="flex items-center gap-2 font-bold">
+                                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                                Uploading Chanson MP3 to R2...
+                              </span>
+                              <span>{audioUploadProgress}%</span>
+                            </div>
+                          ) : (
+                            <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
+                              <Upload className="h-3.5 w-3.5" />
+                              <span>Upload Chanson 30s MP3 (R2)</span>
+                              <input
+                                type="file"
+                                accept="audio/mp3,audio/mpeg"
+                                onChange={handleAudioUpload}
+                                className="hidden"
+                              />
+                            </label>
+                          )}
+
+                          {trackForm.audioPreviewUrl && (
                             <audio
                               controls
                               src={trackForm.audioPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />
-                          </div>
-                        )}
+                          )}
+                        </div>
 
-                        {/* 7B. INSTRUMENTAL 30s MP3 PREVIEW (R2 ONLY - SHOWS PREVIEW BUTTON ONLY IF SET) */}
-                        <div className="pt-3 mt-3 border-t border-neutral-800/80 space-y-2">
+                        {/* 7B. URL Preview Instrumental R2 */}
+                        <div className="pt-3 border-t border-neutral-800/80 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-amber-300">
-                              🎹 Instrumental 30s Preview MP3 (R2 URL)
+                              🎹 2. URL Preview Instrumental R2 (Section 2 INSTRUMENTALS)
                             </label>
                             <span className="text-[10px] font-mono text-neutral-400">
-                              Leave empty = Buy button only (no fake preview)
+                              Vide = bouton BUY seul (sans Preview)
                             </span>
                           </div>
                           <div className="flex gap-2">
                             <input
                               type="text"
                               id="admin-instr-preview-input"
-                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/...(instrumental).mp3"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/..."
                               value={trackForm.instrumentalPreviewUrl || ''}
                               onChange={(e) =>
                                 setTrackForm({ ...trackForm, instrumentalPreviewUrl: e.target.value })
@@ -1693,21 +1773,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           )}
                         </div>
 
-                        {/* 7C. ACAPELLA 30s MP3 PREVIEW (R2 ONLY - SHOWS PREVIEW BUTTON ONLY IF SET) */}
-                        <div className="pt-3 mt-3 border-t border-neutral-800/80 space-y-2">
+                        {/* 7C. URL Preview Acapella R2 */}
+                        <div className="pt-3 border-t border-neutral-800/80 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-amber-300">
-                              🎙️ Acapella 30s Preview MP3 (R2 URL)
+                              🎙️ 3. URL Preview Acapella R2 (Section 3 ACAPELLAS)
                             </label>
                             <span className="text-[10px] font-mono text-neutral-400">
-                              Leave empty = Buy button only (no fake preview)
+                              Vide = bouton BUY seul (sans Preview)
                             </span>
                           </div>
                           <div className="flex gap-2">
                             <input
                               type="text"
                               id="admin-acap-preview-input"
-                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/...(acapella).mp3"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/..."
                               value={trackForm.acapellaPreviewUrl || ''}
                               onChange={(e) =>
                                 setTrackForm({ ...trackForm, acapellaPreviewUrl: e.target.value })
@@ -1747,6 +1827,65 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <audio
                               controls
                               src={trackForm.acapellaPreviewUrl}
+                              className="w-full h-8 rounded-lg"
+                            />
+                          )}
+                        </div>
+
+                        {/* 7D. URL Preview Released R2 */}
+                        <div className="pt-3 border-t border-neutral-800/80 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <label className="block text-xs font-bold text-rose-300">
+                              💿 4. URL Preview Released R2 (Section 4 RELEASED $2)
+                            </label>
+                            <span className="text-[10px] font-mono text-neutral-400">
+                              MP3 30s pour les titres Released $2
+                            </span>
+                          </div>
+                          <div className="flex gap-2">
+                            <input
+                              type="text"
+                              id="admin-released-preview-input"
+                              placeholder="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/..."
+                              value={trackForm.releasedPreviewUrl || ''}
+                              onChange={(e) =>
+                                setTrackForm({ ...trackForm, releasedPreviewUrl: e.target.value })
+                              }
+                              className="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs text-white font-mono focus:border-amber-400 focus:outline-none"
+                            />
+                            {trackForm.releasedPreviewUrl && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setTrackForm({ ...trackForm, releasedPreviewUrl: '' })
+                                }
+                                className="rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-2 text-[11px] font-bold text-red-300 hover:bg-red-500/20 cursor-pointer shrink-0"
+                              >
+                                Clear
+                              </button>
+                            )}
+                          </div>
+                          {isUploadingReleasedAudio ? (
+                            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-2 text-xs text-rose-300 flex items-center gap-2 font-bold">
+                              <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                              Uploading Released 30s MP3 to R2...
+                            </div>
+                          ) : (
+                            <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-neutral-700 bg-neutral-900/80 px-3 py-1.5 text-[11px] font-bold text-rose-300 hover:border-rose-500/50 transition-all">
+                              <Upload className="h-3.5 w-3.5" />
+                              <span>Upload Released 30s MP3 (R2)</span>
+                              <input
+                                type="file"
+                                accept="audio/mp3,audio/mpeg"
+                                onChange={(e) => handleStemAudioUpload(e, 'released')}
+                                className="hidden"
+                              />
+                            </label>
+                          )}
+                          {trackForm.releasedPreviewUrl && (
+                            <audio
+                              controls
+                              src={trackForm.releasedPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />
                           )}
@@ -1802,50 +1941,58 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => setAdminTrackFilter('unreleased')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                           adminTrackFilter === 'unreleased'
                             ? 'bg-emerald-500 text-black shadow-md'
                             : 'bg-neutral-900 text-emerald-400 hover:bg-neutral-800 border border-emerald-500/30'
                         }`}
                       >
-                        <span>🟢</span>
-                        <span>
-                          Unreleased ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased').length})
-                        </span>
+                        1. Complete Songs ({tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased' && !t.onlyInstrumental).length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('instrumentals')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          adminTrackFilter === 'instrumentals'
+                            ? 'bg-amber-400 text-black shadow-md'
+                            : 'bg-neutral-900 text-amber-300 hover:bg-neutral-800 border border-amber-500/30'
+                        }`}
+                      >
+                        2. Instrumentals ({tracks.filter((t) => Boolean(t.onlyInstrumental) || getTrackStemButtons(t).some((b) => b.type === 'instrumental')).length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('acapellas')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          adminTrackFilter === 'acapellas'
+                            ? 'bg-amber-400 text-black shadow-md'
+                            : 'bg-neutral-900 text-amber-300 hover:bg-neutral-800 border border-amber-500/30'
+                        }`}
+                      >
+                        3. Acapellas ({tracks.filter((t) => getTrackStemButtons(t).some((b) => b.type === 'acapella')).length})
                       </button>
                       <button
                         type="button"
                         onClick={() => setAdminTrackFilter('released')}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                           adminTrackFilter === 'released'
                             ? 'bg-rose-500 text-white shadow-md'
                             : 'bg-neutral-900 text-rose-400 hover:bg-neutral-800 border border-rose-500/30'
                         }`}
                       >
-                        <span>🔴</span>
-                        <span>
-                          Released ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased').length})
-                        </span>
+                        4. Released $2 ({tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased' && !t.onlyInstrumental).length})
                       </button>
-
-                      {CATALOG_SECTIONS.map((sec, idx) => {
-                        const secCount = tracks.filter((t) => resolveTrackSection(t) === sec.id).length;
-                        const active = adminTrackFilter === sec.id;
-                        return (
-                          <button
-                            key={sec.id}
-                            type="button"
-                            onClick={() => setAdminTrackFilter(sec.id)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                              active
-                                ? 'bg-amber-400 text-black shadow-md'
-                                : 'bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-amber-500/40'
-                            }`}
-                          >
-                            S{idx + 1}: {sec.title} ({secCount})
-                          </button>
-                        );
-                      })}
+                      <button
+                        type="button"
+                        onClick={() => setAdminTrackFilter('stems_midi')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          adminTrackFilter === 'stems_midi'
+                            ? 'bg-amber-400 text-black shadow-md'
+                            : 'bg-neutral-900 text-neutral-300 hover:text-white border border-neutral-800 hover:border-amber-500/40'
+                        }`}
+                      >
+                        5. Stems + MIDI ({tracks.filter((t) => Boolean(t.creemStemsMidiUrl && t.creemStemsMidiUrl.trim().startsWith('https://'))).length})
+                      </button>
                     </div>
 
                     <div className="w-full sm:w-72">
@@ -1960,6 +2107,37 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                                             ✓ Stems + MIDI $50
                                           </span>
                                         )}
+                                        {(() => {
+                                          const previews = resolveTrackStemPreviewUrls(track);
+                                          const hasInstrCreem = activeStems.some((s) => s.type === 'instrumental');
+                                          const hasAcapCreem = activeStems.some((s) => s.type === 'acapella');
+                                          return (
+                                            <>
+                                              {hasInstrCreem && (
+                                                <span
+                                                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-mono ${
+                                                    previews.instrumental
+                                                      ? 'bg-sky-500/15 border border-sky-500/30 text-sky-300'
+                                                      : 'bg-neutral-900 border border-neutral-700 text-neutral-400'
+                                                  }`}
+                                                >
+                                                  {previews.instrumental ? '▶ MP3 Instr R2' : 'No MP3 Instr'}
+                                                </span>
+                                              )}
+                                              {hasAcapCreem && (
+                                                <span
+                                                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-mono ${
+                                                    previews.acapella
+                                                      ? 'bg-sky-500/15 border border-sky-500/30 text-sky-300'
+                                                      : 'bg-neutral-900 border border-neutral-700 text-neutral-400'
+                                                  }`}
+                                                >
+                                                  {previews.acapella ? '▶ MP3 Acap R2' : 'No MP3 Acap'}
+                                                </span>
+                                              )}
+                                            </>
+                                          );
+                                        })()}
                                       </>
                                     );
                                   })()}

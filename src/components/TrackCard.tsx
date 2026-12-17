@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, Disc, Sparkles, Heart, Headphones, Link2, FileText, Clock, Loader2, Layers } from 'lucide-react';
+import { Play, Pause, Disc, Sparkles, Heart, Headphones, ShoppingCart, FileText, Clock, Loader2, Layers } from 'lucide-react';
 import { Track } from '../types';
 import { CREEM_CONFIG, getTrackStemButtons } from '../config/creem';
 
@@ -7,12 +7,12 @@ interface TrackCardProps {
   track: Track;
   isPlaying: boolean;
   isLoading?: boolean;
-  activeStem?: 'song' | 'instrumental' | 'acapella' | null;
+  activeStem?: 'song' | 'instrumental' | 'acapella' | 'released' | null;
   currentTime: number;
   duration: number;
   isLiked?: boolean;
   onTogglePlay: (track: Track) => void;
-  onToggleStemPlay?: (track: Track, stemType: 'instrumental' | 'acapella', mp3Url: string) => void;
+  onToggleStemPlay?: (track: Track, stemType: 'song' | 'instrumental' | 'acapella' | 'released', mp3Url: string) => void;
   onToggleLike?: (track: Track) => void;
   onBuy: (track: Track) => void;
   onOpenPdf?: () => void;
@@ -198,7 +198,9 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             {CREEM_CONFIG.brandName}
           </p>
           <p className="mt-2 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-1.5 text-[11px] leading-snug font-medium text-neutral-200">
-            WAV - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta
+            {!isUnreleased && cardPrice <= 2
+              ? 'MP3 - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta'
+              : 'WAV - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta'}
           </p>
         </div>
       </div>
@@ -263,102 +265,106 @@ export const TrackCard: React.FC<TrackCardProps> = ({
         {/* Ordered Creem Version Buttons — Only render buttons that actually exist for this song */}
         {hasAnyBuyButton ? (
           <div className="flex flex-col gap-2">
-            {/* 1. FULL SONG */}
+            {/* 1. BUY FULL SONG / BUY RELEASED MP3 */}
             {chansonBtn && (
               <a
                 href={chansonBtn.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`buy-stem-chanson-${track.id}`}
-                title={`${track.title} — FULL SONG - ${formatDisplayPrice(chansonBtn.price || cardPrice)}`}
+                title={`${track.title} — ${!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'BUY Released $2 - MP3' : `BUY Full Song ${formatDisplayPrice(chansonBtn.price || cardPrice)}`}`}
                 className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/60 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
-                    <Link2 className="h-3.5 w-3.5 shrink-0" />
-                    <span>FULL SONG</span>
+                    <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      {!isUnreleased && (chansonBtn.price || cardPrice) <= 2
+                        ? 'BUY Released - MP3'
+                        : 'BUY Full Song'}
+                    </span>
                   </span>
                   <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
                     {formatDisplayPrice(chansonBtn.price || cardPrice)}
                   </span>
                 </div>
                 <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
-                  Full song • {!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'MP3' : 'WAV'} • Instant delivery • License PDF • YouTube / TikTok / Insta
+                  {!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'MP3' : 'WAV'} • Instant delivery • License PDF • YouTube / TikTok / Insta
                 </span>
               </a>
             )}
 
-            {/* 2. INSTRUMENTAL - $30 (Buy button only, no stem preview) */}
+            {/* 2. BUY INSTRUMENTAL - $30 */}
             {instrumentalBtn && (
               <a
                 href={instrumentalBtn.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`buy-stem-instrumental-${track.id}`}
-                title={`${track.title} — INSTRUMENTAL - ${formatDisplayPrice(instrumentalBtn.price)}`}
+                title={`${track.title} — BUY Instrumental ${formatDisplayPrice(instrumentalBtn.price)}`}
                 className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/50 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
-                    <Link2 className="h-3.5 w-3.5 shrink-0" />
-                    <span>INSTRUMENTAL</span>
+                    <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                    <span>BUY Instrumental</span>
                   </span>
                   <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
                     {formatDisplayPrice(instrumentalBtn.price)}
                   </span>
                 </div>
                 <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
-                  Instrumental only (no vocals) • WAV • Instant delivery • License PDF • YouTube / TikTok / Insta
+                  Instrumental only (no vocals) • WAV • Instant delivery • License PDF
                 </span>
               </a>
             )}
 
-            {/* 3. ACAPELLA - $5 (Buy button only, no stem preview) */}
+            {/* 3. BUY ACAPELLA - $5 */}
             {acapellaBtn && (
               <a
                 href={acapellaBtn.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`buy-stem-acapella-${track.id}`}
-                title={`${track.title} — ACAPELLA - ${formatDisplayPrice(acapellaBtn.price)}`}
+                title={`${track.title} — BUY Acapella ${formatDisplayPrice(acapellaBtn.price)}`}
                 className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/50 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
-                    <Link2 className="h-3.5 w-3.5 shrink-0" />
-                    <span>ACAPELLA</span>
+                    <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
+                    <span>BUY Acapella</span>
                   </span>
                   <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
                     {formatDisplayPrice(acapellaBtn.price)}
                   </span>
                 </div>
                 <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
-                  Vocals only (no instrumental) • WAV • Instant delivery • License PDF • YouTube / TikTok / Insta
+                  Vocals only (no instrumental) • WAV • Instant delivery • License PDF
                 </span>
               </a>
             )}
 
-            {/* 4. STEMS + MIDI PACK - $50 (ONLY displayed if this song has a Stems/MIDI Creem link) */}
+            {/* 4. BUY STEMS + MIDI PACK - $50 */}
             {stemsMidiUrl && (
               <a
                 href={stemsMidiUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`buy-stems-midi-${track.id}`}
-                title={`${track.title} — STEMS + MIDI PACK - ${formatDisplayPrice(stemsMidiPack.price)}`}
+                title={`${track.title} — BUY STEMS + MIDI ${formatDisplayPrice(stemsMidiPack.price)}`}
                 className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-400/80 bg-gradient-to-r from-amber-500/15 to-[#17141f] hover:from-amber-500 hover:to-amber-400 hover:border-amber-300 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-300 group-hover/btn:text-black">
                     <Layers className="h-3.5 w-3.5 shrink-0" />
-                    <span>STEMS + MIDI PACK</span>
+                    <span>BUY STEMS + MIDI</span>
                   </span>
                   <span className="rounded-md bg-amber-500/20 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-200 group-hover/btn:text-black shrink-0">
                     {formatDisplayPrice(stemsMidiPack.price)}
                   </span>
                 </div>
                 <span className="text-[10.5px] leading-snug text-neutral-200 group-hover/btn:text-black/85">
-                  10 Stems + MIDI + Instrumental • WAV + MIDI • Instant delivery • License PDF • YouTube / TikTok / Insta
+                  10 Stems + MIDI + Instrumental • WAV + MIDI • Instant delivery • License PDF
                 </span>
               </a>
             )}

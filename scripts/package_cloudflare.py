@@ -119,7 +119,7 @@ def create_source_code_zip():
     zip_path = os.path.join(PUBLIC_DIR, 'fallen75france-full-source.zip')
     
     exclude_dirs = {'node_modules', '.git', 'dist', '.next', '.cache', '.aistudio', 'uploads', 'covers', 'aistudio', 'scripts'}
-    exclude_extensions = {'.zip', '.log', '.lock'}
+    exclude_extensions = {'.zip', '.log'}
     exclude_files = {'admin.html', 'storefront.html', 'fallback_140_tracks.json', 'fallback_140_tracks_seeded.json'}
     
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:

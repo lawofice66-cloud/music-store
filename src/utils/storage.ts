@@ -17,7 +17,7 @@ import {
   sanitizeCatalogSection,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v29';
+const TRACKS_KEY = 'fallen75_tracks_v30';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
@@ -26,7 +26,7 @@ const ORDERS_KEY = 'fallen75_orders_v1';
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 28; i++) {
+    for (let i = 1; i <= 29; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -175,7 +175,7 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
     if (cleanCover) {
       entry.coverImage = cleanCover;
     }
-    if (track.audioPreviewUrl && !track.audioPreviewUrl.startsWith('blob:')) {
+    if (track.audioPreviewUrl !== undefined && !track.audioPreviewUrl.startsWith('blob:')) {
       entry.audioPreviewUrl = track.audioPreviewUrl;
     }
     if (track.instrumentalPreviewUrl !== undefined && !track.instrumentalPreviewUrl.startsWith('blob:')) {
@@ -183,6 +183,12 @@ export function saveAdminTrackOverride(track: Partial<Track> & { id: string }): 
     }
     if (track.acapellaPreviewUrl !== undefined && !track.acapellaPreviewUrl.startsWith('blob:')) {
       entry.acapellaPreviewUrl = track.acapellaPreviewUrl;
+    }
+    if (track.releasedPreviewUrl !== undefined && !track.releasedPreviewUrl.startsWith('blob:')) {
+      entry.releasedPreviewUrl = track.releasedPreviewUrl;
+    }
+    if (track.onlyInstrumental !== undefined) {
+      entry.onlyInstrumental = Boolean(track.onlyInstrumental);
     }
     overrides[track.id] = entry;
     const normTitle = normalizeTrackTitle(track.title);
@@ -368,7 +374,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
               ? override.creemStemsMidiUrl
               : rawTrack.creemStemsMidiUrl,
           audioPreviewUrl:
-            override.audioPreviewUrl && !override.audioPreviewUrl.startsWith('blob:')
+            override.audioPreviewUrl !== undefined && !override.audioPreviewUrl.startsWith('blob:')
               ? override.audioPreviewUrl
               : rawTrack.audioPreviewUrl,
           instrumentalPreviewUrl:
@@ -381,6 +387,15 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
             !override.acapellaPreviewUrl.startsWith('blob:')
               ? override.acapellaPreviewUrl
               : rawTrack.acapellaPreviewUrl,
+          releasedPreviewUrl:
+            override.releasedPreviewUrl !== undefined &&
+            !override.releasedPreviewUrl.startsWith('blob:')
+              ? override.releasedPreviewUrl
+              : rawTrack.releasedPreviewUrl,
+          onlyInstrumental:
+            override.onlyInstrumental !== undefined
+              ? Boolean(override.onlyInstrumental)
+              : Boolean(rawTrack.onlyInstrumental),
           adminModified: true,
           priceVersion: override.priceVersion ?? rawTrack.priceVersion,
         }
@@ -585,7 +600,7 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           ? baseOverride.title
           : chansonItem?.cleanTitle || primaryItem.cleanTitle,
       audioPreviewUrl:
-        chansonItem?.track.audioPreviewUrl || primaryItem.track.audioPreviewUrl,
+        chansonItem?.track.audioPreviewUrl ?? primaryItem.track.audioPreviewUrl,
       instrumentalPreviewUrl:
         baseOverride?.instrumentalPreviewUrl !== undefined
           ? baseOverride.instrumentalPreviewUrl
@@ -598,6 +613,19 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
           : primaryItem.track.acapellaPreviewUrl !== undefined
           ? primaryItem.track.acapellaPreviewUrl
           : acapellaItem?.track.audioPreviewUrl,
+      releasedPreviewUrl:
+        baseOverride?.releasedPreviewUrl !== undefined
+          ? baseOverride.releasedPreviewUrl
+          : primaryItem.track.releasedPreviewUrl !== undefined
+          ? primaryItem.track.releasedPreviewUrl
+          : primaryItem.track.status !== 'unreleased'
+          ? primaryItem.track.audioPreviewUrl
+          : undefined,
+      onlyInstrumental: Boolean(
+        baseOverride?.onlyInstrumental !== undefined
+          ? baseOverride.onlyInstrumental
+          : primaryItem.track.onlyInstrumental
+      ),
       creemUrl:
         baseOverride?.creemUrl !== undefined
           ? baseOverride.creemUrl

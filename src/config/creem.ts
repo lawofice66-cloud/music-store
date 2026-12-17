@@ -837,6 +837,7 @@ export const R2_COVER_MAP: Record<string, string> = {
   'i still feel you': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797105478596_Istill_feel_you.jpg',
   'forever starts tonight': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1797159566356_Forever_stars_tonight.jpg',
   'ton sourire est une lumiere': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673692040_image_20261204_171309.jpg',
+  'instrumental': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/instrumental%20(2).jpg',
   'on va ecrire notre histoire': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673962589_image_20261204_132250_3.jpg',
 };
 
@@ -1450,111 +1451,186 @@ export const CANONICAL_STEM_PREVIEW_URLS: Record<
   string,
   { instrumental?: string; acapella?: string }
 > = {
-  'where the dust meet the sky': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3',
+  "when you're in my arms": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
   },
-  'tonight we run': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3',
+  "under the same stars": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(Acapella).mp3"
   },
-  'the world is still awake': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3',
+  "i still feel you": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(Acapella).mp3"
   },
-  'no sleep tonight': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3',
+  "forever starts tonight": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(Acapella).mp3"
   },
-  'lost in the lights': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3',
+  "where the road ends": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(Acapella).mp3"
   },
-  'into the wild': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3',
+  "where the dust meet the sky": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3"
   },
-  'golden skies': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3',
+  "when the lights go down": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(Acapella).mp3"
   },
-  'fire in the night': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3',
+  "velvet signals": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(Acapella).mp3"
   },
-  'electric tonight': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3',
+  "tonight we run": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
   },
-  'electric hearts': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3',
+  "the world is still awake": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3"
   },
-  'chasing the horizon': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3',
+  "the last man standing": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(Acapella).mp3"
   },
-  'born for the ride': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3',
+  "somewhere we belong": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(Acapella).mp3"
   },
-  'beyond the city lights': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3',
+  "runaway lights": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(Acapella).mp3"
   },
-  'love looks good on us': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us%20(instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20looks%20good%20on%20us(%20acapila).mp3',
+  "run until the morning": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning%20(Acapella).mp3"
   },
-  'best part of my day': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Best%20part%20of%20my%20day(%20acapila).mp3',
+  "nothing can stop us": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(Acapella.mp3"
   },
-  'dancing into your heart': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dancing%20into%20your%20heart%20(acapila).mp3',
+  "no way back": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(Acapella).mp3"
   },
-  'drive me home tonight': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Drive%20me%20home%20tonight(%20acapila).mp3',
+  "no sleep tonight": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3"
   },
-  'every little thing': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Every%20little%20thing%20(%20acapila).mp3',
+  "lost in the lights": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3"
   },
-  'love found us dancing': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing%20(instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Love%20found%20us%20dancing(%20acapila).mp3',
+  "into the wild": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3"
   },
-  'make our own sunshine': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Make%20our%20own%20sunshine%20(%20acapila).mp3',
+  "golden skies": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3"
   },
-  'monday feels like friday': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Monday%20feels%20like%20friday(%20acapila).mp3',
+  "fire in the night": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3"
   },
-  'one more song': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/One%20more%20song%20(%20acapila).mp3',
+  "electric tonight": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3"
   },
-  'tonight feels like forever': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20feels%20like%20forever(%20acapila).mp3',
+  "electric hearts": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3"
   },
-  'under the city lights': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Under%20the%20city%20lights%20(%20acapila).mp3',
+  "city after dark": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(Acapella).mp3"
   },
-  'we own this night': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20own%20this%20night(%20acapila).mp3',
+  "chasing the horizon": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3"
   },
-  'where love leads': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20love%20leads%20(acapila).mp3',
+  "born for the ride": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3"
   },
-  'you turned my world around': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(%20instrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/You%20turned%20my%20world%20around%20(acapila).mp3',
+  "beyond the city lights": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3"
   },
-  'what the road took': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20road%20took(intrumental).mp3',
-    acapella: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/What%20the%20rood%20took(Acapela).mp3',
+  "ashes on the highway": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(Acapella).mp3"
   },
-  'dardih chawi': {
-    instrumental: 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3',
+  "after the storm": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(Acapella).mp3"
   },
+  "after the last dance": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(Acapella).mp3"
+  },
+  "love looks good on us": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us(%20acapila).mp3"
+  },
+  "best part of my day": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(%20acapila).mp3"
+  },
+  "dancing into your heart": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart%20(acapila).mp3"
+  },
+  "drive me home tonight": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20acapila).mp3"
+  },
+  "every little thing": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20acapila).mp3"
+  },
+  "love found us dancing": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing(%20acapila).mp3"
+  },
+  "make our own sunshine": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20acapila).mp3"
+  },
+  "monday feels like friday": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20acapila).mp3"
+  },
+  "one more song": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20acapila).mp3"
+  },
+  "tonight feels like forever": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20acapila).mp3"
+  },
+  "under the city lights": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(%20acapila).mp3"
+  },
+  "we own this night": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night(%20acapila).mp3"
+  },
+  "where love leads": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(acapila).mp3"
+  },
+  "you turned my world around": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(acapila).mp3"
+  },
+  "what the road took": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took(intrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20rood%20took(Acapela).mp3"
+  },
+  "dardih chawi": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
+  },
+  "back to the fire": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(Acapella).mp3"
+  },
+  "instrumental": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/instrumental.mp3"
+  }
 };
 
 export function sanitizeStemMp3PreviewUrl(

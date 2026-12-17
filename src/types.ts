@@ -32,6 +32,8 @@ export interface Track {
   audioPreviewUrl?: string;
   instrumentalPreviewUrl?: string;
   acapellaPreviewUrl?: string;
+  releasedPreviewUrl?: string;
+  onlyInstrumental?: boolean;
   audioPreset?: 'drill_dark' | 'trap_808' | 'cinematic_noir' | 'ambient_dusk' | 'boombap_gritty';
   downloadFileUrl?: string; // High-res WAV/MP3 link or data URI
   downloadFileName?: string;

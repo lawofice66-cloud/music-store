@@ -4,13 +4,11 @@ import {
   Sparkles,
   ExternalLink,
   FileText,
-  Store,
   HelpCircle,
 } from 'lucide-react';
 import {
   CREEM_CONFIG,
   DEFAULT_HOW_TO_BUY_TEXT,
-  resolveCreemStoreUrl,
 } from '../config/creem';
 import { PaymentConfig } from '../types';
 
@@ -80,8 +78,6 @@ export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
     .filter(Boolean);
   const headingLine = lines[0] || 'HOW TO BUY';
   const stepLines = lines.slice(1);
-
-  const creemStoreUrl = resolveCreemStoreUrl(paymentConfig?.creemStoreUrl);
 
   return (
     <div className="space-y-4 mb-8">
@@ -179,36 +175,19 @@ export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[13px] text-neutral-200 leading-relaxed">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs text-neutral-200 leading-relaxed">
           {stepLines.length > 0 ? (
             stepLines.map((line, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-neutral-800/90 bg-black/40 px-3 py-2 font-medium text-neutral-100"
+                className="rounded-lg border border-neutral-800/80 bg-black/35 px-3 py-2 font-medium text-neutral-100"
               >
                 {line}
               </div>
             ))
           ) : (
-            <p className="whitespace-pre-line text-neutral-200 sm:col-span-2">{rawHowToBuy}</p>
+            <p className="whitespace-pre-line text-neutral-200 sm:col-span-2 lg:col-span-4">{rawHowToBuy}</p>
           )}
-        </div>
-
-        {/* Big Prominent SEE FULL STORE ON CREEM Button Directly Below HOW TO BUY */}
-        <div className="mt-4">
-          <a
-            href={creemStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            id="see-full-creem-store-btn"
-            className="w-full flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:via-yellow-300 hover:to-amber-400 px-5 py-3.5 text-sm sm:text-base font-black uppercase tracking-wide text-black shadow-xl shadow-amber-500/25 active:scale-[0.99] transition-all cursor-pointer"
-          >
-            <Store className="h-5 w-5 shrink-0" />
-            <span className="text-center">
-              SEE FULL STORE ON CREEM - VOIR TOUTE LA BOUTIQUE
-            </span>
-            <ExternalLink className="h-4 w-4 shrink-0" />
-          </a>
         </div>
       </div>
     </div>

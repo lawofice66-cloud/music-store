@@ -1,8 +1,22 @@
 // Cloudflare Pages Function: /api/audio-proxy
+// Strict same-origin R2 MP3 proxy (supports root /*.mp3 and /mp3/*.mp3, NEVER falls back to another song)
+function isAllowedMp3Path(rawPath: string): boolean {
+  if (!rawPath || !rawPath.startsWith('/') || rawPath.includes('..') || rawPath.includes('\\')) {
+    return false;
+  }
+  if (!/\.mp3$/i.test(rawPath)) {
+    return false;
+  }
+  const segments = rawPath.slice(1).split('/');
+  if (segments.length === 1) return segments[0].length > 4;
+  if (segments.length === 2) return segments[0] === 'mp3' && segments[1].length > 4;
+  return false;
+}
+
 export const onRequestGet: PagesFunction = async (context) => {
   const url = new URL(context.request.url);
   const rawPath = url.searchParams.get('path') || '';
-  if (!rawPath || !rawPath.startsWith('/mp3/')) {
+  if (!isAllowedMp3Path(rawPath)) {
     return new Response('Invalid audio path', { status: 400 });
   }
 
@@ -34,10 +48,7 @@ export const onRequestGet: PagesFunction = async (context) => {
     upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers });
   }
   if (upstream.status >= 400) {
-    upstream = await fetch(
-      'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3',
-      { headers }
-    );
+    return new Response('Audio preview not found', { status: 404 });
   }
 
   const respHeaders = new Headers(upstream.headers);
