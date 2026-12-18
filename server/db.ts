@@ -90,7 +90,11 @@ function loadDatabase(): DatabaseSchema {
               changed = true;
             }
           }
-          const officialCover = getR2CoverForTrack(t.title, t.coverImage);
+          const rawCoverInput =
+            !t.adminModified && typeof t.coverImage === 'string' && t.coverImage.startsWith('data:image/')
+              ? ''
+              : t.coverImage;
+          const officialCover = getR2CoverForTrack(t.title, rawCoverInput);
           if (t.coverImage !== officialCover) {
             t.coverImage = officialCover;
             changed = true;

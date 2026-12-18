@@ -18,7 +18,7 @@ import {
   sanitizeCatalogSection,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v32';
+const TRACKS_KEY = 'fallen75_tracks_v48';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v4';
@@ -27,7 +27,7 @@ const ORDERS_KEY = 'fallen75_orders_v1';
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 31; i++) {
+    for (let i = 1; i <= 47; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -294,23 +294,6 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
   const deletedSet = getDeletedTrackIds();
   const overrides = getAdminTrackOverrides();
 
-  // Persist any adminModified tracks present in rawTracks into overrides
-  try {
-    for (const t of rawTracks) {
-      if (t && t.id && Boolean(t.adminModified)) {
-        const normT = normalizeTrackTitle(t.title);
-        const { baseKey } = detectStemAndBaseTitle(t.title, t.category);
-        if (
-          !deletedSet.has(t.id) &&
-          (!normT || !deletedSet.has(`title:${normT}`)) &&
-          (!baseKey || !deletedSet.has(`base:${baseKey}`))
-        ) {
-          saveAdminTrackOverride(t);
-        }
-      }
-    }
-  } catch {}
-
   const isTrackDeleted = (t: any): boolean => {
     if (!t || !t.id) return true;
     if (DELETED_DUPLICATE_IDS.has(t.id) || deletedSet.has(t.id)) return true;
@@ -448,13 +431,16 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     const officialCover = getR2CoverForTrack(effectiveTitle, candidateCover);
 
     const rawAudio = (track.audioPreviewUrl || '').trim();
-    const hasValidAudio =
-      rawAudio.startsWith('/api/media/') ||
-      rawAudio.startsWith('/uploads/') ||
-      rawAudio.startsWith('http') ||
+    const isPersistentRemoteAudio =
+      rawAudio.startsWith('http://') ||
+      rawAudio.startsWith('https://') ||
       rawAudio.startsWith('data:');
+    const hasValidAudio =
+      isPersistentRemoteAudio ||
+      rawAudio.startsWith('/api/media/') ||
+      rawAudio.startsWith('/uploads/');
     const effectiveAudioUrl =
-      isAdminModified && hasValidAudio
+      isAdminModified && isPersistentRemoteAudio
         ? rawAudio
         : canonical?.audioPreviewUrl || (hasValidAudio ? rawAudio : '');
 
@@ -712,18 +698,13 @@ export function getStoredTracks(): Track[] {
   try {
     const raw = localStorage.getItem(TRACKS_KEY);
     if (!raw) {
-      const initial = normalizeTrackCatalog(INITIAL_TRACKS);
-      saveStoredTracks(initial);
-      return initial;
+      return normalizeTrackCatalog(INITIAL_TRACKS);
     }
     const parsed: Track[] = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) {
-      const initial = normalizeTrackCatalog(INITIAL_TRACKS);
-      saveStoredTracks(initial);
-      return initial;
+      return normalizeTrackCatalog(INITIAL_TRACKS);
     }
-    const normalized = normalizeTrackCatalog(parsed);
-    return normalized;
+    return normalizeTrackCatalog(parsed);
   } catch (e) {
     console.error('Error reading tracks from storage', e);
     return normalizeTrackCatalog(INITIAL_TRACKS);
@@ -732,11 +713,6 @@ export function getStoredTracks(): Track[] {
 
 export function saveStoredTracks(tracks: Track[]): void {
   try {
-    for (const t of tracks) {
-      if (t && t.id && Boolean(t.adminModified)) {
-        saveAdminTrackOverride(t);
-      }
-    }
     localStorage.setItem(TRACKS_KEY, JSON.stringify(tracks));
   } catch (e) {
     console.error('Error saving tracks to storage', e);

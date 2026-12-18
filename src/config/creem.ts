@@ -1,5 +1,3 @@
-import { EMBEDDED_COVERS } from '../data/embeddedCovers';
-
 export interface TrackCreemLink {
   url: string;
   label: string;
@@ -839,22 +837,18 @@ export const R2_COVER_MAP: Record<string, string> = {
   'ton sourire est une lumiere': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673692040_image_20261204_171309.jpg',
   'instrumental': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/instrumental%20(2).jpg',
   'on va ecrire notre histoire': 'https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673962589_image_20261204_132250_3.jpg',
+  'aux caraibes avec toi': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_132314.jpg',
+  'aux caraibe avec toi': 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_132314.jpg',
 };
 
 const DEFAULT_FALLBACK_COVER = 'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg';
 
 export function resolveEmbeddedCover(url?: string): string | undefined {
   if (!url) return undefined;
-  if (EMBEDDED_COVERS[url]) return EMBEDDED_COVERS[url];
-  if (
-    url.startsWith('/covers/') ||
-    url.startsWith('/api/media/') ||
-    url.startsWith('/uploads/')
-  ) {
+  if (url.startsWith('/covers/')) {
     const filename = url.split('/').pop() || '';
     const cleanName = filename.replace(/^\d+_/, '');
-    const key = `/covers/${cleanName}`;
-    if (EMBEDDED_COVERS[key]) return EMBEDDED_COVERS[key];
+    return cleanName ? `/covers/${cleanName}` : url;
   }
   return undefined;
 }

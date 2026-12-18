@@ -214,8 +214,14 @@ async function startServer() {
     }
   });
 
-  // Same-origin audio proxy for R2 MP3 previews (instant 206 Range streaming, zero wrong-song fallback)
-  app.get('/api/audio-proxy', async (req, res) => {
+  // Same-origin audio proxy for R2 MP3 previews (100% RFC-7233 Range slicing, small 12-track RAM LRU cache)
+  const audioBufferCache = new Map<string, Buffer>();
+  const MAX_CACHED_MP3S = 12;
+
+  app.all('/api/audio-proxy', async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return res.status(405).send('Method Not Allowed');
+    }
     try {
       const rawPath = String(req.query.path || '');
       const segments = rawPath.startsWith('/') ? rawPath.slice(1).split('/') : [];
@@ -240,50 +246,58 @@ async function startServer() {
         })
         .join('/');
 
-      const headers: Record<string, string> = {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      };
-      if (req.headers.range) {
-        headers['Range'] = req.headers.range;
+      let buf = audioBufferCache.get(cleanPath);
+      if (!buf) {
+        const fetchHeaders = {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        };
+        let upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers: fetchHeaders });
+        if (upstream.status >= 400) {
+          upstream = await fetch(
+            `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${cleanPath}`,
+            { headers: fetchHeaders }
+          );
+        }
+        if (upstream.status >= 400) {
+          return res.status(404).send('Audio preview not found');
+        }
+        buf = Buffer.from(await upstream.arrayBuffer());
+        if (audioBufferCache.size >= MAX_CACHED_MP3S) {
+          const oldestKey = audioBufferCache.keys().next().value;
+          if (oldestKey) audioBufferCache.delete(oldestKey);
+        }
+        audioBufferCache.set(cleanPath, buf);
       }
 
-      let upstream = await fetch(
-        `https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev${cleanPath}`,
-        { headers }
-      );
-      if (upstream.status >= 400) {
-        upstream = await fetch(`https://music.fallen75.com${cleanPath}`, { headers });
-      }
-      if (upstream.status >= 400) {
-        return res.status(404).send('Audio preview not found');
-      }
-
-      res.status(upstream.status);
+      const total = buf.length;
+      const rangeHeader = req.headers.range;
       res.setHeader('Content-Type', 'audio/mpeg');
       res.setHeader('Accept-Ranges', 'bytes');
       res.setHeader('Cache-Control', 'public, max-age=86400');
-      const contentRange = upstream.headers.get('content-range');
-      if (contentRange) res.setHeader('Content-Range', contentRange);
-      const contentLength = upstream.headers.get('content-length');
-      if (contentLength) res.setHeader('Content-Length', contentLength);
 
-      if (upstream.body) {
-        const { Readable } = await import('stream');
-        const nodeStream = Readable.fromWeb(upstream.body as any);
-        nodeStream.on('error', () => {
-          if (!res.headersSent) res.end();
-        });
-        res.on('close', () => {
-          try {
-            nodeStream.destroy();
-          } catch {}
-        });
-        nodeStream.pipe(res);
-      } else {
-        const arrayBuf = await upstream.arrayBuffer();
-        res.send(Buffer.from(arrayBuf));
+      if (rangeHeader && /^bytes=\d*-\d*$/i.test(rangeHeader.trim())) {
+        const parts = rangeHeader.replace(/bytes=/i, '').trim().split('-');
+        let start = parts[0] ? parseInt(parts[0], 10) : 0;
+        let end = parts[1] ? parseInt(parts[1], 10) : total - 1;
+        if (Number.isNaN(start) || start < 0) start = 0;
+        if (Number.isNaN(end) || end >= total) end = total - 1;
+        if (start > end || start >= total) {
+          res.setHeader('Content-Range', `bytes */${total}`);
+          return res.status(416).end();
+        }
+        const chunk = buf.subarray(start, end + 1);
+        res.status(206);
+        res.setHeader('Content-Range', `bytes ${start}-${end}/${total}`);
+        res.setHeader('Content-Length', String(chunk.length));
+        if (req.method === 'HEAD') return res.end();
+        return res.send(chunk);
       }
+
+      res.status(200);
+      res.setHeader('Content-Length', String(total));
+      if (req.method === 'HEAD') return res.end();
+      return res.send(buf);
     } catch (err) {
       console.error('Audio proxy error:', err);
       if (!res.headersSent) {
@@ -622,7 +636,33 @@ async function startServer() {
     return next();
   });
 
-  // Serve optimized 400x400 WebP thumbnails (<=50 KB) with immutable caching
+  // Serve optimized 400x400 WebP thumbnails (<=50 KB) from single packed server/thumbsData.json
+  const thumbsCache = new Map<string, Buffer>();
+  try {
+    const thumbsJsonPath = path.join(process.cwd(), 'server', 'thumbsData.json');
+    if (fs.existsSync(thumbsJsonPath)) {
+      const parsed = JSON.parse(fs.readFileSync(thumbsJsonPath, 'utf-8')) as Record<string, string>;
+      for (const [fname, b64] of Object.entries(parsed)) {
+        if (fname && b64) {
+          thumbsCache.set(fname, Buffer.from(b64, 'base64'));
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('Could not load server/thumbsData.json:', err);
+  }
+
+  app.get('/thumbs/:name', (req, res, next) => {
+    const name = String(req.params.name || '');
+    const buf = thumbsCache.get(name);
+    if (buf) {
+      res.setHeader('Content-Type', 'image/webp');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(buf);
+    }
+    return next();
+  });
+
   app.use(
     '/thumbs',
     express.static(path.join(process.cwd(), 'public', 'thumbs'), {

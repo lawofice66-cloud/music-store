@@ -52,16 +52,7 @@ export async function apiFetchTracks(): Promise<Track[]> {
       const data = await res.json();
       if (Array.isArray(data)) {
         const deletedIds = getDeletedTrackIds();
-        const localTracks = getStoredTracks();
         const adminOverrides = getAdminTrackOverrides();
-        const localAdminModified = new Map<string, Track>();
-        for (const t of localTracks) {
-          if (Boolean((t as any).adminModified)) {
-            localAdminModified.set(t.id, t);
-            const norm = normalizeTrackTitle(t.title);
-            if (norm) localAdminModified.set(`title:${norm}`, t);
-          }
-        }
 
         const filteredData = data.filter((track: any) => {
           if (!track || !track.id) return false;
@@ -88,13 +79,9 @@ export async function apiFetchTracks(): Promise<Track[]> {
 
         const mergedRaw = combinedRaw.map((track: any) => {
           const normTitle = normalizeTrackTitle(track.title);
-          const storedOverride =
+          const effectiveOverride =
             adminOverrides[track.id] ||
             (normTitle ? adminOverrides[`title:${normTitle}`] : undefined);
-          const localOverride =
-            localAdminModified.get(track.id) ||
-            (normTitle ? localAdminModified.get(`title:${normTitle}`) : undefined);
-          const effectiveOverride = storedOverride || localOverride;
 
           // If the live server (Cloudflare R2 _admin/data.json + D1) already has a newer or equal
           // saved version of this track, trust the persistent server copy over stale browser cache!
@@ -174,7 +161,7 @@ export async function apiFetchTracks(): Promise<Track[]> {
           return track;
         });
         const normalized = normalizeTrackCatalog(mergedRaw);
-        saveStoredTracks(normalized); // keep local mirror
+        setTimeout(() => saveStoredTracks(normalized), 400);
         return normalized;
       }
     }

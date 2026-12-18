@@ -86,7 +86,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
               }
             }}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
 
@@ -148,14 +148,14 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           </div>
         </div>
 
-        {/* Native Browser Audio Player directly under the cover (0 bytes loaded before click) */}
+        {/* Native Browser Audio Player directly under the cover (natural height, 0 bytes before click) */}
         {directAudioSrc && (
           <div className="mt-3">
             <audio
               controls
               preload="none"
               src={directAudioSrc}
-              className="w-full h-9 rounded-md [color-scheme:dark]"
+              className="w-full block [color-scheme:dark]"
             />
           </div>
         )}

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { Track, PaymentConfig, Order } from './types';
 import {
   getStoredTracks,
@@ -31,14 +31,19 @@ import { TrackCard } from './components/TrackCard';
 import { ProductCard } from './components/ProductCard';
 import { PaymentModal } from './components/PaymentModal';
 import { OrderStatusModal } from './components/OrderStatusModal';
-import { AdminPanel } from './components/AdminPanel';
 import { CloudflareGuideModal } from './components/CloudflareGuideModal';
 import { ContactModal } from './components/ContactModal';
 import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
-import { LicensesPdfViewerPage } from './components/LicensesPdfViewerPage';
 import { FeaturedPackCards } from './components/FeaturedPackCards';
+
+const AdminPanel = lazy(() =>
+  import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel }))
+);
+const LicensesPdfViewerPage = lazy(() =>
+  import('./components/LicensesPdfViewerPage').then((m) => ({ default: m.LicensesPdfViewerPage }))
+);
 import {
   CREEM_CONFIG,
   getTrackCreemLink,
@@ -87,7 +92,11 @@ function getInitialViewFromPath(): 'store' | 'admin' | 'privacy' | 'terms' {
 
 export default function App() {
   if (isLicensesPdfPage()) {
-    return <LicensesPdfViewerPage />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#090a0f]" />}>
+        <LicensesPdfViewerPage />
+      </Suspense>
+    );
   }
   return <StoreApp />;
 }
@@ -195,16 +204,35 @@ function StoreApp() {
         if (!mounted) return;
 
         if (fetchedTracks && fetchedTracks.length > 0) {
-          setTracks(fetchedTracks);
-          saveStoredTracks(fetchedTracks);
+          const catalogSig = (list: Track[]) =>
+            list
+              .map((t) =>
+                [
+                  t.id,
+                  t.title,
+                  t.status,
+                  t.price,
+                  t.coverImage,
+                  t.audioPreviewUrl,
+                  t.instrumentalPreviewUrl,
+                  t.acapellaPreviewUrl,
+                  t.releasedPreviewUrl,
+                  t.creemUrl,
+                  t.creemInstrumentalUrl,
+                  t.creemAcapellaUrl,
+                  t.creemStemsMidiUrl,
+                ].join('|')
+              )
+              .join(';;');
+          setTracks((prev) =>
+            catalogSig(prev) === catalogSig(fetchedTracks) ? prev : fetchedTracks
+          );
         }
         if (fetchedConfig) {
           setPaymentConfig(fetchedConfig);
-          saveStoredPaymentConfig(fetchedConfig);
         }
         if (fetchedOrders && fetchedOrders.length > 0) {
           setOrders(fetchedOrders);
-          saveStoredOrders(fetchedOrders);
         }
       } catch (err) {
         console.warn('Backend sync in progress:', err);
@@ -519,18 +547,20 @@ function StoreApp() {
         <LegalPage page={activeView} onNavigate={navigateTo} />
       ) : activeView === 'admin' ? (
         <main className="flex-1">
-          <AdminPanel
-            tracks={tracks}
-            paymentConfig={paymentConfig}
-            orders={orders}
-            onUpdateTracks={handleUpdateTracks}
-            onUpdatePaymentConfig={handleUpdatePaymentConfig}
-            onUpdateOrders={handleUpdateOrders}
-            onExportBackup={handleExportBackup}
-            onImportBackup={handleImportBackup}
-            onResetData={handleResetData}
-            onOpenStore={() => navigateTo('store')}
-          />
+          <Suspense fallback={<div className="min-h-screen bg-[#090a0f]" />}>
+            <AdminPanel
+              tracks={tracks}
+              paymentConfig={paymentConfig}
+              orders={orders}
+              onUpdateTracks={handleUpdateTracks}
+              onUpdatePaymentConfig={handleUpdatePaymentConfig}
+              onUpdateOrders={handleUpdateOrders}
+              onExportBackup={handleExportBackup}
+              onImportBackup={handleImportBackup}
+              onResetData={handleResetData}
+              onOpenStore={() => navigateTo('store')}
+            />
+          </Suspense>
         </main>
       ) : (
         <main className="flex-1 pb-16">
@@ -793,7 +823,7 @@ function StoreApp() {
                           buyUrl={buyUrl}
                           buyLabel="BUY Instrumental $30"
                           previewUrl={previewUrl}
-                          priority={idx < INITIAL_SECTION_COUNT}
+                          priority={false}
                           isLiked={likedTrackIds.has(track.id)}
                           onToggleLike={handleToggleLike}
                         />
@@ -863,7 +893,7 @@ function StoreApp() {
                           buyUrl={buyUrl}
                           buyLabel="BUY Acapella $5"
                           previewUrl={previewUrl}
-                          priority={idx < INITIAL_SECTION_COUNT}
+                          priority={false}
                           isLiked={likedTrackIds.has(track.id)}
                           onToggleLike={handleToggleLike}
                         />
@@ -933,7 +963,7 @@ function StoreApp() {
                           buyUrl={buyUrl}
                           buyLabel="BUY Released $2 - MP3"
                           previewUrl={previewUrl}
-                          priority={idx < INITIAL_SECTION_COUNT}
+                          priority={false}
                           isLiked={likedTrackIds.has(track.id)}
                           onToggleLike={handleToggleLike}
                         />
@@ -1002,7 +1032,7 @@ function StoreApp() {
                           kind="stems_midi"
                           buyUrl={buyUrl}
                           buyLabel="BUY STEMS + MIDI $50"
-                          priority={idx < INITIAL_SECTION_COUNT}
+                          priority={false}
                           isLiked={likedTrackIds.has(track.id)}
                           onToggleLike={handleToggleLike}
                         />

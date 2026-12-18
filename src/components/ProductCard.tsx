@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ShoppingCart,
   FileText,
@@ -28,7 +28,7 @@ interface ProductCardProps {
   onToggleLike?: (track: Track) => void;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({
+const ProductCardInner: React.FC<ProductCardProps> = ({
   track,
   kind,
   buyUrl,
@@ -40,51 +40,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onToggleLike,
 }) => {
   const originalCover = (track.coverImage || (track as any).cover || '').trim();
-  const optimizedThumb = getCardThumbnailUrl(originalCover, track.id);
-  const [useFallbackCover, setUseFallbackCover] = useState(false);
+  const preferredCover = getCardThumbnailUrl(originalCover, track.id) || originalCover;
+  const [imgSrc, setImgSrc] = useState(preferredCover);
   const [imgFailed, setImgFailed] = useState(false);
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const [shouldLoadImg, setShouldLoadImg] = useState(priority);
-  const cardRef = useRef<HTMLElement | null>(null);
 
-  const activeCoverSrc =
-    useFallbackCover || !optimizedThumb ? originalCover : optimizedThumb;
-
-  // Reset image states if track cover changes (e.g. edited in AdminPanel)
   useEffect(() => {
-    setUseFallbackCover(false);
+    setImgSrc(preferredCover);
     setImgFailed(false);
-    setImgLoaded(false);
-  }, [originalCover, track.id]);
-
-  // Preload cards 600px BEFORE they enter the viewport (priority cards load immediately)
-  useEffect(() => {
-    if (priority) {
-      setShouldLoadImg(true);
-      return;
-    }
-    if (shouldLoadImg) return;
-    const node = cardRef.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setShouldLoadImg(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoadImg(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '600px 0px' }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [priority, shouldLoadImg]);
+  }, [preferredCover]);
 
   const handleImgError = () => {
-    if (!useFallbackCover && optimizedThumb && originalCover && optimizedThumb !== originalCover) {
-      setUseFallbackCover(true);
+    if (originalCover && imgSrc !== originalCover) {
+      setImgSrc(originalCover);
     } else {
       setImgFailed(true);
     }
@@ -103,34 +70,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   if (kind === 'stems_midi') {
     return (
       <article
-        ref={cardRef}
         id={`product-card-${kind}-${track.id}`}
-        className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-[#11131d] p-3 transition-all duration-200 hover:border-amber-500/45 hover:-translate-y-0.5"
+        className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-[#11131d] p-3 transition-colors duration-200 hover:border-amber-500/45"
       >
         <div className="flex items-center gap-3">
-          {/* Reduced Square Thumbnail for STEMS + MIDI with soft gray placeholder */}
+          {/* Reduced Square Thumbnail for STEMS + MIDI */}
           <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-800/80 border border-neutral-800/80">
-            {activeCoverSrc && !imgFailed && shouldLoadImg ? (
+            {imgSrc && !imgFailed ? (
               <img
-                src={activeCoverSrc}
+                src={imgSrc}
                 alt={track.title}
                 width={96}
                 height={96}
                 referrerPolicy="no-referrer"
-                loading={priority ? 'eager' : 'lazy'}
+                loading="eager"
                 decoding="async"
-                onLoad={() => setImgLoaded(true)}
                 onError={handleImgError}
-                className={`h-full w-full object-cover transition-all duration-200 group-hover:scale-[1.04] ${
-                  imgLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
+                className="h-full w-full object-cover"
               />
-            ) : imgFailed ? (
+            ) : (
               <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-[#161926] to-neutral-950 p-2 text-center">
                 <Disc3 className="h-6 w-6 text-amber-400/70" />
               </div>
-            ) : (
-              <div className="h-full w-full bg-neutral-800/80" aria-hidden="true" />
             )}
           </div>
 
@@ -181,42 +142,35 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <article
-      ref={cardRef}
       id={`product-card-${kind}-${track.id}`}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-[#11131d] p-3.5 transition-all duration-200 hover:border-amber-500/45 hover:-translate-y-0.5"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-[#11131d] p-3.5 transition-colors duration-200 hover:border-amber-500/45"
     >
       <div>
-        {/* Compact WebP Cover Artwork (<=50 KB) with subtle gray placeholder & 600px preloading */}
+        {/* Direct Cover Artwork (always visible, zero opacity-0 lock, zero 404 thumb dependency) */}
         <div className="relative h-40 sm:h-44 w-full overflow-hidden rounded-lg bg-neutral-800/80 border border-neutral-800/80">
-          {activeCoverSrc && !imgFailed && shouldLoadImg ? (
+          {imgSrc && !imgFailed ? (
             <img
-              src={activeCoverSrc}
+              src={imgSrc}
               alt={track.title}
               width={400}
               height={400}
               referrerPolicy="no-referrer"
-              loading={priority ? 'eager' : 'lazy'}
+              loading="eager"
               decoding="async"
-              fetchPriority={priority && highlightLabel ? 'high' : 'auto'}
-              onLoad={() => setImgLoaded(true)}
               onError={handleImgError}
-              className={`h-full w-full object-cover transition-all duration-200 group-hover:scale-[1.03] ${
-                imgLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
+              className="h-full w-full object-cover"
             />
-          ) : imgFailed ? (
+          ) : (
             <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-[#161926] to-neutral-950 p-4 text-center">
               <Disc3 className="h-9 w-9 text-amber-400/70 mb-2" />
               <span className="text-xs font-bold text-neutral-300 line-clamp-2">
                 {track.title}
               </span>
             </div>
-          ) : (
-            <div className="h-full w-full bg-neutral-800/80" aria-hidden="true" />
           )}
 
           {/* Subtle bottom scrim for legibility */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
           {/* Optional single subtle highlight label (e.g. Just Dropped) */}
           {highlightLabel && (
@@ -245,14 +199,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
         </div>
 
-        {/* Native Browser Audio Player directly under the cover (0 bytes loaded before click) */}
+        {/* Native Browser Audio Player directly under the cover (natural height, 0 bytes before click) */}
         {directAudioSrc && (
           <div className="mt-2.5">
             <audio
               controls
               preload="none"
               src={directAudioSrc}
-              className="w-full h-9 rounded-md [color-scheme:dark]"
+              className="w-full block [color-scheme:dark]"
             />
           </div>
         )}
@@ -303,3 +257,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     </article>
   );
 };
+
+export const ProductCard = React.memo(
+  ProductCardInner,
+  (prev, next) =>
+    prev.track.id === next.track.id &&
+    prev.track.title === next.track.title &&
+    prev.track.coverImage === next.track.coverImage &&
+    prev.kind === next.kind &&
+    prev.buyUrl === next.buyUrl &&
+    prev.buyLabel === next.buyLabel &&
+    prev.previewUrl === next.previewUrl &&
+    prev.priority === next.priority &&
+    prev.isLiked === next.isLiked &&
+    prev.highlightLabel === next.highlightLabel
+);
