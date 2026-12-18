@@ -538,6 +538,19 @@ async function startServer() {
     fileStream.pipe(res);
   });
 
+  app.get(['/api/download/thumbs-zip', '/fallen75-thumbs-r2.zip'], (_req, res) => {
+    const zipPath = path.join(process.cwd(), 'public', 'fallen75-thumbs-r2.zip');
+    if (!fs.existsSync(zipPath)) {
+      return res.status(404).json({
+        error: 'Le ZIP des 101 miniatures WebP est introuvable.',
+      });
+    }
+    res.setHeader('Content-Disposition', 'attachment; filename="fallen75-thumbs-r2.zip"');
+    res.setHeader('Content-Type', 'application/zip');
+    const fileStream = fs.createReadStream(zipPath);
+    fileStream.pipe(res);
+  });
+
   // Serve official 7-page English licenses PDF for direct Creem Delivery download
   app.get('/FALLEN75_Official_Licenses_2026.pdf', (_req, res) => {
     const publicPdf = path.join(process.cwd(), 'public', 'FALLEN75_Official_Licenses_2026.pdf');
@@ -608,6 +621,22 @@ async function startServer() {
     }
     return next();
   });
+
+  // Serve optimized 400x400 WebP thumbnails (<=50 KB) with immutable caching
+  app.use(
+    '/thumbs',
+    express.static(path.join(process.cwd(), 'public', 'thumbs'), {
+      maxAge: '1y',
+      immutable: true,
+    })
+  );
+  app.use(
+    '/thumbs',
+    express.static(path.join(process.cwd(), 'dist', 'thumbs'), {
+      maxAge: '1y',
+      immutable: true,
+    })
+  );
 
   // --- VITE & STATIC FILES SERVING ---
   if (process.env.NODE_ENV !== 'production') {

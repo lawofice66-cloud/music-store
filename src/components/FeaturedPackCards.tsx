@@ -8,9 +8,10 @@ import {
 } from 'lucide-react';
 import {
   CREEM_CONFIG,
-  DEFAULT_HOW_TO_BUY_TEXT,
+  upgradeHowToBuyText,
 } from '../config/creem';
 import { PaymentConfig } from '../types';
+import { getCardThumbnailUrl } from '../data/coverThumbMap';
 
 interface FeaturedPackCardsProps {
   paymentConfig?: PaymentConfig;
@@ -71,7 +72,7 @@ const FEATURED_PACK_CARDS: PackCardItem[] = [
 export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
   paymentConfig,
 }) => {
-  const rawHowToBuy = (paymentConfig?.howToBuyText || DEFAULT_HOW_TO_BUY_TEXT).trim();
+  const rawHowToBuy = upgradeHowToBuyText(paymentConfig?.howToBuyText);
   const lines = rawHowToBuy
     .split('\n')
     .map((l) => l.trim())
@@ -94,12 +95,21 @@ export const FeaturedPackCards: React.FC<FeaturedPackCardsProps> = ({
           >
             <div className="flex items-start gap-3">
               {/* Compact Square Cover Thumbnail */}
-              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-900 border border-neutral-800">
+              <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-800/80 border border-neutral-800">
                 <img
-                  src={card.coverImage}
+                  src={getCardThumbnailUrl(card.coverImage)}
                   alt={card.coverAlt}
+                  width={96}
+                  height={96}
+                  onError={(e) => {
+                    const el = e.currentTarget;
+                    if (el.src !== card.coverImage) {
+                      el.src = card.coverImage;
+                    }
+                  }}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                 />
                 <div className="absolute top-1 right-1 flex items-center gap-0.5 rounded bg-amber-500/95 px-1 py-0.5 text-[9px] font-black text-black shadow">
                   <Sparkles className="h-2.5 w-2.5" />

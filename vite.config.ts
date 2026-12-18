@@ -33,17 +33,7 @@ function fallen75BuildSyncPlugin(): Plugin {
         fs.writeFileSync(embeddedPath, content, 'utf-8');
       }
 
-      // 2. Self-heal src/utils/storage.ts cache version if older
-      const storagePath = path.resolve(__dirname, 'src/utils/storage.ts');
-      if (fs.existsSync(storagePath)) {
-        const storageCode = fs.readFileSync(storagePath, 'utf-8');
-        const updatedStorage = storageCode.replace(/fallen75_tracks_v\d+/, 'fallen75_tracks_v21');
-        if (updatedStorage !== storageCode) {
-          fs.writeFileSync(storagePath, updatedStorage, 'utf-8');
-        }
-      }
-
-      // 3. Self-heal src/config/creem.ts if GitHub had an older version without resolveEmbeddedCover
+      // 2. Self-heal src/config/creem.ts if GitHub had an older version without resolveEmbeddedCover
       const creemPath = path.resolve(__dirname, 'src/config/creem.ts');
       if (fs.existsSync(creemPath)) {
         let creemCode = fs.readFileSync(creemPath, 'utf-8');
@@ -84,6 +74,8 @@ function fallen75BuildSyncPlugin(): Plugin {
   };
 }
 
+const BUILD_VERSION = 'v38';
+
 export default defineConfig(() => {
   return {
     plugins: [fallen75BuildSyncPlugin(), react(), tailwindcss()],
@@ -92,9 +84,18 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          entryFileNames: `assets/f75-${BUILD_VERSION}-[name]-[hash].js`,
+          chunkFileNames: `assets/f75-${BUILD_VERSION}-[name]-[hash].js`,
+          assetFileNames: `assets/f75-${BUILD_VERSION}-[name]-[hash][extname]`,
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},

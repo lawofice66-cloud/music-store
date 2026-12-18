@@ -9,22 +9,26 @@
     <meta property="og:description" content="Official beat store by FALLEN75 on fallen75.com. Buy Released MP3 ($2.00), Unreleased 24-bit WAV ($15.00), 10-Track Pack ($60.00), and Lifetime License ($100.00) via Creem." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="app-version" content="2026-12-13-v29" />
-    <link rel="preconnect" href="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev" crossorigin>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="app-version" content="2026-12-18-v38" />
+    <link rel="preconnect" href="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev">
     <link rel="dns-prefetch" href="https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev">
-    <link rel="preconnect" href="https://music.fallen75.com" crossorigin>
+    <link rel="preconnect" href="https://music.fallen75.com">
     <link rel="dns-prefetch" href="https://music.fallen75.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
       (function () {
-        var SITE_VERSION = '2026-12-13-v29';
+        var SITE_VERSION = '2026-12-18-v38';
         try {
           if (localStorage.getItem('fallen75_site_version') !== SITE_VERSION) {
-            for (var i = 1; i <= 25; i++) {
+            for (var i = 1; i <= 31; i++) {
               localStorage.removeItem('fallen75_tracks_v' + i);
             }
+            localStorage.removeItem('fallen75_payment_config_v3');
             if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
               navigator.serviceWorker.getRegistrations().then(function (regs) {
                 regs.forEach(function (reg) { reg.unregister(); });
@@ -38,6 +42,22 @@
             localStorage.setItem('fallen75_site_version', SITE_VERSION);
           }
         } catch (e) {}
+
+        // Native single-audio rule: when one <audio> starts playing, pause all others (no React re-render)
+        document.addEventListener(
+          'play',
+          function (event) {
+            var current = event.target;
+            if (!current || current.tagName !== 'AUDIO') return;
+            var audios = document.getElementsByTagName('audio');
+            for (var i = 0; i < audios.length; i++) {
+              if (audios[i] !== current && !audios[i].paused) {
+                audios[i].pause();
+              }
+            }
+          },
+          true
+        );
 
         function isExtensionError(source, message, stack) {
           var src = String(source || '');

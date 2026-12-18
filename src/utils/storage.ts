@@ -13,23 +13,25 @@ import {
   CANONICAL_STEMS_MIDI_LINKS,
   resolveTrackStemPreviewUrls,
   DEFAULT_HOW_TO_BUY_TEXT,
+  upgradeHowToBuyText,
   resolveCreemStoreUrl,
   sanitizeCatalogSection,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v30';
+const TRACKS_KEY = 'fallen75_tracks_v32';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
-const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v3';
+const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v4';
 const ORDERS_KEY = 'fallen75_orders_v1';
 
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 29; i++) {
+    for (let i = 1; i <= 31; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
+    localStorage.removeItem('fallen75_payment_config_v3');
   } catch {}
 }
 cleanLegacyStorageKeys();
@@ -754,7 +756,7 @@ export function getStoredPaymentConfig(): PaymentConfig {
       ...config,
       howToBuyText:
         config.howToBuyText && config.howToBuyText.trim()
-          ? config.howToBuyText
+          ? upgradeHowToBuyText(config.howToBuyText)
           : DEFAULT_HOW_TO_BUY_TEXT,
       creemStoreUrl: resolveCreemStoreUrl(config.creemStoreUrl),
       creem: {

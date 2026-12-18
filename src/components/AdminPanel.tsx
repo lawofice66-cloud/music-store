@@ -1458,7 +1458,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                               }
                               className="h-3.5 w-3.5 rounded accent-amber-500"
                             />
-                            <span>Instrumental uniquement (afficher seulement dans Section 2 INSTRUMENTALS)</span>
+                            <span>Instrumental only (show only in Section 2 INSTRUMENTALS)</span>
                           </label>
                         </div>
 
@@ -1645,24 +1645,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         </div>
                       </div>
 
-                      {/* 7. 4 CHAMPS URL PREVIEW R2 SÉPARÉS (CHANSON / INSTRUMENTAL / ACAPELLA / RELEASED) */}
+                      {/* 7. 4 SEPARATE R2 PREVIEW URL FIELDS (SONG / INSTRUMENTAL / ACAPELLA / RELEASED) */}
                       <div className="rounded-2xl border border-amber-500/30 bg-[#0a0b12] p-4 space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <label className="block text-xs font-black text-amber-400 uppercase tracking-wider">
-                            7. URLs Preview MP3 30s R2 (4 champs séparés — aucun morceau de secours)
+                            7. R2 30s MP3 Preview URLs (4 separate fields — zero fallback)
                           </label>
                           <span className="text-[10px] font-mono text-emerald-400">
-                            Permanent R2 · Vide = pas de bouton Preview
+                            Direct R2 · Empty = no Preview button
                           </span>
                         </div>
 
-                        {/* 7A. URL Preview Chanson R2 */}
+                        {/* 7A. Song Preview R2 URL */}
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-white">
-                              🎵 1. URL Preview Chanson R2 (Section 1 COMPLETE SONGS)
+                              🎵 1. Song Preview R2 URL (Section 1 COMPLETE SONGS)
                             </label>
-                            <span className="text-[10px] font-mono text-neutral-400">MP3 voix uniquement</span>
+                            <span className="text-[10px] font-mono text-neutral-400">Full song 30s MP3</span>
                           </div>
                           <div className="flex gap-2">
                             <input
@@ -1688,14 +1688,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2 text-xs text-amber-300 flex items-center justify-between">
                               <span className="flex items-center gap-2 font-bold">
                                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-                                Uploading Chanson MP3 to R2...
+                                Uploading Song 30s MP3 to R2...
                               </span>
                               <span>{audioUploadProgress}%</span>
                             </div>
                           ) : (
                             <label className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20 transition-all">
                               <Upload className="h-3.5 w-3.5" />
-                              <span>Upload Chanson 30s MP3 (R2)</span>
+                              <span>Upload Song 30s MP3 (R2)</span>
                               <input
                                 type="file"
                                 accept="audio/mp3,audio/mpeg"
@@ -1708,20 +1708,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           {trackForm.audioPreviewUrl && (
                             <audio
                               controls
+                              preload="none"
                               src={trackForm.audioPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />
                           )}
                         </div>
 
-                        {/* 7B. URL Preview Instrumental R2 */}
+                        {/* 7B. Instrumental Preview R2 URL */}
                         <div className="pt-3 border-t border-neutral-800/80 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-amber-300">
-                              🎹 2. URL Preview Instrumental R2 (Section 2 INSTRUMENTALS)
+                              🎹 2. Instrumental Preview R2 URL (Section 2 INSTRUMENTALS)
                             </label>
                             <span className="text-[10px] font-mono text-neutral-400">
-                              Vide = bouton BUY seul (sans Preview)
+                              Empty = BUY button only (no Preview)
                             </span>
                           </div>
                           <div className="flex gap-2">
@@ -1767,20 +1768,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           {trackForm.instrumentalPreviewUrl && (
                             <audio
                               controls
+                              preload="none"
                               src={trackForm.instrumentalPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />
                           )}
                         </div>
 
-                        {/* 7C. URL Preview Acapella R2 */}
+                        {/* 7C. Acapella Preview R2 URL */}
                         <div className="pt-3 border-t border-neutral-800/80 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-amber-300">
-                              🎙️ 3. URL Preview Acapella R2 (Section 3 ACAPELLAS)
+                              🎙️ 3. Acapella Preview R2 URL (Section 3 ACAPELLAS)
                             </label>
                             <span className="text-[10px] font-mono text-neutral-400">
-                              Vide = bouton BUY seul (sans Preview)
+                              Empty = BUY button only (no Preview)
                             </span>
                           </div>
                           <div className="flex gap-2">
@@ -1826,20 +1828,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           {trackForm.acapellaPreviewUrl && (
                             <audio
                               controls
+                              preload="none"
                               src={trackForm.acapellaPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />
                           )}
                         </div>
 
-                        {/* 7D. URL Preview Released R2 */}
+                        {/* 7D. Released Preview R2 URL */}
                         <div className="pt-3 border-t border-neutral-800/80 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <label className="block text-xs font-bold text-rose-300">
-                              💿 4. URL Preview Released R2 (Section 4 RELEASED $2)
+                              💿 4. Released Preview R2 URL (Section 4 RELEASED $2)
                             </label>
                             <span className="text-[10px] font-mono text-neutral-400">
-                              MP3 30s pour les titres Released $2
+                              30s MP3 preview for Released $2 tracks
                             </span>
                           </div>
                           <div className="flex gap-2">
@@ -1885,6 +1888,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           {trackForm.releasedPreviewUrl && (
                             <audio
                               controls
+                              preload="none"
                               src={trackForm.releasedPreviewUrl}
                               className="w-full h-8 rounded-lg"
                             />

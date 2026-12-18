@@ -24,9 +24,7 @@ import {
   getLocalLikedTrackIds,
   saveLocalLikedTrackId,
   apiToggleLike,
-  apiRecordPlay,
 } from './utils/api';
-import { audioEngine } from './utils/audioSynth';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TrackCard } from './components/TrackCard';
@@ -53,6 +51,7 @@ import {
   ArrowUpDown,
   ChevronDown,
   ChevronUp,
+  ArrowUp,
   Store,
   ExternalLink,
 } from 'lucide-react';
@@ -137,44 +136,49 @@ function StoreApp() {
     setIsLicenseModalOpen(true);
   };
 
-  // Store Filtering, Search & 5-Section Collapse State (4 visible per section by default)
+  // Store Filtering, Search & 5-Section Incremental Pagination (4 visible initially = 23 cards max with 3 Just Dropped; +8 per Show More)
+  const INITIAL_SECTION_COUNT = 4;
+  const SHOW_MORE_INCREMENT = 8;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState('all');
-  const [expandedSections, setExpandedSections] = useState<Record<ProductSectionId, boolean>>({
-    complete_songs: false,
-    instrumentals: false,
-    acapellas: false,
-    released_2: false,
-    stems_midi: false,
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [visibleCounts, setVisibleCounts] = useState<Record<ProductSectionId, number>>({
+    complete_songs: INITIAL_SECTION_COUNT,
+    instrumentals: INITIAL_SECTION_COUNT,
+    acapellas: INITIAL_SECTION_COUNT,
+    released_2: INITIAL_SECTION_COUNT,
+    stems_midi: INITIAL_SECTION_COUNT,
   });
 
-  const toggleSection = (sectionId: ProductSectionId) => {
-    setExpandedSections((prev) => ({
-      ...prev,
-      [sectionId]: !prev[sectionId],
-    }));
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 360);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleShowMoreSection = (sectionId: ProductSectionId, totalInSection: number) => {
+    setVisibleCounts((prev) => {
+      const current = prev[sectionId] || INITIAL_SECTION_COUNT;
+      if (current >= totalInSection) {
+        return { ...prev, [sectionId]: INITIAL_SECTION_COUNT };
+      }
+      return { ...prev, [sectionId]: Math.min(totalInSection, current + SHOW_MORE_INCREMENT) };
+    });
   };
 
-  // Audio Playback Engine State
-  const [audioState, setAudioState] = useState({
-    isPlaying: false,
-    isLoading: false,
-    currentTime: 0,
-    duration: 30,
-    trackId: null as string | null,
-    activeKey: null as string | null,
-    activeStem: null as 'song' | 'instrumental' | 'acapella' | 'released' | null,
-  });
-
-  // Subscribe to Audio Engine events
-  useEffect(() => {
-    const unsubscribe = audioEngine.subscribe((state) => {
-      setAudioState({ ...state });
-    });
-    return () => {
-      unsubscribe();
-    };
-  }, []);
+  const scrollToSection = (domId: string) => {
+    if (selectedTag !== 'all' || searchQuery) {
+      setSelectedTag('all');
+      setSearchQuery('');
+      setTimeout(() => {
+        document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return;
+    }
+    document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Fetch initial tracks, payment config and orders from backend API (D1 / Server)
   useEffect(() => {
@@ -433,42 +437,6 @@ function StoreApp() {
     await apiToggleLike(track.id, !isCurrentlyLiked);
   };
 
-  // Audio Handlers with Play count recording (strictly 1 sound at a time, plays inline inside card)
-  const handleTogglePlay = (track: Track) => {
-    const wasSameAndPlaying =
-      audioState.activeKey === `${track.id}:song` && audioState.isPlaying;
-    // Call audioEngine.playTrack FIRST synchronously inside the user click gesture for instant Chrome PC playback
-    audioEngine.playTrack(track);
-
-    if (!wasSameAndPlaying) {
-      setTimeout(() => {
-        setTracks((prev) =>
-          prev.map((t) => (t.id === track.id ? { ...t, plays: (t.plays || 0) + 1 } : t))
-        );
-        apiRecordPlay(track.id).catch(() => {});
-      }, 0);
-    }
-  };
-
-  const handleToggleStemPlay = (
-    track: Track,
-    stemType: 'song' | 'instrumental' | 'acapella' | 'released',
-    mp3Url: string
-  ) => {
-    const targetKey = `${track.id}:${stemType}`;
-    const wasSameAndPlaying = audioState.activeKey === targetKey && audioState.isPlaying;
-    audioEngine.playStemPreview(track.id, stemType, mp3Url);
-
-    if (!wasSameAndPlaying) {
-      setTimeout(() => {
-        setTracks((prev) =>
-          prev.map((t) => (t.id === track.id ? { ...t, plays: (t.plays || 0) + 1 } : t))
-        );
-        apiRecordPlay(track.id).catch(() => {});
-      }, 0);
-    }
-  };
-
   const handleSubmitOrder = () => {
     if (!selectedTrackForBuy) return;
     const creemLink = getTrackCreemLink(selectedTrackForBuy);
@@ -584,12 +552,40 @@ function StoreApp() {
             onOpenContact={() => setIsContactModalOpen(true)}
           />
 
+          {/* Lightweight Sticky Quick-Jump Section Bar */}
+          <nav
+            aria-label="Catalog sections"
+            className="sticky top-[65px] z-30 border-b border-neutral-800/80 bg-[#090a0f]/95 backdrop-blur-md"
+          >
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              {[
+                { label: 'Songs', id: 'section-complete-songs', count: productSectionsData.complete_songs.length },
+                { label: 'Instrumentals', id: 'section-instrumentals', count: productSectionsData.instrumentals.length },
+                { label: 'Acapellas', id: 'section-acapellas', count: productSectionsData.acapellas.length },
+                { label: 'Released', id: 'section-released-2', count: productSectionsData.released_2.length },
+                { label: 'STEMS', id: 'section-stems-midi', count: productSectionsData.stems_midi.length },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-[#121522] hover:border-amber-400/60 hover:text-amber-300 px-3 py-1.5 text-xs font-bold text-neutral-200 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono text-[10px] text-neutral-400 tabular-nums">
+                    {item.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </nav>
+
           {/* Beats Grid Catalogue */}
-          <section id="catalogue" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <section id="catalogue" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-2xl font-black text-white tracking-wide flex items-center gap-2">
-                  <span>Beat Catalog</span>
+                  <span>Catalog</span>
                   {selectedTag === 'favorites' && (
                     <span className="text-sm font-semibold text-red-400 bg-red-500/10 px-2.5 py-0.5 rounded-full border border-red-500/20">
                       ♥ My Favorites ({likedTrackIds.size})
@@ -601,7 +597,7 @@ function StoreApp() {
                 </p>
               </div>
 
-              {/* Sorting and count controls */}
+              {/* Sorting controls */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="flex items-center gap-1.5 bg-[#12141f] border border-neutral-800 rounded-xl px-2.5 py-1 text-xs">
                   <ArrowUpDown className="h-3.5 w-3.5 text-amber-400" />
@@ -618,10 +614,6 @@ function StoreApp() {
                     <option value="priceDesc" className="bg-[#12141f] text-white">💎 Price: High to Low</option>
                   </select>
                 </div>
-
-                <span className="text-xs font-mono text-neutral-400 bg-neutral-900 px-3 py-1.5 rounded-xl border border-neutral-800">
-                  {filteredTracks.length} beat{filteredTracks.length !== 1 ? 's' : ''}
-                </span>
               </div>
             </div>
 
@@ -651,14 +643,14 @@ function StoreApp() {
               </div>
             ) : selectedTag === 'all' && !searchQuery ? (
               <div className="space-y-12">
-                {/* NOUVEAUTÉS / JUST DROPPED — Top 3 newest tracks visible immediately */}
+                {/* JUST DROPPED — Top 3 newest tracks visible immediately */}
                 {justDroppedTracks.length > 0 && (
-                  <div id="section-just-dropped" className="space-y-5">
+                  <div id="section-just-dropped" className="space-y-5 scroll-mt-32">
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-amber-500/30">
                       <div>
                         <div className="flex items-baseline gap-3 flex-wrap">
                           <h3 className="text-xl sm:text-2xl font-black tracking-tight text-amber-400 uppercase">
-                            NOUVEAUTÉS · JUST DROPPED
+                            JUST DROPPED
                           </h3>
                           <span className="text-xs font-mono text-neutral-400 tabular-nums">
                             {justDroppedTracks.length} latest releases
@@ -670,7 +662,7 @@ function StoreApp() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {justDroppedTracks.map((track) => {
                         const chansonBtn = getTrackStemButtons(track).find((b) => b.type === 'chanson');
                         const rawSongPreview = (track.audioPreviewUrl || '').trim();
@@ -678,7 +670,6 @@ function StoreApp() {
                           rawSongPreview && !/\.wav(\?.*)?$/i.test(rawSongPreview)
                             ? rawSongPreview
                             : undefined;
-                        const isCardActive = audioState.activeKey === `${track.id}:song`;
                         return (
                           <ProductCard
                             key={`just-dropped-${track.id}`}
@@ -687,18 +678,9 @@ function StoreApp() {
                             highlightLabel="JUST DROPPED"
                             buyUrl={chansonBtn?.url || track.creemUrl}
                             buyLabel="BUY Full Song $15"
-                            previewLabel="Preview Chanson 30s"
                             previewUrl={songPreview}
-                            isPlaying={audioState.isPlaying && isCardActive}
-                            isLoading={audioState.isLoading && isCardActive}
-                            currentTime={isCardActive ? audioState.currentTime : 0}
-                            duration={isCardActive ? audioState.duration : 30}
+                            priority={true}
                             isLiked={likedTrackIds.has(track.id)}
-                            onTogglePlay={
-                              songPreview
-                                ? () => handleToggleStemPlay(track, 'song', songPreview)
-                                : undefined
-                            }
                             onToggleLike={handleToggleLike}
                           />
                         );
@@ -707,13 +689,13 @@ function StoreApp() {
                   </div>
                 )}
 
-                {/* SECTION 1: COMPLETE SONGS - CHANSONS COMPLÈTES */}
-                <div id="section-complete-songs" className="space-y-5 pt-8 border-t border-neutral-800/80">
+                {/* SECTION 1: COMPLETE SONGS */}
+                <div id="section-complete-songs" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
                         <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
-                          COMPLETE SONGS - CHANSONS COMPLÈTES
+                          COMPLETE SONGS
                         </h3>
                         <span className="text-xs font-mono text-neutral-400 tabular-nums">
                           {productSectionsData.complete_songs.length} songs
@@ -723,74 +705,62 @@ function StoreApp() {
                         Full songs with vocals · WAV · $15 · Instant Delivery + License PDF
                       </p>
                     </div>
-                    {productSectionsData.complete_songs.length > 4 && (
+                    {productSectionsData.complete_songs.length > INITIAL_SECTION_COUNT && (
                       <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        {expandedSections.complete_songs
-                          ? `Showing all ${productSectionsData.complete_songs.length}`
-                          : `Showing 4 of ${productSectionsData.complete_songs.length}`}
+                        Showing {Math.min(visibleCounts.complete_songs, productSectionsData.complete_songs.length)} of {productSectionsData.complete_songs.length}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {(expandedSections.complete_songs
-                      ? productSectionsData.complete_songs
-                      : productSectionsData.complete_songs.slice(0, 4)
-                    ).map(({ track, buyUrl, previewUrl }) => {
-                      const isCardActive = audioState.activeKey === `${track.id}:song`;
-                      return (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productSectionsData.complete_songs
+                      .slice(0, visibleCounts.complete_songs)
+                      .map(({ track, buyUrl, previewUrl }, idx) => (
                         <ProductCard
                           key={`song-${track.id}`}
                           track={track}
                           kind="complete_song"
                           buyUrl={buyUrl}
                           buyLabel="BUY Full Song $15"
-                          previewLabel="Preview Chanson 30s"
                           previewUrl={previewUrl}
-                          isPlaying={audioState.isPlaying && isCardActive}
-                          isLoading={audioState.isLoading && isCardActive}
-                          currentTime={isCardActive ? audioState.currentTime : 0}
-                          duration={isCardActive ? audioState.duration : 30}
+                          priority={idx < INITIAL_SECTION_COUNT}
                           isLiked={likedTrackIds.has(track.id)}
-                          onTogglePlay={
-                            previewUrl
-                              ? () => handleToggleStemPlay(track, 'song', previewUrl)
-                              : undefined
-                          }
                           onToggleLike={handleToggleLike}
                         />
-                      );
-                    })}
+                      ))}
                   </div>
 
-                  {productSectionsData.complete_songs.length > 4 && (
-                    <div className="flex justify-center pt-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleSection('complete_songs')}
-                        aria-expanded={expandedSections.complete_songs}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                      >
-                        <span>
-                          {expandedSections.complete_songs ? 'Show Less' : 'Show More'}
-                        </span>
-                        {!expandedSections.complete_songs && (
-                          <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                            (+{productSectionsData.complete_songs.length - 4})
-                          </span>
-                        )}
-                        {expandedSections.complete_songs ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  {productSectionsData.complete_songs.length > INITIAL_SECTION_COUNT && (() => {
+                    const total = productSectionsData.complete_songs.length;
+                    const shown = Math.min(visibleCounts.complete_songs, total);
+                    const remaining = total - shown;
+                    const isAllShown = remaining <= 0;
+                    return (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleShowMoreSection('complete_songs', total)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
+                          {!isAllShown && (
+                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
+                            </span>
+                          )}
+                          {isAllShown ? (
+                            <ChevronUp className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* SECTION 2: INSTRUMENTALS */}
-                <div id="section-instrumentals" className="space-y-5 pt-8 border-t border-neutral-800/80">
+                <div id="section-instrumentals" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
@@ -805,74 +775,62 @@ function StoreApp() {
                         Instrumental only (no vocals) · WAV · $30 · Instant Delivery + License PDF
                       </p>
                     </div>
-                    {productSectionsData.instrumentals.length > 4 && (
+                    {productSectionsData.instrumentals.length > INITIAL_SECTION_COUNT && (
                       <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        {expandedSections.instrumentals
-                          ? `Showing all ${productSectionsData.instrumentals.length}`
-                          : `Showing 4 of ${productSectionsData.instrumentals.length}`}
+                        Showing {Math.min(visibleCounts.instrumentals, productSectionsData.instrumentals.length)} of {productSectionsData.instrumentals.length}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {(expandedSections.instrumentals
-                      ? productSectionsData.instrumentals
-                      : productSectionsData.instrumentals.slice(0, 4)
-                    ).map(({ track, buyUrl, previewUrl }) => {
-                      const isCardActive = audioState.activeKey === `${track.id}:instrumental`;
-                      return (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productSectionsData.instrumentals
+                      .slice(0, visibleCounts.instrumentals)
+                      .map(({ track, buyUrl, previewUrl }, idx) => (
                         <ProductCard
                           key={`instr-${track.id}`}
                           track={track}
                           kind="instrumental"
                           buyUrl={buyUrl}
                           buyLabel="BUY Instrumental $30"
-                          previewLabel="Preview Instrumental 30s"
                           previewUrl={previewUrl}
-                          isPlaying={audioState.isPlaying && isCardActive}
-                          isLoading={audioState.isLoading && isCardActive}
-                          currentTime={isCardActive ? audioState.currentTime : 0}
-                          duration={isCardActive ? audioState.duration : 30}
+                          priority={idx < INITIAL_SECTION_COUNT}
                           isLiked={likedTrackIds.has(track.id)}
-                          onTogglePlay={
-                            previewUrl
-                              ? () => handleToggleStemPlay(track, 'instrumental', previewUrl)
-                              : undefined
-                          }
                           onToggleLike={handleToggleLike}
                         />
-                      );
-                    })}
+                      ))}
                   </div>
 
-                  {productSectionsData.instrumentals.length > 4 && (
-                    <div className="flex justify-center pt-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleSection('instrumentals')}
-                        aria-expanded={expandedSections.instrumentals}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                      >
-                        <span>
-                          {expandedSections.instrumentals ? 'Show Less' : 'Show More'}
-                        </span>
-                        {!expandedSections.instrumentals && (
-                          <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                            (+{productSectionsData.instrumentals.length - 4})
-                          </span>
-                        )}
-                        {expandedSections.instrumentals ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  {productSectionsData.instrumentals.length > INITIAL_SECTION_COUNT && (() => {
+                    const total = productSectionsData.instrumentals.length;
+                    const shown = Math.min(visibleCounts.instrumentals, total);
+                    const remaining = total - shown;
+                    const isAllShown = remaining <= 0;
+                    return (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleShowMoreSection('instrumentals', total)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
+                          {!isAllShown && (
+                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
+                            </span>
+                          )}
+                          {isAllShown ? (
+                            <ChevronUp className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* SECTION 3: ACAPELLAS */}
-                <div id="section-acapellas" className="space-y-5 pt-8 border-t border-neutral-800/80">
+                <div id="section-acapellas" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
@@ -887,74 +845,62 @@ function StoreApp() {
                         Vocals only (no instrumental) · WAV · $5 · Instant Delivery + License PDF
                       </p>
                     </div>
-                    {productSectionsData.acapellas.length > 4 && (
+                    {productSectionsData.acapellas.length > INITIAL_SECTION_COUNT && (
                       <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        {expandedSections.acapellas
-                          ? `Showing all ${productSectionsData.acapellas.length}`
-                          : `Showing 4 of ${productSectionsData.acapellas.length}`}
+                        Showing {Math.min(visibleCounts.acapellas, productSectionsData.acapellas.length)} of {productSectionsData.acapellas.length}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {(expandedSections.acapellas
-                      ? productSectionsData.acapellas
-                      : productSectionsData.acapellas.slice(0, 4)
-                    ).map(({ track, buyUrl, previewUrl }) => {
-                      const isCardActive = audioState.activeKey === `${track.id}:acapella`;
-                      return (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productSectionsData.acapellas
+                      .slice(0, visibleCounts.acapellas)
+                      .map(({ track, buyUrl, previewUrl }, idx) => (
                         <ProductCard
                           key={`acap-${track.id}`}
                           track={track}
                           kind="acapella"
                           buyUrl={buyUrl}
                           buyLabel="BUY Acapella $5"
-                          previewLabel="Preview Acapella 30s"
                           previewUrl={previewUrl}
-                          isPlaying={audioState.isPlaying && isCardActive}
-                          isLoading={audioState.isLoading && isCardActive}
-                          currentTime={isCardActive ? audioState.currentTime : 0}
-                          duration={isCardActive ? audioState.duration : 30}
+                          priority={idx < INITIAL_SECTION_COUNT}
                           isLiked={likedTrackIds.has(track.id)}
-                          onTogglePlay={
-                            previewUrl
-                              ? () => handleToggleStemPlay(track, 'acapella', previewUrl)
-                              : undefined
-                          }
                           onToggleLike={handleToggleLike}
                         />
-                      );
-                    })}
+                      ))}
                   </div>
 
-                  {productSectionsData.acapellas.length > 4 && (
-                    <div className="flex justify-center pt-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleSection('acapellas')}
-                        aria-expanded={expandedSections.acapellas}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                      >
-                        <span>
-                          {expandedSections.acapellas ? 'Show Less' : 'Show More'}
-                        </span>
-                        {!expandedSections.acapellas && (
-                          <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                            (+{productSectionsData.acapellas.length - 4})
-                          </span>
-                        )}
-                        {expandedSections.acapellas ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  {productSectionsData.acapellas.length > INITIAL_SECTION_COUNT && (() => {
+                    const total = productSectionsData.acapellas.length;
+                    const shown = Math.min(visibleCounts.acapellas, total);
+                    const remaining = total - shown;
+                    const isAllShown = remaining <= 0;
+                    return (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleShowMoreSection('acapellas', total)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
+                          {!isAllShown && (
+                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
+                            </span>
+                          )}
+                          {isAllShown ? (
+                            <ChevronUp className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* SECTION 4: RELEASED $2 */}
-                <div id="section-released-2" className="space-y-5 pt-8 border-t border-neutral-800/80">
+                <div id="section-released-2" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
@@ -969,74 +915,62 @@ function StoreApp() {
                         MP3 · $2 · Instant Delivery + License PDF
                       </p>
                     </div>
-                    {productSectionsData.released_2.length > 4 && (
+                    {productSectionsData.released_2.length > INITIAL_SECTION_COUNT && (
                       <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        {expandedSections.released_2
-                          ? `Showing all ${productSectionsData.released_2.length}`
-                          : `Showing 4 of ${productSectionsData.released_2.length}`}
+                        Showing {Math.min(visibleCounts.released_2, productSectionsData.released_2.length)} of {productSectionsData.released_2.length}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {(expandedSections.released_2
-                      ? productSectionsData.released_2
-                      : productSectionsData.released_2.slice(0, 4)
-                    ).map(({ track, buyUrl, previewUrl }) => {
-                      const isCardActive = audioState.activeKey === `${track.id}:released`;
-                      return (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productSectionsData.released_2
+                      .slice(0, visibleCounts.released_2)
+                      .map(({ track, buyUrl, previewUrl }, idx) => (
                         <ProductCard
                           key={`rel-${track.id}`}
                           track={track}
                           kind="released"
                           buyUrl={buyUrl}
                           buyLabel="BUY Released $2 - MP3"
-                          previewLabel="Preview Released 30s"
                           previewUrl={previewUrl}
-                          isPlaying={audioState.isPlaying && isCardActive}
-                          isLoading={audioState.isLoading && isCardActive}
-                          currentTime={isCardActive ? audioState.currentTime : 0}
-                          duration={isCardActive ? audioState.duration : 30}
+                          priority={idx < INITIAL_SECTION_COUNT}
                           isLiked={likedTrackIds.has(track.id)}
-                          onTogglePlay={
-                            previewUrl
-                              ? () => handleToggleStemPlay(track, 'released', previewUrl)
-                              : undefined
-                          }
                           onToggleLike={handleToggleLike}
                         />
-                      );
-                    })}
+                      ))}
                   </div>
 
-                  {productSectionsData.released_2.length > 4 && (
-                    <div className="flex justify-center pt-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleSection('released_2')}
-                        aria-expanded={expandedSections.released_2}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                      >
-                        <span>
-                          {expandedSections.released_2 ? 'Show Less' : 'Show More'}
-                        </span>
-                        {!expandedSections.released_2 && (
-                          <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                            (+{productSectionsData.released_2.length - 4})
-                          </span>
-                        )}
-                        {expandedSections.released_2 ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  {productSectionsData.released_2.length > INITIAL_SECTION_COUNT && (() => {
+                    const total = productSectionsData.released_2.length;
+                    const shown = Math.min(visibleCounts.released_2, total);
+                    const remaining = total - shown;
+                    const isAllShown = remaining <= 0;
+                    return (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleShowMoreSection('released_2', total)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
+                          {!isAllShown && (
+                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
+                            </span>
+                          )}
+                          {isAllShown ? (
+                            <ChevronUp className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* SECTION 5: STEMS + MIDI */}
-                <div id="section-stems-midi" className="space-y-5 pt-8 border-t border-neutral-800/80">
+                <div id="section-stems-midi" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
@@ -1051,145 +985,106 @@ function StoreApp() {
                         10 Stems + MIDI + Instrumental · WAV + MIDI · $50 · Instant Delivery + License PDF
                       </p>
                     </div>
-                    {productSectionsData.stems_midi.length > 4 && (
+                    {productSectionsData.stems_midi.length > INITIAL_SECTION_COUNT && (
                       <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        {expandedSections.stems_midi
-                          ? `Showing all ${productSectionsData.stems_midi.length}`
-                          : `Showing 4 of ${productSectionsData.stems_midi.length}`}
+                        Showing {Math.min(visibleCounts.stems_midi, productSectionsData.stems_midi.length)} of {productSectionsData.stems_midi.length}
                       </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {(expandedSections.stems_midi
-                      ? productSectionsData.stems_midi
-                      : productSectionsData.stems_midi.slice(0, 4)
-                    ).map(({ track, buyUrl }) => (
-                      <ProductCard
-                        key={`stems-${track.id}`}
-                        track={track}
-                        kind="stems_midi"
-                        buyUrl={buyUrl}
-                        buyLabel="BUY STEMS + MIDI $50"
-                        isPlaying={false}
-                        isLoading={false}
-                        currentTime={0}
-                        duration={30}
-                        isLiked={likedTrackIds.has(track.id)}
-                        onToggleLike={handleToggleLike}
-                      />
-                    ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {productSectionsData.stems_midi
+                      .slice(0, visibleCounts.stems_midi)
+                      .map(({ track, buyUrl }, idx) => (
+                        <ProductCard
+                          key={`stems-${track.id}`}
+                          track={track}
+                          kind="stems_midi"
+                          buyUrl={buyUrl}
+                          buyLabel="BUY STEMS + MIDI $50"
+                          priority={idx < INITIAL_SECTION_COUNT}
+                          isLiked={likedTrackIds.has(track.id)}
+                          onToggleLike={handleToggleLike}
+                        />
+                      ))}
                   </div>
 
-                  {productSectionsData.stems_midi.length > 4 && (
-                    <div className="flex justify-center pt-1">
-                      <button
-                        type="button"
-                        onClick={() => toggleSection('stems_midi')}
-                        aria-expanded={expandedSections.stems_midi}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                      >
-                        <span>
-                          {expandedSections.stems_midi ? 'Show Less' : 'Show More'}
-                        </span>
-                        {!expandedSections.stems_midi && (
-                          <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                            (+{productSectionsData.stems_midi.length - 4})
-                          </span>
-                        )}
-                        {expandedSections.stems_midi ? (
-                          <ChevronUp className="h-4 w-4 shrink-0" />
-                        ) : (
-                          <ChevronDown className="h-4 w-4 shrink-0" />
-                        )}
-                      </button>
-                    </div>
-                  )}
+                  {productSectionsData.stems_midi.length > INITIAL_SECTION_COUNT && (() => {
+                    const total = productSectionsData.stems_midi.length;
+                    const shown = Math.min(visibleCounts.stems_midi, total);
+                    const remaining = total - shown;
+                    const isAllShown = remaining <= 0;
+                    return (
+                      <div className="flex justify-center pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleShowMoreSection('stems_midi', total)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                        >
+                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
+                          {!isAllShown && (
+                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
+                            </span>
+                          )}
+                          {isAllShown ? (
+                            <ChevronUp className="h-4 w-4 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
             ) : selectedTag === 'instrumentals' && !searchQuery ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {productSectionsData.instrumentals.map(({ track, buyUrl, previewUrl }) => {
-                  const isCardActive = audioState.activeKey === `${track.id}:instrumental`;
-                  return (
-                    <ProductCard
-                      key={`filter-instr-${track.id}`}
-                      track={track}
-                      kind="instrumental"
-                      buyUrl={buyUrl}
-                      buyLabel="BUY Instrumental $30"
-                      previewLabel="Preview Instrumental 30s"
-                      previewUrl={previewUrl}
-                      isPlaying={audioState.isPlaying && isCardActive}
-                      isLoading={audioState.isLoading && isCardActive}
-                      currentTime={isCardActive ? audioState.currentTime : 0}
-                      duration={isCardActive ? audioState.duration : 30}
-                      isLiked={likedTrackIds.has(track.id)}
-                      onTogglePlay={
-                        previewUrl
-                          ? () => handleToggleStemPlay(track, 'instrumental', previewUrl)
-                          : undefined
-                      }
-                      onToggleLike={handleToggleLike}
-                    />
-                  );
-                })}
+                {productSectionsData.instrumentals.map(({ track, buyUrl, previewUrl }, idx) => (
+                  <ProductCard
+                    key={`filter-instr-${track.id}`}
+                    track={track}
+                    kind="instrumental"
+                    buyUrl={buyUrl}
+                    buyLabel="BUY Instrumental $30"
+                    previewUrl={previewUrl}
+                    priority={idx < 8}
+                    isLiked={likedTrackIds.has(track.id)}
+                    onToggleLike={handleToggleLike}
+                  />
+                ))}
               </div>
             ) : selectedTag === 'acapella' && !searchQuery ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {productSectionsData.acapellas.map(({ track, buyUrl, previewUrl }) => {
-                  const isCardActive = audioState.activeKey === `${track.id}:acapella`;
-                  return (
-                    <ProductCard
-                      key={`filter-acap-${track.id}`}
-                      track={track}
-                      kind="acapella"
-                      buyUrl={buyUrl}
-                      buyLabel="BUY Acapella $5"
-                      previewLabel="Preview Acapella 30s"
-                      previewUrl={previewUrl}
-                      isPlaying={audioState.isPlaying && isCardActive}
-                      isLoading={audioState.isLoading && isCardActive}
-                      currentTime={isCardActive ? audioState.currentTime : 0}
-                      duration={isCardActive ? audioState.duration : 30}
-                      isLiked={likedTrackIds.has(track.id)}
-                      onTogglePlay={
-                        previewUrl
-                          ? () => handleToggleStemPlay(track, 'acapella', previewUrl)
-                          : undefined
-                      }
-                      onToggleLike={handleToggleLike}
-                    />
-                  );
-                })}
+                {productSectionsData.acapellas.map(({ track, buyUrl, previewUrl }, idx) => (
+                  <ProductCard
+                    key={`filter-acap-${track.id}`}
+                    track={track}
+                    kind="acapella"
+                    buyUrl={buyUrl}
+                    buyLabel="BUY Acapella $5"
+                    previewUrl={previewUrl}
+                    priority={idx < 8}
+                    isLiked={likedTrackIds.has(track.id)}
+                    onToggleLike={handleToggleLike}
+                  />
+                ))}
               </div>
             ) : selectedTag === 'released' && !searchQuery ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {productSectionsData.released_2.map(({ track, buyUrl, previewUrl }) => {
-                  const isCardActive = audioState.activeKey === `${track.id}:released`;
-                  return (
-                    <ProductCard
-                      key={`filter-rel-${track.id}`}
-                      track={track}
-                      kind="released"
-                      buyUrl={buyUrl}
-                      buyLabel="BUY Released $2 - MP3"
-                      previewLabel="Preview Released 30s"
-                      previewUrl={previewUrl}
-                      isPlaying={audioState.isPlaying && isCardActive}
-                      isLoading={audioState.isLoading && isCardActive}
-                      currentTime={isCardActive ? audioState.currentTime : 0}
-                      duration={isCardActive ? audioState.duration : 30}
-                      isLiked={likedTrackIds.has(track.id)}
-                      onTogglePlay={
-                        previewUrl
-                          ? () => handleToggleStemPlay(track, 'released', previewUrl)
-                          : undefined
-                      }
-                      onToggleLike={handleToggleLike}
-                    />
-                  );
-                })}
+                {productSectionsData.released_2.map(({ track, buyUrl, previewUrl }, idx) => (
+                  <ProductCard
+                    key={`filter-rel-${track.id}`}
+                    track={track}
+                    kind="released"
+                    buyUrl={buyUrl}
+                    buyLabel="BUY Released $2 - MP3"
+                    previewUrl={previewUrl}
+                    priority={idx < 8}
+                    isLiked={likedTrackIds.has(track.id)}
+                    onToggleLike={handleToggleLike}
+                  />
+                ))}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1197,14 +1092,7 @@ function StoreApp() {
                   <TrackCard
                     key={track.id}
                     track={track}
-                    isPlaying={audioState.isPlaying && audioState.activeKey === `${track.id}:song`}
-                    isLoading={audioState.isLoading && audioState.activeKey === `${track.id}:song`}
-                    activeStem={audioState.trackId === track.id ? audioState.activeStem : null}
-                    currentTime={audioState.trackId === track.id ? audioState.currentTime : 0}
-                    duration={audioState.trackId === track.id ? audioState.duration : 30}
                     isLiked={likedTrackIds.has(track.id)}
-                    onTogglePlay={handleTogglePlay}
-                    onToggleStemPlay={handleToggleStemPlay}
                     onToggleLike={handleToggleLike}
                     onBuy={(t) => setSelectedTrackForBuy(t)}
                     onOpenLicenses={handleOpenLicenses}
@@ -1226,11 +1114,25 @@ function StoreApp() {
                 className="w-full max-w-xl flex items-center justify-center gap-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-6 py-3.5 text-sm sm:text-base font-black uppercase tracking-wide text-black shadow-lg shadow-amber-500/20 active:scale-[0.99] transition-all cursor-pointer"
               >
                 <Store className="h-5 w-5 shrink-0" />
-                <span>SEE FULL STORE ON CREEM - VOIR TOUTE LA BOUTIQUE</span>
+                <span>SEE FULL STORE ON CREEM</span>
                 <ExternalLink className="h-4 w-4 shrink-0" />
               </a>
             </div>
           </section>
+
+          {/* Floating Back-to-Top Button (Bottom Right) */}
+          {showScrollTop && (
+            <button
+              type="button"
+              id="scroll-to-top-btn"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Back to top"
+              className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-xl border border-amber-400/60 bg-[#12141f]/95 hover:bg-amber-500 text-amber-300 hover:text-black px-3.5 py-2.5 text-xs font-black shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+            >
+              <ArrowUp className="h-4 w-4 shrink-0" />
+              <span>Top</span>
+            </button>
+          )}
         </main>
       )}
 

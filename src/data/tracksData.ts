@@ -91,7 +91,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_1js7Yk1dTDfWa5fq6pnrh",
         "price": 30,
         "status": "unreleased",
-        "trackId": "track-1796733993372"
+        "trackId": "track-1796733993372",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -99,12 +100,13 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_4aaL8D0FDBYRnDBOWuOvdn",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track-1796733993372"
+        "trackId": "track-1796733993372",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon(Acapella).mp3"
       }
     ],
     "releasedPreviewUrl": "",
-    "instrumentalPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon(Acapella).mp3"
   },
   {
     "id": "track_1797104153881",
@@ -543,7 +545,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn",
         "price": 5,
         "status": "unreleased",
-        "trackId": "track_b380ac19"
+        "trackId": "track_b380ac19",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20dust%20meet%20the%20sky(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -553,7 +556,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20dust%20meet%20the%20sky(Acapella).mp3"
   },
   {
     "id": "db75ac05-ef0e-4e54-be5e-32944393da51",
@@ -747,7 +750,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh",
         "price": 5,
         "status": "unreleased",
-        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19"
+        "trackId": "3000bd5c-ce8c-4ae4-a35b-6d7876b9dc19",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20we%20run%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -756,7 +760,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20we%20run%20(Acapella).mp3"
   },
   {
     "id": "2397cfc4-170a-418c-84e2-6e706b781138",
@@ -1827,7 +1831,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm",
         "price": 5,
         "status": "unreleased",
-        "trackId": "f2766e77-b261-42b0-a41a-b2d401f39c43"
+        "trackId": "f2766e77-b261-42b0-a41a-b2d401f39c43",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Into%20the%20wild(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -1837,7 +1842,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Into%20the%20wild(Acapella).mp3"
   },
   {
     "id": "999fb67c-c1a3-4638-a1f3-12027c786fb8",
@@ -1941,7 +1946,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ",
         "price": 5,
         "status": "unreleased",
-        "trackId": "db207c7c-f572-4665-9cf7-45f727f7c1ac"
+        "trackId": "db207c7c-f572-4665-9cf7-45f727f7c1ac",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Golden%20skies(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -1951,7 +1957,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Golden%20skies(Acapella).mp3"
   },
   {
     "id": "29eac18c-5d4e-4178-a041-174eadd823b5",
@@ -2055,7 +2061,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h",
         "price": 5,
         "status": "unreleased",
-        "trackId": "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e"
+        "trackId": "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Fire%20in%20the%20night(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2065,7 +2072,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Fire%20in%20the%20night(Acapella).mp3"
   },
   {
     "id": "91713d9a-7be9-4795-80a6-958c78fc1e76",
@@ -2227,7 +2234,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1",
         "price": 5,
         "status": "unreleased",
-        "trackId": "4901539b-783d-46bf-8612-527d910d1e15"
+        "trackId": "4901539b-783d-46bf-8612-527d910d1e15",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Electric%20hearts(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2237,7 +2245,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Electric%20hearts(Acapella).mp3"
   },
   {
     "id": "31d0ec9e-4a94-438e-9690-228941852d5a",
@@ -2286,7 +2294,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
         "price": 30,
         "status": "unreleased",
-        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a"
+        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots%20(instrumental).mp3"
       },
       {
         "type": "acapella",
@@ -2294,7 +2303,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l",
         "price": 5,
         "status": "unreleased",
-        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a"
+        "trackId": "31d0ec9e-4a94-438e-9690-228941852d5a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2303,8 +2313,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l",
     "releasedPreviewUrl": "",
-    "instrumentalPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots%20(instrumental).mp3",
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots(Acapella).mp3"
   },
   {
     "id": "712a6bcb-a70f-447a-8540-032bba905db8",
@@ -2431,7 +2441,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o",
         "price": 5,
         "status": "unreleased",
-        "trackId": "d8671a4f-0327-48fd-a9ff-c826f6fa2982"
+        "trackId": "d8671a4f-0327-48fd-a9ff-c826f6fa2982",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2441,7 +2452,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon%20(Acapella).mp3"
   },
   {
     "id": "ef230398-bbd9-4209-836a-5051301ae45a",
@@ -2500,7 +2511,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7",
         "price": 5,
         "status": "unreleased",
-        "trackId": "ef230398-bbd9-4209-836a-5051301ae45a"
+        "trackId": "ef230398-bbd9-4209-836a-5051301ae45a",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Born%20for%20the%20ride%20(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2510,7 +2522,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Born%20for%20the%20ride%20(Acapella).mp3"
   },
   {
     "id": "497d5519-d482-4bf7-883b-f0b4ea3cc244",
@@ -2569,7 +2581,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "url": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx",
         "price": 5,
         "status": "unreleased",
-        "trackId": "497d5519-d482-4bf7-883b-f0b4ea3cc244"
+        "trackId": "497d5519-d482-4bf7-883b-f0b4ea3cc244",
+        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Beyond%20the%20city%20lights(Acapella).mp3"
       }
     ],
     "stemTrackIds": [
@@ -2579,7 +2592,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3",
     "releasedPreviewUrl": "",
-    "acapellaPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Beyond%20the%20city%20lights(Acapella).mp3"
   },
   {
     "id": "b854b816-3784-436b-bb88-4b2aff4e656b",
@@ -5662,3 +5675,5 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "releasedPreviewUrl": ""
   }
 ];
+
+export const INITIAL_TRACKS: Track[] = GLOBAL_TRACKS_CATALOG;

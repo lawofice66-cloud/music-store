@@ -1417,7 +1417,22 @@ export const DEFAULT_HOW_TO_BUY_TEXT = `HOW TO BUY
 1. Choose a song below.
 2. Choose : Full Song $15, Instrumental $30, Acapella $5, or STEMS + MIDI $50 when available.
 3. Click Buy, you go to Creem, you pay, you get WAV + PDF License instantly.
-4. You can post on YouTube / TikTok / Insta.`;
+4. You can post on YouTube / TikTok / Insta — UNLIMITED Streams, Videos, Live, Sync & Radio • WAV 24-bit.`;
+
+export function upgradeHowToBuyText(raw?: string): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return DEFAULT_HOW_TO_BUY_TEXT;
+  if (
+    trimmed.includes('You can post on YouTube / TikTok / Insta.') &&
+    !trimmed.includes('UNLIMITED Streams')
+  ) {
+    return trimmed.replace(
+      'You can post on YouTube / TikTok / Insta.',
+      'You can post on YouTube / TikTok / Insta — UNLIMITED Streams, Videos, Live, Sync & Radio • WAV 24-bit.'
+    );
+  }
+  return trimmed;
+}
 
 export const DEFAULT_CREEM_STORE_URL = 'https://creem.io/stores/fallen75';
 
@@ -1444,13 +1459,21 @@ export function resolveCreemStoreUrl(raw?: string): string {
 }
 
 /**
- * Strictly HTTP-verified R2 30s MP3 preview URLs for Instrumental (29) & Acapella (18) stems.
+ * Strictly HTTP-verified R2 30s MP3 preview URLs for Instrumental (50/50) & Acapella (47/47) stems.
  * Never invent fake URLs, never reuse Full Song MP3s as stem previews, never point to WAV files.
  */
 export const CANONICAL_STEM_PREVIEW_URLS: Record<
   string,
   { instrumental?: string; acapella?: string }
 > = {
+  "on guette l'horizon": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon(Acapella).mp3"
+  },
+  "dust on my boots": {
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots%20(instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots(Acapella).mp3"
+  },
   "when you're in my arms": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms(instrumental).mp3",
     "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
@@ -1472,7 +1495,8 @@ export const CANONICAL_STEM_PREVIEW_URLS: Record<
     "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(Acapella).mp3"
   },
   "where the dust meet the sky": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20dust%20meet%20the%20sky(Acapella).mp3"
   },
   "when the lights go down": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(instrumental).mp3",
@@ -1483,7 +1507,8 @@ export const CANONICAL_STEM_PREVIEW_URLS: Record<
     "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(Acapella).mp3"
   },
   "tonight we run": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20we%20run%20(Acapella).mp3"
   },
   "the world is still awake": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3",
@@ -1522,32 +1547,39 @@ export const CANONICAL_STEM_PREVIEW_URLS: Record<
     "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3"
   },
   "into the wild": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Into%20the%20wild(Acapella).mp3"
   },
   "golden skies": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Golden%20skies(Acapella).mp3"
   },
   "fire in the night": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Fire%20in%20the%20night(Acapella).mp3"
   },
   "electric tonight": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3"
   },
   "electric hearts": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Electric%20hearts(Acapella).mp3"
   },
   "city after dark": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(instrumental).mp3",
     "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(Acapella).mp3"
   },
   "chasing the horizon": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon%20(Acapella).mp3"
   },
   "born for the ride": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Born%20for%20the%20ride%20(Acapella).mp3"
   },
   "beyond the city lights": {
-    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3"
+    "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3",
+    "acapella": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Beyond%20the%20city%20lights(Acapella).mp3"
   },
   "ashes on the highway": {
     "instrumental": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(instrumental).mp3",
@@ -1684,30 +1716,22 @@ export function resolveTrackStemPreviewUrls(track: {
   const canonical = CANONICAL_STEM_PREVIEW_URLS[baseKey] || {};
   const fullUrl = (track.audioPreviewUrl || '').trim();
 
-  // Check explicit top-level admin field first (if explicitly cleared to '' by admin, honor that!)
-  let instrumental: string | undefined;
-  if (track.instrumentalPreviewUrl !== undefined) {
-    instrumental = sanitizeStemMp3PreviewUrl(track.instrumentalPreviewUrl, fullUrl, 'instrumental');
-  } else {
-    const fromStems = Array.isArray(track.stems)
-      ? track.stems.find((s) => s?.type === 'instrumental')?.audioPreviewUrl
-      : undefined;
-    instrumental =
-      sanitizeStemMp3PreviewUrl(fromStems, fullUrl, 'instrumental') ||
-      sanitizeStemMp3PreviewUrl(canonical.instrumental, fullUrl, 'instrumental');
-  }
+  // Prefer explicit non-empty admin field, then stem entry, then verified canonical R2 URL
+  const fromInstrStem = Array.isArray(track.stems)
+    ? track.stems.find((s) => s?.type === 'instrumental')?.audioPreviewUrl
+    : undefined;
+  const instrumental =
+    sanitizeStemMp3PreviewUrl(track.instrumentalPreviewUrl, fullUrl, 'instrumental') ||
+    sanitizeStemMp3PreviewUrl(fromInstrStem, fullUrl, 'instrumental') ||
+    sanitizeStemMp3PreviewUrl(canonical.instrumental, fullUrl, 'instrumental');
 
-  let acapella: string | undefined;
-  if (track.acapellaPreviewUrl !== undefined) {
-    acapella = sanitizeStemMp3PreviewUrl(track.acapellaPreviewUrl, fullUrl, 'acapella');
-  } else {
-    const fromStems = Array.isArray(track.stems)
-      ? track.stems.find((s) => s?.type === 'acapella')?.audioPreviewUrl
-      : undefined;
-    acapella =
-      sanitizeStemMp3PreviewUrl(fromStems, fullUrl, 'acapella') ||
-      sanitizeStemMp3PreviewUrl(canonical.acapella, fullUrl, 'acapella');
-  }
+  const fromAcapStem = Array.isArray(track.stems)
+    ? track.stems.find((s) => s?.type === 'acapella')?.audioPreviewUrl
+    : undefined;
+  const acapella =
+    sanitizeStemMp3PreviewUrl(track.acapellaPreviewUrl, fullUrl, 'acapella') ||
+    sanitizeStemMp3PreviewUrl(fromAcapStem, fullUrl, 'acapella') ||
+    sanitizeStemMp3PreviewUrl(canonical.acapella, fullUrl, 'acapella');
 
   return { instrumental, acapella };
 }
@@ -1920,8 +1944,8 @@ export const CATALOG_SECTIONS: StorefrontSectionMeta[] = [
     id: 'complete_with_stems',
     title: 'COMPLETE WITH STEMS',
     subtitle: 'Full Song + Instrumental + Acapella + STEMS + MIDI',
-    expandLabel: 'Explorer - Voir toutes les chansons avec STEMS',
-    collapseLabel: 'Fermer - Réduire les chansons avec STEMS',
+    expandLabel: 'Explore - See All Songs with STEMS',
+    collapseLabel: 'Show Less',
   },
   {
     id: 'songs',

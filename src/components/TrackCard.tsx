@@ -1,18 +1,12 @@
 import React from 'react';
-import { Play, Pause, Disc, Sparkles, Heart, Headphones, ShoppingCart, FileText, Clock, Loader2, Layers } from 'lucide-react';
+import { Sparkles, Heart, Headphones, ShoppingCart, FileText, Clock, Layers } from 'lucide-react';
 import { Track } from '../types';
 import { CREEM_CONFIG, getTrackStemButtons } from '../config/creem';
+import { getCardThumbnailUrl } from '../data/coverThumbMap';
 
 interface TrackCardProps {
   track: Track;
-  isPlaying: boolean;
-  isLoading?: boolean;
-  activeStem?: 'song' | 'instrumental' | 'acapella' | 'released' | null;
-  currentTime: number;
-  duration: number;
   isLiked?: boolean;
-  onTogglePlay: (track: Track) => void;
-  onToggleStemPlay?: (track: Track, stemType: 'song' | 'instrumental' | 'acapella' | 'released', mp3Url: string) => void;
   onToggleLike?: (track: Track) => void;
   onBuy: (track: Track) => void;
   onOpenPdf?: () => void;
@@ -21,22 +15,14 @@ interface TrackCardProps {
 
 export const TrackCard: React.FC<TrackCardProps> = ({
   track,
-  isPlaying,
-  isLoading = false,
-  currentTime,
-  duration,
   isLiked = false,
-  onTogglePlay,
   onToggleLike,
 }) => {
-  const isSongPlaying = isPlaying;
-  const isSongLoading = isLoading;
-
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
-  const cover =
+  const originalCover =
     track.coverImage ||
     (track as any).cover ||
     'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80';
+  const cover = getCardThumbnailUrl(originalCover, track.id) || originalCover;
   const trackBpm = track.bpm || 120;
   const trackKey = track.key || 'Am';
 
@@ -55,15 +41,18 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       ? track.creemStemsMidiUrl.trim()
       : '';
 
+  const rawSongPreview = (track.audioPreviewUrl || '').trim();
+  const songPreview =
+    rawSongPreview && !/\.wav(\?.*)?$/i.test(rawSongPreview) ? rawSongPreview : '';
+  const rawReleasedPreview = (track.releasedPreviewUrl || '').trim();
+  const releasedPreview =
+    rawReleasedPreview && !/\.wav(\?.*)?$/i.test(rawReleasedPreview) ? rawReleasedPreview : '';
+  const rawPreview = isUnreleased ? songPreview : releasedPreview || songPreview;
+  const directAudioSrc = rawPreview ? rawPreview.replace(/ /g, '%20') : '';
+
   const formatDisplayPrice = (price: number) => {
     const rounded = Math.round(price * 100) / 100;
     return Number.isInteger(rounded) ? `$${rounded}` : `$${rounded.toFixed(2)}`;
-  };
-
-  const formatTime = (secs: number) => {
-    const mins = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60);
-    return `${mins}:${s < 10 ? '0' : ''}${s}`;
   };
 
   const formatPlays = (num: number) => {
@@ -84,15 +73,24 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-gradient-to-b from-[#131521] to-[#0c0d14] p-4 sm:p-5 shadow-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-amber-500/5 hover:-translate-y-1"
     >
       <div>
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-900 border border-neutral-800">
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-neutral-800/80 border border-neutral-800">
           <img
             src={cover}
             alt={track.title}
+            width={400}
+            height={400}
+            onError={(e) => {
+              const el = e.currentTarget;
+              if (originalCover && el.src !== originalCover) {
+                el.src = originalCover;
+              }
+            }}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
             {isUnreleased ? (
@@ -144,53 +142,26 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             </button>
           </div>
 
-          <button
-            type="button"
-            id={`play-btn-${track.id}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onTogglePlay(track);
-            }}
-            className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-all duration-200 focus:outline-none cursor-pointer"
-            aria-label={isSongPlaying ? 'Pause' : 'Play preview'}
-          >
-            <div
-              className={`flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition-transform hover:scale-110 active:scale-95 ${
-                isSongPlaying || isSongLoading
-                  ? 'bg-amber-500 text-black ring-4 ring-amber-500/40'
-                  : 'bg-white/90 text-black hover:bg-amber-400'
-              }`}
-            >
-              {isSongLoading ? (
-                <Loader2 className="h-6 w-6 animate-spin text-black" />
-              ) : isSongPlaying ? (
-                <Pause className="h-6 w-6 fill-current" />
-              ) : (
-                <Play className="h-6 w-6 fill-current ml-1" />
-              )}
-            </div>
-          </button>
-
           <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 rounded-md bg-black/80 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono text-neutral-300 border border-neutral-700/80">
             <Headphones className="h-3 w-3 text-amber-400" />
             <span>{formatPlays(track.plays || 0)} plays</span>
           </div>
-
-          {(isPlaying || isLoading) && (
-            <div className="absolute bottom-3 right-3 z-10 flex items-end gap-1 rounded-md bg-black/85 px-2 py-1 border border-amber-500/40">
-              <span className="h-3 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.1s]" />
-              <span className="h-5 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.3s]" />
-              <span className="h-2 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.2s]" />
-              <span className="h-4 w-1 bg-amber-400 rounded-full animate-bounce [animation-delay:0.4s]" />
-              <span className="text-[10px] font-mono text-amber-300 ml-1">
-                {isLoading ? 'LOADING...' : 'PLAYING'}
-              </span>
-            </div>
-          )}
         </div>
 
+        {/* Native Browser Audio Player directly under the cover (0 bytes loaded before click) */}
+        {directAudioSrc && (
+          <div className="mt-3">
+            <audio
+              controls
+              preload="none"
+              src={directAudioSrc}
+              className="w-full h-9 rounded-md [color-scheme:dark]"
+            />
+          </div>
+        )}
+
         {/* Title, Brand & Mandatory License/Delivery Subtitle */}
-        <div className="mt-4 text-center">
+        <div className="mt-3.5 text-center">
           <h3 className="text-lg sm:text-xl font-black text-white group-hover:text-amber-400 transition-colors tracking-wide uppercase">
             {track.title}
           </h3>
@@ -205,64 +176,8 @@ export const TrackCard: React.FC<TrackCardProps> = ({
         </div>
       </div>
 
-      {/* Audio Preview Bar + Ordered Creem Buttons (1. Full Song, 2. Instrumental, 3. Acapella, 4. Stems + MIDI Pack if available) */}
+      {/* Ordered Creem Buttons (1. Full Song, 2. Instrumental, 3. Acapella, 4. Stems + MIDI Pack if available) */}
       <div className="mt-3.5 space-y-2.5 pt-3 border-t border-neutral-800/80">
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={(e) => {
-            e.stopPropagation();
-            onTogglePlay(track);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              e.stopPropagation();
-              onTogglePlay(track);
-            }
-          }}
-          className="rounded-xl bg-[#090a0f] hover:bg-[#11131c] p-2.5 border border-neutral-800 hover:border-amber-500/40 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1.5">
-            <span className="flex items-center gap-1.5 text-amber-400/90 font-semibold">
-              {isSongLoading ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-400" />
-              ) : isSongPlaying ? (
-                <Pause className="h-3.5 w-3.5 fill-current text-amber-400" />
-              ) : (
-                <Play className="h-3.5 w-3.5 fill-current text-amber-400" />
-              )}
-              <Disc className={`h-3 w-3 ${isSongPlaying || isSongLoading ? 'animate-spin' : ''}`} />
-              {isSongLoading
-                ? 'Loading...'
-                : isSongPlaying
-                ? 'Playing Full Preview'
-                : 'Audio Preview (30s)'}
-            </span>
-            <span>
-              {isSongLoading && currentTime === 0
-                ? 'Loading...'
-                : `${isSongPlaying ? formatTime(currentTime) : '0:00'} / ${formatTime(
-                    isSongPlaying ? duration || 30 : 30
-                  )}`}
-            </span>
-          </div>
-
-          <div className="relative h-2 w-full overflow-hidden rounded-full bg-neutral-800">
-            <div
-              className={`h-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-100 ${
-                isSongLoading && currentTime === 0 ? 'w-1/3 animate-pulse' : ''
-              }`}
-              style={
-                isSongLoading && currentTime === 0
-                  ? undefined
-                  : { width: `${isSongPlaying ? progressPercent : 0}%` }
-              }
-            />
-          </div>
-        </div>
-
-        {/* Ordered Creem Version Buttons — Only render buttons that actually exist for this song */}
         {hasAnyBuyButton ? (
           <div className="flex flex-col gap-2">
             {/* 1. BUY FULL SONG / BUY RELEASED MP3 */}
@@ -401,4 +316,3 @@ export const TrackCard: React.FC<TrackCardProps> = ({
     </div>
   );
 };
-

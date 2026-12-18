@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Disc3,
   ShieldCheck,
   Zap,
   Radio,
@@ -99,21 +98,18 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Hero Title & Subheading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
           <div className="max-w-xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white font-['Plus_Jakarta_Sans']">
               {CREEM_CONFIG.brandName}
             </h1>
-            <p className="mt-2 text-base sm:text-lg font-medium text-amber-400/90 tracking-wide">
-              Official Catalog of {totalTracks} Beats &amp; Instrumentals on {CREEM_CONFIG.siteDomain}
-            </p>
             <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Stream previews live and purchase available beats directly on Creem.
+              Stream 30s studio previews live and get instant WAV, MP3, Instrumental, Acapella &amp; STEMS + MIDI delivery with License PDF via Creem.
             </p>
           </div>
 
-          {/* Quick Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {/* Quick Highlights */}
+          <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-neutral-800 bg-[#12141f]/70 p-3 backdrop-blur-sm">
               <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
                 <Zap className="h-4 w-4" />
@@ -128,14 +124,6 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>Secure Checkout</span>
               </div>
               <p className="text-[11px] text-neutral-400 mt-1">Powered by Creem</p>
-            </div>
-
-            <div className="rounded-xl border border-neutral-800 bg-[#12141f]/70 p-3 backdrop-blur-sm col-span-2 sm:col-span-1">
-              <div className="flex items-center gap-1.5 text-amber-400 text-xs font-bold">
-                <Disc3 className="h-4 w-4" />
-                <span>{totalTracks} Beats</span>
-              </div>
-              <p className="text-[11px] text-neutral-400 mt-1">Ready for Recording</p>
             </div>
           </div>
         </div>
@@ -152,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({
                   : 'bg-neutral-900 text-neutral-400 hover:text-white hover:bg-neutral-800 border border-neutral-800'
               }`}
             >
-              All Beats ({totalTracks})
+              All Catalog
             </button>
 
             <button
