@@ -37,6 +37,7 @@ import { LicenseModal } from './components/LicenseModal';
 import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
 import { FeaturedPackCards } from './components/FeaturedPackCards';
+import { StemsTimelineBanner } from './components/StemsTimelineBanner';
 
 const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel }))
@@ -368,11 +369,33 @@ function StoreApp() {
 
   // 5 Clean Type-Based Sections (each card strictly plays its own verified R2 MP3 — zero cross-song fallback)
   const productSectionsData = useMemo(() => {
+    const normalizeTitleForStemsMatch = (raw: string): string =>
+      (raw || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/^stems\s*[-:–—]?\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    // Build exact normalized-title lookup from all Complete Songs with a valid MP3 preview
+    const completeSongPreviewByTitle = new Map<string, string>();
+    for (const t of tracks) {
+      if (t.onlyInstrumental) continue;
+      const rawUrl = (t.audioPreviewUrl || '').trim();
+      if (!rawUrl || /\.wav(\?.*)?$/i.test(rawUrl)) continue;
+      const key = normalizeTitleForStemsMatch(t.title);
+      if (key && !completeSongPreviewByTitle.has(key)) {
+        completeSongPreviewByTitle.set(key, rawUrl);
+      }
+    }
+
     const completeSongs: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
     const instrumentals: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
     const acapellas: Array<{ track: Track; buyUrl: string; previewUrl?: string }> = [];
     const released2: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
-    const stemsMidi: Array<{ track: Track; buyUrl: string }> = [];
+    const stemsMidi: Array<{ track: Track; buyUrl: string; previewUrl?: string }> = [];
 
     for (const track of filteredTracks) {
       const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
@@ -428,9 +451,13 @@ function StoreApp() {
       }
 
       if (stemsUrl) {
+        const matchedCompletePreview =
+          songPreview ||
+          completeSongPreviewByTitle.get(normalizeTitleForStemsMatch(track.title));
         stemsMidi.push({
           track,
           buyUrl: stemsUrl,
+          previewUrl: matchedCompletePreview, // strictly exact title match to Complete Song MP3, never random
         });
       }
     }
@@ -442,7 +469,7 @@ function StoreApp() {
       released_2: released2,
       stems_midi: stemsMidi,
     };
-  }, [filteredTracks]);
+  }, [filteredTracks, tracks]);
 
   const creemStoreUrl = resolveCreemStoreUrl(paymentConfig?.creemStoreUrl);
 
@@ -1001,6 +1028,9 @@ function StoreApp() {
 
                 {/* SECTION 5: STEMS + MIDI */}
                 <div id="section-stems-midi" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
+                  {/* Single lazy-loaded horizontal video banner right before STEMS + MIDI */}
+                  <StemsTimelineBanner />
+
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
                     <div>
                       <div className="flex items-baseline gap-3 flex-wrap">
@@ -1025,13 +1055,14 @@ function StoreApp() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {productSectionsData.stems_midi
                       .slice(0, visibleCounts.stems_midi)
-                      .map(({ track, buyUrl }, idx) => (
+                      .map(({ track, buyUrl, previewUrl }) => (
                         <ProductCard
                           key={`stems-${track.id}`}
                           track={track}
                           kind="stems_midi"
                           buyUrl={buyUrl}
                           buyLabel="BUY STEMS + MIDI $50"
+                          previewUrl={previewUrl}
                           priority={false}
                           isLiked={likedTrackIds.has(track.id)}
                           onToggleLike={handleToggleLike}

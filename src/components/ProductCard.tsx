@@ -66,43 +66,56 @@ const ProductCardInner: React.FC<ProductCardProps> = ({
       ? '10 Stems + MIDI + Instr · WAV + MIDI · License PDF'
       : 'WAV · Instant Delivery + License PDF';
 
-  // Compact reduced-image layout specifically for Section 5: STEMS + MIDI (no audio preview)
+  // Compact reduced-image layout specifically for Section 5: STEMS + MIDI
   if (kind === 'stems_midi') {
     return (
       <article
         id={`product-card-${kind}-${track.id}`}
         className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/90 bg-[#11131d] p-3 transition-colors duration-200 hover:border-amber-500/45"
       >
-        <div className="flex items-center gap-3">
-          {/* Reduced Square Thumbnail for STEMS + MIDI */}
-          <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-800/80 border border-neutral-800/80">
-            {imgSrc && !imgFailed ? (
-              <img
-                src={imgSrc}
-                alt={track.title}
-                width={96}
-                height={96}
-                referrerPolicy="no-referrer"
-                loading="eager"
-                decoding="async"
-                onError={handleImgError}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-[#161926] to-neutral-950 p-2 text-center">
-                <Disc3 className="h-6 w-6 text-amber-400/70" />
-              </div>
-            )}
+        <div>
+          <div className="flex items-center gap-3">
+            {/* Reduced Square Thumbnail for STEMS + MIDI */}
+            <div className="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-neutral-800/80 border border-neutral-800/80">
+              {imgSrc && !imgFailed ? (
+                <img
+                  src={imgSrc}
+                  alt={track.title}
+                  width={96}
+                  height={96}
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  decoding="async"
+                  onError={handleImgError}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-[#161926] to-neutral-950 p-2 text-center">
+                  <Disc3 className="h-6 w-6 text-amber-400/70" />
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <h4 className="text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-amber-300 transition-colors">
+                {track.title}
+              </h4>
+              <p className="mt-1 text-[11px] text-neutral-400 leading-snug">
+                {formatLine}
+              </p>
+            </div>
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h4 className="text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-amber-300 transition-colors">
-              {track.title}
-            </h4>
-            <p className="mt-1 text-[11px] text-neutral-400 leading-snug">
-              {formatLine}
-            </p>
-          </div>
+          {directAudioSrc && (
+            <div className="mt-2.5">
+              <audio
+                controls
+                preload="none"
+                src={directAudioSrc}
+                className="w-full block [color-scheme:dark]"
+              />
+            </div>
+          )}
         </div>
 
         <div className="mt-3 pt-2.5 border-t border-neutral-800/80 space-y-2">
