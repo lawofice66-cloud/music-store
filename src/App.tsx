@@ -38,6 +38,8 @@ import { LegalPage } from './components/LegalPage';
 import { Footer } from './components/Footer';
 import { FeaturedPackCards } from './components/FeaturedPackCards';
 import { StemsTimelineBanner } from './components/StemsTimelineBanner';
+import { CreatorPacksSection } from './components/CreatorPacksSection';
+import { CREATOR_PACKS } from './data/creatorPacks';
 
 const AdminPanel = lazy(() =>
   import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel }))
@@ -616,6 +618,7 @@ function StoreApp() {
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
               {[
+                { label: 'Packs (Creators)', id: 'section-creator-packs', count: CREATOR_PACKS.length },
                 { label: 'Songs', id: 'section-complete-songs', count: productSectionsData.complete_songs.length },
                 { label: 'Instrumentals', id: 'section-instrumentals', count: productSectionsData.instrumentals.length },
                 { label: 'Acapellas', id: 'section-acapellas', count: productSectionsData.acapellas.length },
@@ -637,8 +640,11 @@ function StoreApp() {
             </div>
           </nav>
 
+          {/* FIRST TOP SECTION: PACKS FOR CONTENT CREATORS */}
+          <CreatorPacksSection />
+
           {/* Beats Grid Catalogue */}
-          <section id="catalogue" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+          <section id="catalogue" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 border-t border-neutral-800/80">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-2xl font-black text-white tracking-wide flex items-center gap-2">

@@ -53,7 +53,7 @@ function fallen75BuildSyncPlugin(): Plugin {
   };
 }
 
-const BUILD_VERSION = 'v49';
+const BUILD_VERSION = 'v51';
 
 export default defineConfig(() => {
   return {
