@@ -121,7 +121,7 @@ export const LicensesPdfViewerPage: React.FC = () => {
         setLoading(true);
         setError(null);
         loadingTask = pdfjsLib.getDocument({
-          url: '/licenses.pdf?v=2026-12-22-v51',
+          url: '/licenses.pdf?v=2026-12-22-v52',
           disableAutoFetch: false,
           disableStream: false,
         });

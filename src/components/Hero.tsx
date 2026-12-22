@@ -5,13 +5,9 @@ import {
   Radio,
   Search,
   Mail,
-  Youtube,
-  Instagram,
-  Twitter,
-  Send,
-  Music,
 } from 'lucide-react';
 import { CREEM_CONFIG } from '../config/creem';
+import { OfficialLinksBlock } from './OfficialLinksBlock';
 
 interface HeroProps {
   searchQuery: string;
@@ -76,36 +72,19 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>Contact</span>
               </button>
             )}
-
-            <div className="flex items-center gap-1 text-neutral-400">
-              <a href="https://youtube.com/@fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-red-400 transition-colors" title="YouTube">
-                <Youtube className="h-3.5 w-3.5" />
-              </a>
-              <a href="https://instagram.com/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-pink-400 transition-colors" title="Instagram">
-                <Instagram className="h-3.5 w-3.5" />
-              </a>
-              <a href="https://x.com/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-blue-400 transition-colors" title="X / Twitter">
-                <Twitter className="h-3.5 w-3.5" />
-              </a>
-              <a href="https://open.spotify.com/artist/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-emerald-400 transition-colors" title="Spotify">
-                <Music className="h-3.5 w-3.5" />
-              </a>
-              <a href="https://t.me/fallen75france" target="_blank" rel="noopener noreferrer" className="p-1 hover:text-sky-400 transition-colors" title="Telegram">
-                <Send className="h-3.5 w-3.5" />
-              </a>
-            </div>
           </div>
         </div>
 
         {/* Hero Title & Subheading */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white font-['Plus_Jakarta_Sans']">
               {CREEM_CONFIG.brandName}
             </h1>
             <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
               Stream 30s studio previews live and get instant WAV, MP3, Instrumental, Acapella &amp; STEMS + MIDI delivery with License PDF via Creem.
             </p>
+            <OfficialLinksBlock />
           </div>
 
           {/* Quick Highlights */}

@@ -6,16 +6,13 @@ import {
   Mail,
   Copy,
   Check,
-  Youtube,
-  Instagram,
-  Twitter,
   Radio,
-  Music,
   Send,
   Building2,
 } from 'lucide-react';
 import { PaymentConfig } from '../types';
 import { CREEM_CONFIG } from '../config/creem';
+import { OfficialLinksBlock } from './OfficialLinksBlock';
 
 interface FooterProps {
   onOpenAdmin: () => void;
@@ -37,14 +34,6 @@ export const Footer: React.FC<FooterProps> = ({
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const contactEmail = config?.contactEmail || 'contact@fallen75.com';
-  const socials = config?.socialLinks || {
-    youtube: 'https://www.youtube.com/channel/UCAROXprR9QaUS2WBRMCM2dA',
-    instagram: 'https://www.instagram.com/',
-    twitter: 'https://x.com/fallen75',
-    soundcloud: 'https://soundcloud.com/fallen75',
-    spotify: 'https://open.spotify.com/artist/5iiVHI32IvfzR5QmE9FOoh',
-    telegram: 'https://t.me/fallen75',
-  };
 
   const { releasedMp3, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
 
@@ -146,83 +135,13 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Col 3: Social Media Links */}
+          {/* Col 3: Official Social Media & LISTEN EVERYWHERE */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-              <Radio className="h-3.5 w-3.5 text-pink-400" />
-              Social Media &amp; Streaming
+              <Radio className="h-3.5 w-3.5 text-amber-400" />
+              Official Links
             </h4>
-            <p className="text-[11px] text-neutral-400">
-              Connect with {CREEM_CONFIG.brandName} across official channels:
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              {socials.youtube && (
-                <a
-                  href={socials.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-red-500/10 border border-neutral-800 hover:border-red-500/40 text-neutral-300 hover:text-red-400 transition-all"
-                >
-                  <Youtube className="h-3.5 w-3.5 text-red-500" />
-                  <span className="text-[11px] font-medium">YouTube</span>
-                </a>
-              )}
-              {socials.instagram && (
-                <a
-                  href={socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-pink-500/10 border border-neutral-800 hover:border-pink-500/40 text-neutral-300 hover:text-pink-400 transition-all"
-                >
-                  <Instagram className="h-3.5 w-3.5 text-pink-500" />
-                  <span className="text-[11px] font-medium">Instagram</span>
-                </a>
-              )}
-              {socials.twitter && (
-                <a
-                  href={socials.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-blue-400/10 border border-neutral-800 hover:border-blue-400/40 text-neutral-300 hover:text-blue-400 transition-all"
-                >
-                  <Twitter className="h-3.5 w-3.5 text-blue-400" />
-                  <span className="text-[11px] font-medium">Twitter / X</span>
-                </a>
-              )}
-              {socials.soundcloud && (
-                <a
-                  href={socials.soundcloud}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-amber-500/10 border border-neutral-800 hover:border-amber-500/40 text-neutral-300 hover:text-amber-400 transition-all"
-                >
-                  <Radio className="h-3.5 w-3.5 text-amber-500" />
-                  <span className="text-[11px] font-medium">SoundCloud</span>
-                </a>
-              )}
-              {socials.spotify && (
-                <a
-                  href={socials.spotify}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-emerald-500/10 border border-neutral-800 hover:border-emerald-500/40 text-neutral-300 hover:text-emerald-400 transition-all"
-                >
-                  <Music className="h-3.5 w-3.5 text-emerald-400" />
-                  <span className="text-[11px] font-medium">Spotify</span>
-                </a>
-              )}
-              {socials.telegram && (
-                <a
-                  href={socials.telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2 rounded-lg bg-neutral-900 hover:bg-sky-500/10 border border-neutral-800 hover:border-sky-500/40 text-neutral-300 hover:text-sky-400 transition-all"
-                >
-                  <Send className="h-3.5 w-3.5 text-sky-400" />
-                  <span className="text-[11px] font-medium">Telegram</span>
-                </a>
-              )}
-            </div>
+            <OfficialLinksBlock compact />
           </div>
 
           {/* Col 4: Navigation & Legal */}
