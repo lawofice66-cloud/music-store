@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const contactEmail = config?.contactEmail || 'contact@fallen75.com';
 
-  const { releasedMp3, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
+  const { creatorPass, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
 
   const copyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
@@ -65,14 +65,14 @@ export const Footer: React.FC<FooterProps> = ({
               </span>
             </div>
             <p className="text-xs leading-relaxed text-neutral-400">
-              Independent beat catalog on {CREEM_CONFIG.siteDomain}. Released MP3 licenses, Unreleased 24-bit WAV licenses, and 10-Track Packs powered by Creem checkout.
+              Independent beat catalog on {CREEM_CONFIG.siteDomain}. Creator Pass monthly subscription, Royalty-Free Creator Packs, Unreleased 24-bit WAV licenses, and 10-Track Packs powered by Creem checkout.
             </p>
             <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] font-mono text-neutral-400">
               <span className="rounded bg-neutral-900 px-2 py-0.5 border border-amber-500/30 text-amber-300 font-bold">
                 Creem Checkout
               </span>
-              <span className="rounded bg-neutral-900 px-2 py-0.5 border border-neutral-800">
-                MP3 {releasedMp3.priceFormatted}
+              <span className="rounded bg-neutral-900 px-2 py-0.5 border border-amber-500/30 text-amber-200">
+                Creator Pass {creatorPass.priceFormatted}
               </span>
               <span className="rounded bg-neutral-900 px-2 py-0.5 border border-neutral-800">
                 WAV {unreleasedWav.priceFormatted}
@@ -81,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({
                 10-Pack {unreleasedPack10.priceFormatted}
               </span>
               <span className="rounded bg-neutral-900 px-2 py-0.5 border border-purple-500/30 text-purple-300">
-                Permanent {permanentLicense.priceFormatted}
+                Lifetime {permanentLicense.priceFormatted}
               </span>
             </div>
           </div>
@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({
                     onClick={onOpenLicenses}
                     className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1 text-amber-300 font-bold"
                   >
-                    License Terms ({releasedMp3.priceFormatted} / {unreleasedWav.priceFormatted} / {unreleasedPack10.priceFormatted} / {permanentLicense.priceFormatted})
+                    License Terms ({creatorPass.priceFormatted} / {unreleasedWav.priceFormatted} / {unreleasedPack10.priceFormatted} / {permanentLicense.priceFormatted})
                   </button>
                 </li>
               )}
@@ -205,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2">
               <div className="flex items-center gap-1.5 text-[11px] text-neutral-400">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                <span>24-bit WAV &amp; MP3 delivery</span>
+                <span>24-bit WAV Studio Delivery</span>
               </div>
             </div>
           </div>

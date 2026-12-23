@@ -18,7 +18,7 @@ import {
   sanitizeCatalogSection,
 } from '../config/creem';
 
-const TRACKS_KEY = 'fallen75_tracks_v52';
+const TRACKS_KEY = 'fallen75_tracks_v53';
 const ADMIN_OVERRIDES_KEY = 'fallen75_admin_overrides_v1';
 const DELETED_IDS_KEY = 'fallen75_deleted_track_ids_v2';
 const PAYMENT_CONFIG_KEY = 'fallen75_payment_config_v4';
@@ -27,7 +27,7 @@ const ORDERS_KEY = 'fallen75_orders_v1';
 // Clean up legacy track storage keys so localStorage never hits QuotaExceededError or serves stale links/prices
 function cleanLegacyStorageKeys(): void {
   try {
-    for (let i = 1; i <= 51; i++) {
+    for (let i = 1; i <= 52; i++) {
       localStorage.removeItem(`fallen75_tracks_v${i}`);
     }
     localStorage.removeItem('fallen75_deleted_track_ids_v1');
@@ -304,7 +304,42 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     return false;
   };
 
-  const filtered: any[] = rawTracks.filter((t) => !isTrackDeleted(t));
+  const filtered: any[] = rawTracks
+    .filter((t) => !isTrackDeleted(t))
+    .reduce<any[]>((acc, t) => {
+      const status = String(t.status || '').toLowerCase();
+      const onlyInstr = Boolean(t.onlyInstrumental);
+      if (status !== 'unreleased' && !onlyInstr) {
+        const hasOtherProduct =
+          Boolean(t.creemInstrumentalUrl) ||
+          Boolean(t.creemAcapellaUrl) ||
+          Boolean(t.creemStemsMidiUrl) ||
+          Boolean(
+            Array.isArray(t.stems) &&
+              t.stems.some((s: any) => s && (s.type === 'instrumental' || s.type === 'acapella'))
+          );
+        if (hasOtherProduct) {
+          acc.push({
+            ...t,
+            status: 'unreleased',
+            onlyInstrumental: true,
+            price: 30,
+            creemLabel: 'WAV License',
+            audioPreviewUrl: '',
+            releasedPreviewUrl: undefined,
+            tags: Array.isArray(t.tags)
+              ? t.tags.filter((tg: string) => String(tg).toLowerCase() !== 'released')
+              : ['Instrumental', 'Studio Master'],
+            stems: Array.isArray(t.stems)
+              ? t.stems.filter((s: any) => s && s.type !== 'chanson')
+              : undefined,
+          });
+        }
+        return acc;
+      }
+      acc.push(t);
+      return acc;
+    }, []);
   const existingIds = new Set(filtered.map((t) => t.id));
   const existingBaseKeys = new Set(
     filtered.map((t) => detectStemAndBaseTitle(t.title, t.category).baseKey).filter(Boolean)
@@ -691,7 +726,9 @@ export function normalizeTrackCatalog(rawTracks: any[]): Track[] {
     });
   }
 
-  return unifiedCatalog;
+  return unifiedCatalog.filter(
+    (t) => (t.status || '').toLowerCase() === 'unreleased' || Boolean(t.onlyInstrumental)
+  );
 }
 
 export function getStoredTracks(): Track[] {

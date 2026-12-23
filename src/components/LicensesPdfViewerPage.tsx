@@ -64,7 +64,7 @@ const PdfPageCanvas: React.FC<PdfPageCanvasProps> = ({ pdfDoc, pageNumber, scale
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-neutral-800 bg-white shadow-2xl shadow-black/60 select-none"
+      className="relative overflow-hidden rounded-xl border border-amber-500/25 bg-[#090a0e] shadow-2xl shadow-black/70 select-none"
       onContextMenu={(e) => e.preventDefault()}
     >
       <canvas
@@ -121,7 +121,7 @@ export const LicensesPdfViewerPage: React.FC = () => {
         setLoading(true);
         setError(null);
         loadingTask = pdfjsLib.getDocument({
-          url: '/licenses.pdf?v=2026-12-22-v52',
+          url: '/licenses.pdf?v=2026-12-23-v53',
           disableAutoFetch: false,
           disableStream: false,
         });

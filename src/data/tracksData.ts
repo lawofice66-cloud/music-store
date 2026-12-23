@@ -23,7 +23,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "audioPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/instrumental.mp3",
     "acapellaPreviewUrl": "",
-    "releasedPreviewUrl": "",
     "audioPreset": "drill_dark",
     "downloadFileName": "instrumental.wav",
     "fileSize": "45 MB",
@@ -104,7 +103,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon(Acapella).mp3"
       }
     ],
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/On%20guette%20l'horizon(Acapella).mp3"
   },
@@ -171,7 +169,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
       }
     ],
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20you're%20in%20my%20arms%20(Acapella).mp3"
   },
@@ -238,7 +235,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(Acapella).mp3"
       }
     ],
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20same%20stars%20(Acapella).mp3"
   },
@@ -305,7 +301,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(Acapella).mp3"
       }
     ],
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/I%20still%20feel%20you%20(Acapella).mp3"
   },
@@ -372,7 +367,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
         "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(Acapella).mp3"
       }
     ],
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Forever%20starts%20tonight%20(Acapella).mp3"
   },
@@ -418,8 +412,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "df7515ab-d64d-414e-83ce-658b22a0090e"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "df24ad30-1771-47d9-b5c9-30cb0b35ec23",
@@ -485,7 +478,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_KzS5bHlbKgAznKm9RFuFZ",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_a4WVcokJnP8pGGGJbTI2X",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_CHxExjHJ0gnbTehzins58",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20road%20ends(Acapella).mp3"
   },
@@ -555,7 +547,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2J1fQ46AxqWzqrF3RZiVKn",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Where%20the%20dust%20meet%20the%20sky%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20the%20dust%20meet%20the%20sky(Acapella).mp3"
   },
   {
@@ -622,7 +613,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_5zTeh4JzM8KY6JKFgyqRJo",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5eT0Ul6JjPvic5fluywIcq",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2OB6dfiFFi2NnLgk25rOdi",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/When%20the%20lights%20go%20down(Acapella).mp3"
   },
@@ -690,7 +680,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_dzzmP3I8vJlVzqLOmW449",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6dzNXSM5wb2vtOfVdoNHKM",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1gz52NKuU6Tg6P6yemkwJ9",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Velvet%20signals%20(Acapella).mp3"
   },
@@ -760,7 +749,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6LYWWdRtf7TK549asZ2IZh",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tonight%20we%20run%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20we%20run%20(Acapella).mp3"
   },
   {
@@ -805,8 +793,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "2397cfc4-170a-418c-84e2-6e706b781138"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "track_the_world_is_still_awake",
@@ -876,8 +863,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_the_world_is_still_awake"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20world%20is%20still%20awake%20(%20acapulca).mp3"
   },
   {
     "id": "190a3728-2e21-473e-97cc-8e3f03d86045",
@@ -943,43 +929,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_353ejxlOm7BHFuAEHQzoUa",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5EeJjqHdAcsLrEPPN8Dh5B",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5WjvyM198jkZg4R5BzkVZP",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/The%20last%20man%20standing(Acapella).mp3"
-  },
-  {
-    "id": "4cb8afc8-349b-4d6f-b391-2d01c13d7442",
-    "title": "Sous les toits",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 140,
-    "key": "D Minor",
-    "tags": [
-      "Inédite",
-      "Unreleased",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sous%20les%20toits.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Sous les toits.wav",
-    "fileSize": "45 MB",
-    "featured": false,
-    "likes": 261,
-    "plays": 647,
-    "stems": [],
-    "stemTrackIds": [
-      "4cb8afc8-349b-4d6f-b391-2d01c13d7442"
-    ],
-    "creemLabel": "MP3 License",
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sous%20les%20toits.mp3"
   },
   {
     "id": "ce2b2c0f-9705-4ca9-b820-363affe400d2",
@@ -1023,8 +974,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "ce2b2c0f-9705-4ca9-b820-363affe400d2"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "74bd8109-21db-407e-b189-6aa20c918b26",
@@ -1090,7 +1040,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_2oqD60WuyOxgjaKlMxrRCM",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_1J5pgN6i9YJ1gz8tbg0zqn",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_6c3wpvza3yVavQMBB2idta",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Somewhere%20we%20belong(Acapella).mp3"
   },
@@ -1158,7 +1107,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_13dgSRj05OYCKcVbUnwBag",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2mDMTlwxMFHb8CLo54t3vg",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_3dxlguroyHxKMSiqg8eXS5",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Runaway%20light(Acapella).mp3"
   },
@@ -1226,7 +1174,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_3ZFjM25N5ji7mLzgfDeEUc",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6INqcgcy8wg02b06v1nL5f",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5ih0ZMkGe1tCjDO5dn1U4T",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Run%20until%20the%20morning%20(Acapella).mp3"
   },
@@ -1294,7 +1241,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1xlJmJSBvoHHSUNEZwEknm",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2yRVbZgwRNEQCjelPmhxLO",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_1W7nDnIQjYyx2ef4Iq0mhV",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Nothing%20can%20stop%20us%20(Acapella.mp3"
   },
@@ -1340,8 +1286,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "4ee02e82-8314-436e-bc26-638c1fa354b0"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "f983c458-b111-4143-bc59-dfbe45afb086",
@@ -1407,7 +1352,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7dceriR6o95Bfg8NyTW39A",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_4XhqOrqoaM27VIm7LZs9NI",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_2eKnooPXWMuYiCrbpMvNrc",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/No%20way%20back(Acapella).mp3"
   },
@@ -1479,8 +1423,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_no_sleep_tonight"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/No%20sleep%20tonight%20(%20acapulca).mp3"
   },
   {
     "id": "1eb4a5ec-97a6-404d-9c99-30a70400a137",
@@ -1524,8 +1467,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "1eb4a5ec-97a6-404d-9c99-30a70400a137"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "63ecc66f-a2f2-490e-921a-5bd4349694e1",
@@ -1569,8 +1511,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "63ecc66f-a2f2-490e-921a-5bd4349694e1"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "31e7e8a0-598b-46a0-b457-56022b4348f7",
@@ -1614,8 +1555,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "31e7e8a0-598b-46a0-b457-56022b4348f7"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "track_lost_in_the_lights",
@@ -1685,8 +1625,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_lost_in_the_lights"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20lights%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Lost%20in%20the%20night%20(%20acapulca).mp3"
   },
   {
     "id": "af6af599-12d6-4d3f-841a-95debf93543a",
@@ -1730,8 +1669,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "af6af599-12d6-4d3f-841a-95debf93543a"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "39e877c4-3582-4526-8919-2917fc94863a",
@@ -1775,8 +1713,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "39e877c4-3582-4526-8919-2917fc94863a"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "f2766e77-b261-42b0-a41a-b2d401f39c43",
@@ -1845,7 +1782,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_6De7QP0Btm9GBmukX459gm",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Into%20the%20wild%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Into%20the%20wild(Acapella).mp3"
   },
   {
@@ -1890,8 +1826,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "999fb67c-c1a3-4638-a1f3-12027c786fb8"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "db207c7c-f572-4665-9cf7-45f727f7c1ac",
@@ -1960,7 +1895,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_6eIOxmIyIxlT7UweUgwVKJ",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Golden%20skies%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Golden%20skies(Acapella).mp3"
   },
   {
@@ -2005,8 +1939,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "29eac18c-5d4e-4178-a041-174eadd823b5"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "a2ea1e9c-0f22-4335-8cb0-3eea343a1d0e",
@@ -2075,7 +2008,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2UZej2OxAvlSGZHfCa2Q5h",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Fire%20in%20the%20night(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Fire%20in%20the%20night(Acapella).mp3"
   },
   {
@@ -2120,8 +2052,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "91713d9a-7be9-4795-80a6-958c78fc1e76"
-    ],
-    "releasedPreviewUrl": ""
+    ]
   },
   {
     "id": "d6be028a-4189-4992-a472-b2dc9b44da73",
@@ -2178,8 +2109,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "d6be028a-4189-4992-a472-b2dc9b44da73",
       "50e08d92-7d1a-420a-be61-e4be1df311a0"
     ],
-    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3",
-    "releasedPreviewUrl": ""
+    "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20tonight%20(instrumental).mp3"
   },
   {
     "id": "4901539b-783d-46bf-8612-527d910d1e15",
@@ -2248,7 +2178,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_2n9jn17ucumUPpPyICKoB1",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Electric%20hearts(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Electric%20hearts(Acapella).mp3"
   },
   {
@@ -2316,7 +2245,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_6hE7XtzEoipG5cUd2z5OSy",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_5oDaIQFm5Zd0UNzklQuv9l",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dust%20on%20my%20boots(Acapella).mp3"
   },
@@ -2384,7 +2312,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_T5ZIjqtwb3cJiOSSu5PUS",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_1QyyuSnDJMcdRQu7qJTMol",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_20MqIo6O7PwoHzEeGBBKmi",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/City%20after%20dark%20(Acapella).mp3"
   },
@@ -2455,7 +2382,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_7bX3R3EEw8BZR46yupeu9o",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Chasing%20the%20horizon%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Chasing%20the%20horizon%20(Acapella).mp3"
   },
   {
@@ -2525,7 +2451,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/product/prod_4W4qKIfMGMS0AsXrrQM8D7",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Born%20for%20the%20ride%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Born%20for%20the%20ride%20(Acapella).mp3"
   },
   {
@@ -2595,7 +2520,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_4TAMDphiSTitox16F2IFWx",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Beyond%20the%20city%20lights%20(%20instrumental).mp3",
-    "releasedPreviewUrl": "",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Beyond%20the%20city%20lights(Acapella).mp3"
   },
   {
@@ -2662,7 +2586,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1ZOj8ImeHnyfpMe35Az8ZF",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_3g24RTMjRHrGHOKu98yDEx",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_dn2WbtFdlZIRYfl6s8cSw",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Ashes%20on%20the%20highway%20(Acapella).mp3"
   },
@@ -2730,7 +2653,6 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7O0Ne8AZhFKlT7lOwOHssl",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_648cSCWyj5PEjFNk5jvGfR",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5cbuGF30qfZaBqkhOlCess",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20storm(Acapella).mp3"
   },
@@ -2798,85 +2720,8 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_5q9sID57eief0BJ4wMFA3N",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_7RHhC8t8w5Ie1TT6sBKZ8W",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_5UC4qgqK0S3dOcOEpn7urq",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/After%20the%20last%20dance(Acapella).mp3"
-  },
-  {
-    "id": "track_5c7463ab",
-    "title": "Tu es ma chanson",
-    "description": "HQ Master Audio • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 145,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_181137.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Tu es ma chanson.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 307,
-    "plays": 2434,
-    "creemUrl": "https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_4kTC5jqWuHK1e7HzEkyHTD",
-        "price": 2,
-        "status": "released",
-        "trackId": "track_5c7463ab",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "track_5c7463ab"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20ma%20chanson.mp3"
-  },
-  {
-    "id": "track_e8cec7af",
-    "title": "Tu as rougie pour moi",
-    "description": "HQ Master Audio • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 146,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20as%20rougie%20pour%20moi.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Tu as rougie pour moi.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 130,
-    "plays": 2400,
-    "stems": [],
-    "stemTrackIds": [
-      "track_e8cec7af"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20as%20rougie%20pour%20moi.mp3"
   },
   {
     "id": "track_238c52ef",
@@ -2945,8 +2790,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_238c52ef"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20looks%20good%20on%20us(%20acapila).mp3"
   },
   {
     "id": "track_2ac34f71",
@@ -3015,8 +2859,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_2ac34f71"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Best%20part%20of%20my%20day(%20acapila).mp3"
   },
   {
     "id": "track_a7836fe7",
@@ -3085,8 +2928,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_a7836fe7"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart%20(acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Dancing%20into%20your%20heart%20(acapila).mp3"
   },
   {
     "id": "track_2c3e0804",
@@ -3155,8 +2997,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_f7daa68c"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Drive%20me%20home%20tonight(%20acapila).mp3"
   },
   {
     "id": "track_4e181532",
@@ -3225,8 +3066,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_4e181532"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Every%20little%20thing%20(%20acapila).mp3"
   },
   {
     "id": "track_c55c9b3b",
@@ -3295,8 +3135,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_7406ddfe"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Love%20found%20us%20dancing(%20acapila).mp3"
   },
   {
     "id": "track_698ffeeb",
@@ -3365,8 +3204,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_698ffeeb"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Make%20our%20own%20sunshine%20(%20acapila).mp3"
   },
   {
     "id": "track_af7ed093",
@@ -3435,8 +3273,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_af7ed093"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Monday%20feels%20like%20friday(%20acapila).mp3"
   },
   {
     "id": "track_e47a311c",
@@ -3505,8 +3342,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_e47a311c"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/One%20more%20song%20(%20acapila).mp3"
   },
   {
     "id": "track_5a3a1b1c",
@@ -3575,8 +3411,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_5a3a1b1c"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Tonight%20feels%20like%20forever(%20acapila).mp3"
   },
   {
     "id": "track_7dd0753a",
@@ -3645,8 +3480,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_7dd0753a"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Under%20the%20city%20lights%20(%20acapila).mp3"
   },
   {
     "id": "track_f8722a9a",
@@ -3715,8 +3549,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_f8722a9a"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night(%20acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/We%20own%20this%20night(%20acapila).mp3"
   },
   {
     "id": "track_38aab3f8",
@@ -3785,8 +3618,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_38aab3f8"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Where%20love%20leads%20(acapila).mp3"
   },
   {
     "id": "track_18d0bafc",
@@ -3855,8 +3687,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_18d0bafc"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(%20instrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(acapila).mp3",
-    "releasedPreviewUrl": ""
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/You%20turned%20my%20world%20around%20(acapila).mp3"
   },
   {
     "id": "track_04644b50",
@@ -3925,536 +3756,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "track_d7bd1ce2"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20road%20took(intrumental).mp3",
-    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20rood%20took(Acapela).mp3",
-    "releasedPreviewUrl": ""
-  },
-  {
-    "id": "1e949267-e951-4eb3-af4e-47a6e4116c26",
-    "title": "Your name in the wall",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 133,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_182322.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Your%20name%20in%20the%20wall.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Your name in the wall.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 72,
-    "plays": 828,
-    "creemUrl": "https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_3TkzjxwTdTWT0KuIbSc7jC",
-        "price": 2,
-        "status": "released",
-        "trackId": "1e949267-e951-4eb3-af4e-47a6e4116c26",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Your%20name%20in%20the%20wall.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "1e949267-e951-4eb3-af4e-47a6e4116c26"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Your%20name%20in%20the%20wall.mp3"
-  },
-  {
-    "id": "0ecfca2e-418d-4f6e-bf74-b05ae66aa133",
-    "title": "We have the sun",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 134,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_184153.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20have%20the%20sun.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "We have the sun.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 313,
-    "plays": 1485,
-    "creemUrl": "https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_fWZPCrMpgrfYJTuHxDtZ4",
-        "price": 2,
-        "status": "released",
-        "trackId": "0ecfca2e-418d-4f6e-bf74-b05ae66aa133",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20have%20the%20sun.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "0ecfca2e-418d-4f6e-bf74-b05ae66aa133"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/We%20have%20the%20sun.mp3"
-  },
-  {
-    "id": "e4024213-f0e3-4684-b3b2-49a83288ce74",
-    "title": "Valerie my love",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 135,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_185247.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Valerie%20my%20love.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Valerie my love.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 189,
-    "plays": 540,
-    "creemUrl": "https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_5wtNitK7YWZZ44aNBD7O4M",
-        "price": 2,
-        "status": "released",
-        "trackId": "e4024213-f0e3-4684-b3b2-49a83288ce74",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Valerie%20my%20love.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "e4024213-f0e3-4684-b3b2-49a83288ce74"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Valerie%20my%20love.mp3"
-  },
-  {
-    "id": "465a3a92-da44-4fc0-986e-380dd8464e88",
-    "title": "Un amour de nuit",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 136,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261202_190301.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Un%20amour%20de%20nuit.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Un amour de nuit.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 183,
-    "plays": 3245,
-    "creemUrl": "https://www.creem.io/payment/prod_6bz4JuPYuYZ9vlnSrQ2hus",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6bz4JuPYuYZ9vlnSrQ2hus",
-        "price": 2,
-        "status": "released",
-        "trackId": "465a3a92-da44-4fc0-986e-380dd8464e88",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Un%20amour%20de%20nuit.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "465a3a92-da44-4fc0-986e-380dd8464e88"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Un%20amour%20de%20nuit.mp3"
-  },
-  {
-    "id": "f27a919b-4da4-4218-9929-070f94583565",
-    "title": "Tu es à moi",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 137,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132250.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20%C3%A0%20moi.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Tu es à moi.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 268,
-    "plays": 1569,
-    "creemUrl": "https://www.creem.io/payment/prod_32BwAGUIFpZQyqpzMHgGbx",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_32BwAGUIFpZQyqpzMHgGbx",
-        "price": 2,
-        "status": "released",
-        "trackId": "f27a919b-4da4-4218-9929-070f94583565",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20%C3%A0%20moi.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f27a919b-4da4-4218-9929-070f94583565"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20%C3%A0%20moi.mp3"
-  },
-  {
-    "id": "8b7091fa-cb13-4a52-b681-f8ae1d944768",
-    "title": "Tu es partie sans bruit",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 138,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132251.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20paertie%20sans%20bruit.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Tu es paertie sans bruit.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 113,
-    "plays": 679,
-    "creemUrl": "https://www.creem.io/payment/prod_5KY0ucCPFrUvZmQ0cjb08e",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_5KY0ucCPFrUvZmQ0cjb08e",
-        "price": 2,
-        "status": "released",
-        "trackId": "8b7091fa-cb13-4a52-b681-f8ae1d944768",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20paertie%20sans%20bruit.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "8b7091fa-cb13-4a52-b681-f8ae1d944768"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Tu%20es%20paertie%20sans%20bruit.mp3"
-  },
-  {
-    "id": "2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9",
-    "title": "Ton sourire est une lumière",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 139,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673692040_image_20261204_171309.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20sourire%20est%20une%20lumi%C3%A8re.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Ton sourire est une lumière.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 264,
-    "plays": 1652,
-    "creemUrl": "https://www.creem.io/payment/prod_G8EMSw4H2ZXqXHRSzLQPK",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_G8EMSw4H2ZXqXHRSzLQPK",
-        "price": 2,
-        "status": "released",
-        "trackId": "2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20sourire%20est%20une%20lumi%C3%A8re.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "2ac0ddcf-c7fc-44eb-8da8-6ff957c413e9"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20sourire%20est%20une%20lumi%C3%A8re.mp3"
-  },
-  {
-    "id": "0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05",
-    "title": "Ton parfum sur mon echarpe",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 140,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132252_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20parfum%20sur%20mon%20echarpe.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Ton parfum sur mon echarpe.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 112,
-    "plays": 2273,
-    "creemUrl": "https://www.creem.io/payment/prod_5a4K7SJ5ECr2Eui1hwCt78",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_5a4K7SJ5ECr2Eui1hwCt78",
-        "price": 2,
-        "status": "released",
-        "trackId": "0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20parfum%20sur%20mon%20echarpe.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "0b06b17d-6ce0-4370-a5f0-b7e0daaa9e05"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Ton%20parfum%20sur%20mon%20echarpe.mp3"
-  },
-  {
-    "id": "c9216d41-26e7-4f89-ac67-8ca0fc87e623",
-    "title": "The town we left behind",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 141,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132252_2.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20town%20we%20left%20behind.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "The town we left behind.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 263,
-    "plays": 3401,
-    "creemUrl": "https://www.creem.io/payment/prod_6Vj71AoSjcGKsLqmuHKvl9",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6Vj71AoSjcGKsLqmuHKvl9",
-        "price": 2,
-        "status": "released",
-        "trackId": "c9216d41-26e7-4f89-ac67-8ca0fc87e623",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20town%20we%20left%20behind.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "c9216d41-26e7-4f89-ac67-8ca0fc87e623"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/The%20town%20we%20left%20behind.mp3"
-  },
-  {
-    "id": "6ec6a2d0-faed-416c-9f72-832b91cb8b8c",
-    "title": "T'as du faire un choix",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 142,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132257.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/T'as%20du%20faire%20un%20choix.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "T'as du faire un choix.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 209,
-    "plays": 3095,
-    "creemUrl": "https://www.creem.io/payment/prod_1xqB5mDIelhvjlNWH4RvmI",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_1xqB5mDIelhvjlNWH4RvmI",
-        "price": 2,
-        "status": "released",
-        "trackId": "6ec6a2d0-faed-416c-9f72-832b91cb8b8c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/T'as%20du%20faire%20un%20choix.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "6ec6a2d0-faed-416c-9f72-832b91cb8b8c"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/T'as%20du%20faire%20un%20choix.mp3"
-  },
-  {
-    "id": "dacebe9e-7204-4a38-871e-e12d7bc7c453",
-    "title": "Sans me dire pourquoi",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 143,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132250_2.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sans%20me%20dire%20pourquoi.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Sans me dire pourquoi.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 235,
-    "plays": 3429,
-    "creemUrl": "https://www.creem.io/payment/prod_2UpVWFt8sAXrg3yFCDbTY3",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_2UpVWFt8sAXrg3yFCDbTY3",
-        "price": 2,
-        "status": "released",
-        "trackId": "dacebe9e-7204-4a38-871e-e12d7bc7c453",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sans%20me%20dire%20pourquoi.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "dacebe9e-7204-4a38-871e-e12d7bc7c453"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Sans%20me%20dire%20pourquoi.mp3"
-  },
-  {
-    "id": "6e2f649b-7195-4f3b-afdf-48c772731e1a",
-    "title": "Rich girl (duet)",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 144,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_183400.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Rich%20girl%20(duet).mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Rich girl (duet).wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 194,
-    "plays": 2133,
-    "creemUrl": "https://www.creem.io/payment/prod_6dUbQMHt3LYZ5lB2BHSJay",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6dUbQMHt3LYZ5lB2BHSJay",
-        "price": 2,
-        "status": "released",
-        "trackId": "6e2f649b-7195-4f3b-afdf-48c772731e1a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Rich%20girl%20(duet).mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "6e2f649b-7195-4f3b-afdf-48c772731e1a"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Rich%20girl%20(duet).mp3"
+    "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/What%20the%20rood%20took(Acapela).mp3"
   },
   {
     "id": "30262458-0a81-4e83-aa01-905d9a94ec73",
@@ -4497,684 +3799,22 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     ],
     "stemTrackIds": [
       "30262458-0a81-4e83-aa01-905d9a94ec73"
-    ],
-    "releasedPreviewUrl": ""
-  },
-  {
-    "id": "a6fdfdc1-1853-4de2-ab81-5d057326de21",
-    "title": "Par hasard",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 146,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132257_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Par%20hasard.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Par hasard.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 55,
-    "plays": 1429,
-    "creemUrl": "https://www.creem.io/payment/prod_5EVGnDq9rrnwTbgn55lpF",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_5EVGnDq9rrnwTbgn55lpF",
-        "price": 2,
-        "status": "released",
-        "trackId": "a6fdfdc1-1853-4de2-ab81-5d057326de21",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Par%20hasard.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "a6fdfdc1-1853-4de2-ab81-5d057326de21"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Par%20hasard.mp3"
-  },
-  {
-    "id": "cfca0618-55e1-49df-97c0-3f7074fc1807",
-    "title": "On va ecrire notre histoire",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 147,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/covers/1796673962589_image_20261204_132250_3.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20va%20ecrire%20notre%20histoire.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "On va ecrire notre histoire.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 130,
-    "plays": 3042,
-    "creemUrl": "https://www.creem.io/payment/prod_6fCyQDqNwIHa9n1iJjpyS",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6fCyQDqNwIHa9n1iJjpyS",
-        "price": 2,
-        "status": "released",
-        "trackId": "cfca0618-55e1-49df-97c0-3f7074fc1807",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20va%20ecrire%20notre%20histoire.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "cfca0618-55e1-49df-97c0-3f7074fc1807"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20va%20ecrire%20notre%20histoire.mp3"
-  },
-  {
-    "id": "8f561856-be66-47de-8ec7-d45936a99a28",
-    "title": "On s'est aimè à paris",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 148,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_175032.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20s'est%20aim%C3%A8%20%C3%A0%20paris.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "On s'est aimè à paris.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 309,
-    "plays": 1505,
-    "creemUrl": "https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_2ImThS2V8ymikfKpEZbaPg",
-        "price": 2,
-        "status": "released",
-        "trackId": "8f561856-be66-47de-8ec7-d45936a99a28",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20s'est%20aim%C3%A8%20%C3%A0%20paris.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "8f561856-be66-47de-8ec7-d45936a99a28"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20s'est%20aim%C3%A8%20%C3%A0%20paris.mp3"
-  },
-  {
-    "id": "f9f26690-b302-43ac-a4d4-60e947e50e25",
-    "title": "On est bien",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 149,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132250_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20est%20bien.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "On est bien.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 70,
-    "plays": 2798,
-    "creemUrl": "https://www.creem.io/payment/prod_4I6XItBbdBJ9u1fn1Daxzo",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_4I6XItBbdBJ9u1fn1Daxzo",
-        "price": 2,
-        "status": "released",
-        "trackId": "f9f26690-b302-43ac-a4d4-60e947e50e25",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20est%20bien.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f9f26690-b302-43ac-a4d4-60e947e50e25"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20est%20bien.mp3"
-  },
-  {
-    "id": "d6c629cc-50eb-49cc-9866-67461ec3da31",
-    "title": "On dance c'est tout",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 130,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132251_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20dance%20c'est%20tout.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "On dance c'est tout.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 92,
-    "plays": 2114,
-    "creemUrl": "https://www.creem.io/payment/prod_1wHiZb8BEU0u4AZdNUiKLt",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_1wHiZb8BEU0u4AZdNUiKLt",
-        "price": 2,
-        "status": "released",
-        "trackId": "d6c629cc-50eb-49cc-9866-67461ec3da31",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20dance%20c'est%20tout.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "d6c629cc-50eb-49cc-9866-67461ec3da31"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/On%20dance%20c'est%20tout.mp3"
-  },
-  {
-    "id": "7654c940-09bc-494b-bb07-171a70164719",
-    "title": "Now you came back",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 131,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_174402.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Now%20you%20came%20back.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Now you came back.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 309,
-    "plays": 942,
-    "creemUrl": "https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_192ONnZmYyUtMt5DQV1iDg",
-        "price": 2,
-        "status": "released",
-        "trackId": "7654c940-09bc-494b-bb07-171a70164719",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Now%20you%20came%20back.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "7654c940-09bc-494b-bb07-171a70164719"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Now%20you%20came%20back.mp3"
-  },
-  {
-    "id": "028221cf-370d-4d06-8932-071705145ddd",
-    "title": "Nos levres à minuit",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 132,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261130_165255.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Nos%20levres%20%C3%A0%20minuit.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Nos levres à minuit.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 281,
-    "plays": 2650,
-    "creemUrl": "https://www.creem.io/payment/prod_3jykUsSXpvVZPIDl5eglLQ",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_3jykUsSXpvVZPIDl5eglLQ",
-        "price": 2,
-        "status": "released",
-        "trackId": "028221cf-370d-4d06-8932-071705145ddd",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Nos%20levres%20%C3%A0%20minuit.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "028221cf-370d-4d06-8932-071705145ddd"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Nos%20levres%20%C3%A0%20minuit.mp3"
-  },
-  {
-    "id": "1d68247f-074c-46ba-98f6-c37f05fafdfa",
-    "title": "Mon coeur battait pour toi",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 133,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132252.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Mon%20coeur%20battait%20pour%20toi.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Mon coeur battait pour toi.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 227,
-    "plays": 2270,
-    "creemUrl": "https://www.creem.io/payment/prod_7fHsxRtneAIVOIpVSEyyby",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_7fHsxRtneAIVOIpVSEyyby",
-        "price": 2,
-        "status": "released",
-        "trackId": "1d68247f-074c-46ba-98f6-c37f05fafdfa",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Mon%20coeur%20battait%20pour%20toi.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "1d68247f-074c-46ba-98f6-c37f05fafdfa"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Mon%20coeur%20battait%20pour%20toi.mp3"
-  },
-  {
-    "id": "f41a34f0-9fd0-48f7-b215-848ca5938e35",
-    "title": "Midnight in paris",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 134,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132256.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Midnight%20in%20paris.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Midnight in paris.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 147,
-    "plays": 1392,
-    "creemUrl": "https://www.creem.io/payment/prod_19lqmTetKcGbOYQJfoWKik",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_19lqmTetKcGbOYQJfoWKik",
-        "price": 2,
-        "status": "released",
-        "trackId": "f41a34f0-9fd0-48f7-b215-848ca5938e35",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Midnight%20in%20paris.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f41a34f0-9fd0-48f7-b215-848ca5938e35"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Midnight%20in%20paris.mp3"
-  },
-  {
-    "id": "6c0c5868-0d42-4994-a98d-40daa59dfd1a",
-    "title": "Les mots qu'on a pas dit",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 135,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132256_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Les%20mots%20qu'on%20a%20pas%20dit.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Les mots qu'on a pas dit.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 275,
-    "plays": 1436,
-    "creemUrl": "https://www.creem.io/payment/prod_1KmQl7qBwEC4fZrZPFA0ef",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_1KmQl7qBwEC4fZrZPFA0ef",
-        "price": 2,
-        "status": "released",
-        "trackId": "6c0c5868-0d42-4994-a98d-40daa59dfd1a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Les%20mots%20qu'on%20a%20pas%20dit.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "6c0c5868-0d42-4994-a98d-40daa59dfd1a"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Les%20mots%20qu'on%20a%20pas%20dit.mp3"
-  },
-  {
-    "id": "94ed6c71-15eb-45f7-a538-68a2523832b4",
-    "title": "L'amour n'est qu'illusion",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 136,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132251_3.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/L'amour%20n'est%20qu'illusion.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "L'amour n'est qu'illusion.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 329,
-    "plays": 536,
-    "creemUrl": "https://www.creem.io/payment/prod_2o4stZRNHpGQtwzlwEqPBd",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_2o4stZRNHpGQtwzlwEqPBd",
-        "price": 2,
-        "status": "released",
-        "trackId": "94ed6c71-15eb-45f7-a538-68a2523832b4",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/L'amour%20n'est%20qu'illusion.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "94ed6c71-15eb-45f7-a538-68a2523832b4"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/L'amour%20n'est%20qu'illusion.mp3"
-  },
-  {
-    "id": "c51a56fc-4665-4dab-975d-fae0f972221b",
-    "title": "Jai ecrit ton nom partout",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 137,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180225.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Jai%20ecrit%20ton%20nom%20partout.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Jai ecrit ton nom partout.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 99,
-    "plays": 1895,
-    "creemUrl": "https://www.creem.io/payment/prod_3L4IuzE1e9U3Tl62MKYCWs",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_3L4IuzE1e9U3Tl62MKYCWs",
-        "price": 2,
-        "status": "released",
-        "trackId": "c51a56fc-4665-4dab-975d-fae0f972221b",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Jai%20ecrit%20ton%20nom%20partout.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "c51a56fc-4665-4dab-975d-fae0f972221b"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Jai%20ecrit%20ton%20nom%20partout.mp3"
-  },
-  {
-    "id": "3b81dd88-a76b-4464-baca-1d548a6dca7a",
-    "title": "I saw you dancing",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 138,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132315.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/I%20saw%20you%20dancing.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "I saw you dancing.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 71,
-    "plays": 577,
-    "creemUrl": "https://www.creem.io/payment/prod_20H4fnK8d6aAzBwJTw3ggE",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_20H4fnK8d6aAzBwJTw3ggE",
-        "price": 2,
-        "status": "released",
-        "trackId": "3b81dd88-a76b-4464-baca-1d548a6dca7a",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/I%20saw%20you%20dancing.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "3b81dd88-a76b-4464-baca-1d548a6dca7a"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/I%20saw%20you%20dancing.mp3"
-  },
-  {
-    "id": "87ba5ec0-b0be-407a-88a4-77a9b0822539",
-    "title": "Hearthbeat à paris",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 139,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_170828.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Hearthbeat%20%C3%A0%20paris.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Hearthbeat à paris.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 181,
-    "plays": 2090,
-    "creemUrl": "https://www.creem.io/payment/prod_7axDEdObXRqb3yvIAhVUXE",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_7axDEdObXRqb3yvIAhVUXE",
-        "price": 2,
-        "status": "released",
-        "trackId": "87ba5ec0-b0be-407a-88a4-77a9b0822539",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Hearthbeat%20%C3%A0%20paris.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "87ba5ec0-b0be-407a-88a4-77a9b0822539"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Hearthbeat%20%C3%A0%20paris.mp3"
-  },
-  {
-    "id": "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143",
-    "title": "Etoile de paris",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 140,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_160239.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Etoile de paris.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 183,
-    "plays": 3397,
-    "creemUrl": "https://www.creem.io/payment/prod_4YD2yxVyOFMhDevm3aCnOF",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_4YD2yxVyOFMhDevm3aCnOF",
-        "price": 2,
-        "status": "released",
-        "trackId": "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f9a78a7b-ee96-48e1-8a4b-8bc5925ad143"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Etoile%20de%20paris.mp3"
+    ]
   },
   {
     "id": "0f154a2b-a97a-463c-8b31-7077388f7c1f",
     "title": "Dardih chawi",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
+    "description": "HQ Studio Instrumental Master • WAV",
+    "status": "unreleased",
     "category": "instrumentale",
     "type": "instrumental",
-    "price": 2,
+    "price": 30,
     "mp3Price": 2,
     "wavPrice": 15,
     "currency": "$",
     "bpm": 141,
     "key": "D Minor",
     "tags": [
-      "Released",
       "Instrumentale",
       "Studio Master",
       "Instrumental"
@@ -5188,18 +3828,9 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "likes": 239,
     "plays": 1906,
     "creemUrl": "https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5",
-    "creemLabel": "MP3 License",
+    "creemLabel": "Instrumental WAV",
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5",
     "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_1w6WLmM5GpzMmkKLBVtUl5",
-        "price": 2,
-        "status": "released",
-        "trackId": "0f154a2b-a97a-463c-8b31-7077388f7c1f",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
-      },
       {
         "type": "instrumental",
         "label": "Instrumental",
@@ -5214,359 +3845,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
       "0f154a2b-a97a-463c-8b31-7077388f7c1f"
     ],
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3",
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dardih%20chawi%20Instrumental.mp3"
-  },
-  {
-    "id": "5a3299e3-e29a-45a7-b4d4-5930bf6b161f",
-    "title": "Dance dance encore",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 142,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132314_3.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20dance%20encore.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Dance dance encore.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 288,
-    "plays": 2051,
-    "creemUrl": "https://www.creem.io/payment/prod_5hj5R6zpE19Y7pLxcltebp",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_5hj5R6zpE19Y7pLxcltebp",
-        "price": 2,
-        "status": "released",
-        "trackId": "5a3299e3-e29a-45a7-b4d4-5930bf6b161f",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20dance%20encore.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "5a3299e3-e29a-45a7-b4d4-5930bf6b161f"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20dance%20encore.mp3"
-  },
-  {
-    "id": "d8765a82-7c5f-42f2-b93a-1bf3641faeb8",
-    "title": "Dance avec moi ce soir",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 143,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_144109.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20avec%20moi%20ce%20soir.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Dance avec moi ce soir.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 149,
-    "plays": 3492,
-    "creemUrl": "https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6BjcWdew3KBwICJGtzWvX2",
-        "price": 2,
-        "status": "released",
-        "trackId": "d8765a82-7c5f-42f2-b93a-1bf3641faeb8",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20avec%20moi%20ce%20soir.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "d8765a82-7c5f-42f2-b93a-1bf3641faeb8"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Dance%20avec%20moi%20ce%20soir.mp3"
-  },
-  {
-    "id": "f047d802-ee11-4cb1-b97e-357d2fb77796",
-    "title": "Cette nuit est à nous",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 144,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132315_2.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Cette%20nuit%20est%20%C3%A0%20nous.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Cette nuit est à nous.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 175,
-    "plays": 2401,
-    "creemUrl": "https://www.creem.io/payment/prod_62l9MCkv9JwvdySKkWh4TF",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_62l9MCkv9JwvdySKkWh4TF",
-        "price": 2,
-        "status": "released",
-        "trackId": "f047d802-ee11-4cb1-b97e-357d2fb77796",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Cette%20nuit%20est%20%C3%A0%20nous.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f047d802-ee11-4cb1-b97e-357d2fb77796"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Cette%20nuit%20est%20%C3%A0%20nous.mp3"
-  },
-  {
-    "id": "c94183e8-5cec-4da9-95dd-31bae7676aef",
-    "title": "C'est une evidence",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 145,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132314_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20une%20evidence.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "C'est une evidence.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 314,
-    "plays": 3415,
-    "creemUrl": "https://www.creem.io/payment/prod_6IPfvX1TzkpAfda1TmEOAg",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6IPfvX1TzkpAfda1TmEOAg",
-        "price": 2,
-        "status": "released",
-        "trackId": "c94183e8-5cec-4da9-95dd-31bae7676aef",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20une%20evidence.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "c94183e8-5cec-4da9-95dd-31bae7676aef"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20une%20evidence.mp3"
-  },
-  {
-    "id": "60494531-d6d1-4796-95d1-ddec2cf89c9e",
-    "title": "C'est plus fort que l'amour",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 146,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261126_180804.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20plus%20fort%20que%20l'amour.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "C'est plus fort que l'amour.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 86,
-    "plays": 654,
-    "creemUrl": "https://www.creem.io/payment/prod_1lVIO3G270kuHMy1XWgEH3",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_1lVIO3G270kuHMy1XWgEH3",
-        "price": 2,
-        "status": "released",
-        "trackId": "60494531-d6d1-4796-95d1-ddec2cf89c9e",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20plus%20fort%20que%20l'amour.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "60494531-d6d1-4796-95d1-ddec2cf89c9e"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/C'est%20plus%20fort%20que%20l'amour.mp3"
-  },
-  {
-    "id": "886ef61c-0a45-4931-93c7-9e6f301636c4",
-    "title": "Blackboard heart",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "anglais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 147,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Anglais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132315_1.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Blackboeard%20heart.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Blackboeard heart.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 284,
-    "plays": 694,
-    "creemUrl": "https://www.creem.io/payment/prod_4g5hLT2q1T9QhD0AyB2YkA",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_4g5hLT2q1T9QhD0AyB2YkA",
-        "price": 2,
-        "status": "released",
-        "trackId": "886ef61c-0a45-4931-93c7-9e6f301636c4",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Blackboeard%20heart.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "886ef61c-0a45-4931-93c7-9e6f301636c4"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Blackboeard%20heart.mp3"
-  },
-  {
-    "id": "f9e98d32-f785-4bbb-94d7-011e73ccd67c",
-    "title": "Aux caraibes avec toi",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 148,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/image_20261204_132314.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Aux%20caraibes%20avec%20toi.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Aux caraibes avec toi.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 314,
-    "plays": 2855,
-    "creemUrl": "https://www.creem.io/payment/prod_2NraVUv9wPnFi1s8hyegfH",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_2NraVUv9wPnFi1s8hyegfH",
-        "price": 2,
-        "status": "released",
-        "trackId": "f9e98d32-f785-4bbb-94d7-011e73ccd67c",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Aux%20caraibes%20avec%20toi.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "f9e98d32-f785-4bbb-94d7-011e73ccd67c"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Aux%20caraibes%20avec%20toi.mp3"
-  },
-  {
-    "id": "4e9f91ab-cf0f-4a51-a1ce-f0a855591a10",
-    "title": "Alors comme t'es partie",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 149,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "/covers/image_20261204_132314_2.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Alors%20comme%20t'es%20partie.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Alors comme t'es partie.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 333,
-    "plays": 2442,
-    "creemUrl": "https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_6gqIUjcjvl3om89mBvO2Bk",
-        "price": 2,
-        "status": "released",
-        "trackId": "4e9f91ab-cf0f-4a51-a1ce-f0a855591a10",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Alors%20comme%20t'es%20partie.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "4e9f91ab-cf0f-4a51-a1ce-f0a855591a10"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/mp3/Alors%20comme%20t'es%20partie.mp3"
+    "onlyInstrumental": true
   },
   {
     "id": "track_back_to_the_fire",
@@ -5632,52 +3911,7 @@ export const GLOBAL_TRACKS_CATALOG: Track[] = [
     "creemInstrumentalUrl": "https://www.creem.io/payment/prod_7POl4XOaEOq36jSUkEmx2F",
     "creemAcapellaUrl": "https://www.creem.io/payment/prod_2xzDHfEkjxwa9jCf9MIBQu",
     "creemStemsMidiUrl": "https://www.creem.io/payment/prod_45gfsQg1JuHjq6mTUpxpFq",
-    "releasedPreviewUrl": "",
     "instrumentalPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(instrumental).mp3",
     "acapellaPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Back%20to%20the%20fire%20(Acapella).mp3"
-  },
-  {
-    "id": "track_mon_amour_a_paris",
-    "title": "Mon amour à Paris",
-    "description": "HQ Studio Master • 320kbps",
-    "status": "released",
-    "category": "francais",
-    "type": "vocal",
-    "price": 2,
-    "mp3Price": 2,
-    "wavPrice": 15,
-    "currency": "$",
-    "bpm": 135,
-    "key": "D Minor",
-    "tags": [
-      "Released",
-      "Francais",
-      "Studio Master"
-    ],
-    "coverImage": "https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/covers/image_20261127_195006.jpg",
-    "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Mon%20amour%20%C3%A0%20Paris.mp3",
-    "audioPreset": "drill_dark",
-    "downloadFileName": "Mon amour à Paris.wav",
-    "fileSize": "35 MB",
-    "featured": false,
-    "likes": 264,
-    "plays": 2310,
-    "creemUrl": "https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4",
-    "creemLabel": "MP3 License",
-    "stems": [
-      {
-        "type": "chanson",
-        "label": "Song",
-        "url": "https://www.creem.io/payment/prod_2aIo4NpdGx6Wd8J2mPcrJ4",
-        "price": 2,
-        "status": "released",
-        "trackId": "track_mon_amour_a_paris",
-        "audioPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Mon%20amour%20%C3%A0%20Paris.mp3"
-      }
-    ],
-    "stemTrackIds": [
-      "track_mon_amour_a_paris"
-    ],
-    "releasedPreviewUrl": "https://pub-32ecd1e71ab848fdacff0b89e5c8bb4e.r2.dev/Mon%20amour%20%C3%A0%20Paris.mp3"
   }
 ];

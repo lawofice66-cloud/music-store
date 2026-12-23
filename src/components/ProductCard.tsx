@@ -13,7 +13,6 @@ export type ProductCardKind =
   | 'complete_song'
   | 'instrumental'
   | 'acapella'
-  | 'released'
   | 'stems_midi';
 
 interface ProductCardProps {
@@ -60,9 +59,7 @@ const ProductCardInner: React.FC<ProductCardProps> = ({
   const directAudioSrc = previewUrl ? previewUrl.trim().replace(/ /g, '%20') : '';
 
   const formatLine =
-    kind === 'released'
-      ? 'MP3 · Instant Delivery + License PDF'
-      : kind === 'stems_midi'
+    kind === 'stems_midi'
       ? '10 Stems + MIDI + Instr · WAV + MIDI · License PDF'
       : 'WAV · Instant Delivery + License PDF';
 

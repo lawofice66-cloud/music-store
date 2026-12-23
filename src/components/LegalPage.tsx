@@ -132,7 +132,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ page, onNavigate }) => {
           ) : (
             <div className="space-y-6 text-sm text-neutral-300 leading-relaxed">
               <div className="rounded-2xl border border-amber-500/25 bg-amber-500/5 p-5 text-neutral-200 leading-relaxed">
-                All beats are licensed, not sold. Buyer gets license as described on product. Prohibited: No NSFW uses. No sexually explicit content, no nudity, no adult material. No resale, no commercial sync (film/TV/ads) unless stated. No re-distribution of Released tracks. No claiming beats as yours. Violation voids license, no refund. Support:{' '}
+                All beats are licensed, not sold. Buyer gets license as described on product. Prohibited: No NSFW uses. No sexually explicit content, no nudity, no adult material. No resale, no commercial sync (film/TV/ads) unless stated. No redistribution of audio files or Content ID registration. No claiming beats as yours. Violation voids license, no refund. Support:{' '}
                 <a href="mailto:contact@fallen75.com" className="text-amber-400 font-semibold hover:underline">
                   contact@fallen75.com
                 </a>
@@ -156,7 +156,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ page, onNavigate }) => {
                 <ul className="list-disc pl-5 space-y-1.5 text-neutral-400">
                   <li>No NSFW uses. No sexually explicit content, no nudity, no adult material.</li>
                   <li>No resale, no commercial sync (film/TV/ads) unless stated.</li>
-                  <li>No re-distribution of Released tracks.</li>
+                  <li>No redistribution of audio files or Content ID registration.</li>
                   <li>No claiming beats as yours.</li>
                 </ul>
               </section>

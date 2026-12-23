@@ -202,6 +202,116 @@ const PackCard: React.FC<{
   );
 };
 
+const CREATOR_PASS_COVER_URL =
+  'https://pub-3fa143e429d44664aaa8a5186a2d0cdd.r2.dev/creator%20pass.jpg';
+const CREATOR_PASS_CREEM_URL =
+  'https://www.creem.io/product/prod_5ArTiiXEcwZDQraxTXSO3H';
+
+const CreatorPassCard: React.FC = () => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <article
+      id="creator-pass-card"
+      aria-labelledby="creator-pass-title"
+      className="mb-8 overflow-hidden rounded-2xl border border-amber-500/45 bg-gradient-to-br from-[#141724] via-[#0e1019] to-[#0a0b11] p-5 sm:p-7 transition-colors duration-200 hover:border-amber-400/75"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-[270px_1fr] lg:grid-cols-[310px_1fr] gap-6 lg:gap-8 items-center">
+        {/* Full Uncropped 1:1 Black & Gold CREATOR PASS Artwork */}
+        <div className="relative aspect-square w-full max-w-[310px] mx-auto md:mx-0 overflow-hidden rounded-xl bg-[#090a0f] border border-amber-500/30">
+          {!imgFailed ? (
+            <img
+              src={CREATOR_PASS_COVER_URL}
+              alt="FALLEN75 CREATOR PASS — Monthly Instrumental WAV Subscription"
+              width={620}
+              height={620}
+              referrerPolicy="no-referrer"
+              loading="eager"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="h-full w-full object-contain block"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#15130d] via-[#0d0e14] to-black p-6 text-center">
+              <Disc3 className="h-10 w-10 text-amber-400 mb-3" />
+              <span className="text-xs font-bold tracking-[0.22em] text-amber-400 uppercase">
+                FALLEN75
+              </span>
+              <span className="mt-1 text-lg font-black tracking-wide text-white uppercase">
+                CREATOR PASS
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Subscription Details & Exact Copy */}
+        <div className="flex flex-col justify-between space-y-5">
+          <div className="space-y-3">
+            <div>
+              <p className="text-xs font-bold tracking-[0.24em] text-amber-400 uppercase">
+                FALLEN75
+              </p>
+              <h3
+                id="creator-pass-title"
+                className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white uppercase [text-wrap:balance]"
+              >
+                CREATOR PASS
+              </h3>
+              <p className="mt-2 text-sm sm:text-base font-semibold text-neutral-200 leading-snug">
+                Get 1 new instrumental WAV track every month
+              </p>
+            </div>
+
+            <div className="pt-1 pb-2 border-b border-amber-500/20">
+              <p className="font-mono text-2xl sm:text-3xl font-black tracking-tight text-amber-400 tabular-nums">
+                $9.99 / MONTH
+              </p>
+            </div>
+
+            <ul className="space-y-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                <span>For TikTok, YouTube, Instagram</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                <span>No copyright blocks - unreleased instrumental only</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-amber-400 shrink-0" aria-hidden="true" />
+                <span>Cancel anytime</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+            <a
+              id="creator-pass-subscribe-btn"
+              href={CREATOR_PASS_CREEM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] sm:min-w-[220px] items-center justify-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 px-7 py-3 text-sm font-black tracking-wide text-black transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            >
+              <span>Subscribe</span>
+              <ExternalLink className="h-4 w-4 shrink-0 opacity-80" />
+            </a>
+
+            <a
+              href="/?view=licenses"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-xs font-medium text-neutral-400 hover:text-amber-300 transition-colors underline underline-offset-4 whitespace-nowrap"
+            >
+              <FileText className="h-3.5 w-3.5 shrink-0" />
+              <span>License PDF</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const CreatorPacksSection: React.FC = () => {
   const [activePreview, setActivePreview] = useState<ActivePreviewState | null>(
     null
@@ -280,7 +390,7 @@ export const CreatorPacksSection: React.FC = () => {
               PACKS FOR CONTENT CREATORS
             </h2>
             <span className="text-xs font-mono text-neutral-400 tabular-nums">
-              {CREATOR_PACKS.length} packs · 49 tracks
+              Creator Pass + {CREATOR_PACKS.length} packs · 49 tracks
             </span>
           </div>
           <p className="mt-1.5 text-xs sm:text-sm text-neutral-400">
@@ -289,6 +399,9 @@ export const CreatorPacksSection: React.FC = () => {
           </p>
         </div>
       </div>
+
+      {/* Single Large Featured Subscription Card at Top of PACKS */}
+      <CreatorPassCard />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {CREATOR_PACKS.map((pack) => (

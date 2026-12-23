@@ -68,7 +68,6 @@ type ProductSectionId =
   | 'complete_songs'
   | 'instrumentals'
   | 'acapellas'
-  | 'released_2'
   | 'stems_midi';
 
 const JUST_DROPPED_ORDER = [
@@ -121,7 +120,7 @@ function StoreApp() {
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isLicenseModalOpen, setIsLicenseModalOpen] = useState(false);
-  const [licenseModalTab, setLicenseModalTab] = useState<'released' | 'unreleased'>('released');
+  const [licenseModalTab, setLicenseModalTab] = useState<'released' | 'unreleased'>('unreleased');
   const [trackingOrderId, setTrackingOrderId] = useState<string | undefined>(undefined);
 
   const navigateTo = (view: 'store' | 'admin' | 'privacy' | 'terms') => {
@@ -158,7 +157,6 @@ function StoreApp() {
     complete_songs: INITIAL_SECTION_COUNT,
     instrumentals: INITIAL_SECTION_COUNT,
     acapellas: INITIAL_SECTION_COUNT,
-    released_2: INITIAL_SECTION_COUNT,
     stems_midi: INITIAL_SECTION_COUNT,
   });
 
@@ -258,13 +256,9 @@ function StoreApp() {
     return Array.from(tagSet);
   }, [tracks]);
 
-  // Specific counts for Inédites (Unreleased) vs Released and categories
+  // Specific counts for Inédites (Unreleased) and categories
   const unreleasedTracks = useMemo(
     () => tracks.filter((t) => (t.status || '').toLowerCase() === 'unreleased' && !t.onlyInstrumental),
-    [tracks]
-  );
-  const releasedTracks = useMemo(
-    () => tracks.filter((t) => (t.status || '').toLowerCase() !== 'unreleased' && !t.onlyInstrumental),
     [tracks]
   );
   const instrumentalsTracks = useMemo(
@@ -293,9 +287,12 @@ function StoreApp() {
   const frenchTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'francais' || t.tags?.some(tag => tag.toLowerCase().includes('francais') || tag.toLowerCase().includes('french'))), [tracks]);
   const englishTracks = useMemo(() => tracks.filter((t) => (t.category || '').toLowerCase() === 'anglais' || t.tags?.some(tag => tag.toLowerCase().includes('anglais') || tag.toLowerCase().includes('english'))), [tracks]);
 
-  // Filtered & Sorted tracks
+  // Filtered & Sorted tracks (never displays Released songs)
   const filteredTracks = useMemo(() => {
     const list = tracks.filter((t) => {
+      if ((t.status || '').toLowerCase() !== 'unreleased' && !t.onlyInstrumental) {
+        return false;
+      }
       let matchesTag = false;
       if (selectedTag === 'all') {
         matchesTag = true;
@@ -303,8 +300,6 @@ function StoreApp() {
         matchesTag = likedTrackIds.has(t.id);
       } else if (selectedTag === 'unreleased') {
         matchesTag = (t.status || '').toLowerCase() === 'unreleased' && !t.onlyInstrumental;
-      } else if (selectedTag === 'released') {
-        matchesTag = (t.status || '').toLowerCase() !== 'unreleased' && !t.onlyInstrumental;
       } else if (selectedTag === 'instrumentals') {
         matchesTag =
           Boolean(t.onlyInstrumental) ||
@@ -396,7 +391,6 @@ function StoreApp() {
     const completeSongs: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
     const instrumentals: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
     const acapellas: Array<{ track: Track; buyUrl: string; previewUrl?: string }> = [];
-    const released2: Array<{ track: Track; buyUrl?: string; previewUrl?: string }> = [];
     const stemsMidi: Array<{ track: Track; buyUrl: string; previewUrl?: string }> = [];
 
     for (const track of filteredTracks) {
@@ -414,26 +408,13 @@ function StoreApp() {
       const rawSongPreview = (track.audioPreviewUrl || '').trim();
       const songPreview =
         rawSongPreview && !/\.wav(\?.*)?$/i.test(rawSongPreview) ? rawSongPreview : undefined;
-      const rawReleasedPreview = (track.releasedPreviewUrl || '').trim();
-      const releasedPreview =
-        (rawReleasedPreview && !/\.wav(\?.*)?$/i.test(rawReleasedPreview)
-          ? rawReleasedPreview
-          : undefined) || songPreview;
 
-      if (!track.onlyInstrumental) {
-        if (isUnreleased) {
-          completeSongs.push({
-            track,
-            buyUrl: chansonBtn?.url || track.creemUrl || undefined,
-            previewUrl: songPreview, // strictly defined ONLY when exact vocal R2 MP3 exists
-          });
-        } else {
-          released2.push({
-            track,
-            buyUrl: chansonBtn?.url || track.creemUrl || undefined,
-            previewUrl: releasedPreview, // strictly defined ONLY when exact released R2 MP3 exists
-          });
-        }
+      if (!track.onlyInstrumental && isUnreleased) {
+        completeSongs.push({
+          track,
+          buyUrl: chansonBtn?.url || track.creemUrl || undefined,
+          previewUrl: songPreview, // strictly defined ONLY when exact vocal R2 MP3 exists
+        });
       }
 
       if (instrBtn?.url || track.onlyInstrumental) {
@@ -468,7 +449,6 @@ function StoreApp() {
       complete_songs: completeSongs,
       instrumentals,
       acapellas,
-      released_2: released2,
       stems_midi: stemsMidi,
     };
   }, [filteredTracks, tracks]);
@@ -567,7 +547,7 @@ function StoreApp() {
         onNavigate={navigateTo}
         onOpenGuide={() => setIsGuideModalOpen(true)}
         onOpenContact={() => setIsContactModalOpen(true)}
-        onOpenLicenses={() => handleOpenLicenses('released')}
+        onOpenLicenses={() => handleOpenLicenses('unreleased')}
         orders={orders}
       />
 
@@ -602,7 +582,6 @@ function StoreApp() {
             availableTags={availableTags}
             totalTracks={tracks.length}
             unreleasedCount={unreleasedTracks.length}
-            releasedCount={releasedTracks.length}
             instrumentalsCount={instrumentalsTracks.length}
             acapellaCount={acapellaTracks.length}
             frenchCount={frenchTracks.length}
@@ -618,11 +597,10 @@ function StoreApp() {
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
               {[
-                { label: 'Packs (Creators)', id: 'section-creator-packs', count: CREATOR_PACKS.length },
+                { label: 'Creator Pass & Packs', id: 'section-creator-packs', count: CREATOR_PACKS.length + 1 },
                 { label: 'Songs', id: 'section-complete-songs', count: productSectionsData.complete_songs.length },
                 { label: 'Instrumentals', id: 'section-instrumentals', count: productSectionsData.instrumentals.length },
                 { label: 'Acapellas', id: 'section-acapellas', count: productSectionsData.acapellas.length },
-                { label: 'Released', id: 'section-released-2', count: productSectionsData.released_2.length },
                 { label: 'STEMS', id: 'section-stems-midi', count: productSectionsData.stems_midi.length },
               ].map((item) => (
                 <button
@@ -962,77 +940,7 @@ function StoreApp() {
                   })()}
                 </div>
 
-                {/* SECTION 4: RELEASED $2 */}
-                <div id="section-released-2" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-neutral-800/70">
-                    <div>
-                      <div className="flex items-baseline gap-3 flex-wrap">
-                        <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white uppercase">
-                          RELEASED $2
-                        </h3>
-                        <span className="text-xs font-mono text-neutral-400 tabular-nums">
-                          {productSectionsData.released_2.length} songs
-                        </span>
-                      </div>
-                      <p className="text-xs text-neutral-400 mt-1">
-                        MP3 · $2 · Instant Delivery + License PDF
-                      </p>
-                    </div>
-                    {productSectionsData.released_2.length > INITIAL_SECTION_COUNT && (
-                      <span className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                        Showing {Math.min(visibleCounts.released_2, productSectionsData.released_2.length)} of {productSectionsData.released_2.length}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {productSectionsData.released_2
-                      .slice(0, visibleCounts.released_2)
-                      .map(({ track, buyUrl, previewUrl }, idx) => (
-                        <ProductCard
-                          key={`rel-${track.id}`}
-                          track={track}
-                          kind="released"
-                          buyUrl={buyUrl}
-                          buyLabel="BUY Released $2 - MP3"
-                          previewUrl={previewUrl}
-                          priority={false}
-                          isLiked={likedTrackIds.has(track.id)}
-                          onToggleLike={handleToggleLike}
-                        />
-                      ))}
-                  </div>
-
-                  {productSectionsData.released_2.length > INITIAL_SECTION_COUNT && (() => {
-                    const total = productSectionsData.released_2.length;
-                    const shown = Math.min(visibleCounts.released_2, total);
-                    const remaining = total - shown;
-                    const isAllShown = remaining <= 0;
-                    return (
-                      <div className="flex justify-center pt-1">
-                        <button
-                          type="button"
-                          onClick={() => handleShowMoreSection('released_2', total)}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-[#141724] hover:border-amber-400/60 hover:bg-[#1a1e2e] px-6 py-2.5 text-xs sm:text-sm font-bold text-white transition-all active:scale-[0.98] cursor-pointer whitespace-nowrap"
-                        >
-                          <span>{isAllShown ? 'Show Less' : 'Show More'}</span>
-                          {!isAllShown && (
-                            <span className="font-mono text-xs text-neutral-400 tabular-nums">
-                              (+{Math.min(SHOW_MORE_INCREMENT, remaining)} · {remaining} left)
-                            </span>
-                          )}
-                          {isAllShown ? (
-                            <ChevronUp className="h-4 w-4 shrink-0" />
-                          ) : (
-                            <ChevronDown className="h-4 w-4 shrink-0" />
-                          )}
-                        </button>
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                {/* SECTION 5: STEMS + MIDI */}
+                {/* SECTION 4: STEMS + MIDI */}
                 <div id="section-stems-midi" className="space-y-5 pt-8 border-t border-neutral-800/80 scroll-mt-32">
                   {/* Single lazy-loaded horizontal video banner right before STEMS + MIDI */}
                   <StemsTimelineBanner />
@@ -1137,22 +1045,6 @@ function StoreApp() {
                   />
                 ))}
               </div>
-            ) : selectedTag === 'released' && !searchQuery ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {productSectionsData.released_2.map(({ track, buyUrl, previewUrl }, idx) => (
-                  <ProductCard
-                    key={`filter-rel-${track.id}`}
-                    track={track}
-                    kind="released"
-                    buyUrl={buyUrl}
-                    buyLabel="BUY Released $2 - MP3"
-                    previewUrl={previewUrl}
-                    priority={idx < 8}
-                    isLiked={likedTrackIds.has(track.id)}
-                    onToggleLike={handleToggleLike}
-                  />
-                ))}
-              </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredTracks.map((track) => (
@@ -1211,7 +1103,7 @@ function StoreApp() {
           setIsOrdersModalOpen(true);
         }}
         onOpenContact={() => setIsContactModalOpen(true)}
-        onOpenLicenses={() => handleOpenLicenses('released')}
+        onOpenLicenses={() => handleOpenLicenses('unreleased')}
         onNavigateLegal={(page) => navigateTo(page)}
         config={paymentConfig}
       />

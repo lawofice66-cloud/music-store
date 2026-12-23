@@ -26,15 +26,12 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   const trackBpm = track.bpm || 120;
   const trackKey = track.key || 'Am';
 
-  const { releasedMp3, wavUnreleased, stemsMidiPack } = CREEM_CONFIG.products;
+  const { wavUnreleased, stemsMidiPack } = CREEM_CONFIG.products;
   const stemButtons = getTrackStemButtons(track);
-  const isUnreleased = (track.status || '').toLowerCase() === 'unreleased';
   const cardPrice =
     typeof track.price === 'number' && !Number.isNaN(track.price) && track.price > 0
       ? track.price
-      : isUnreleased
-      ? wavUnreleased.price
-      : releasedMp3.price;
+      : wavUnreleased.price;
 
   const stemsMidiUrl =
     track.creemStemsMidiUrl && track.creemStemsMidiUrl.trim().startsWith('https://')
@@ -44,11 +41,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
   const rawSongPreview = (track.audioPreviewUrl || '').trim();
   const songPreview =
     rawSongPreview && !/\.wav(\?.*)?$/i.test(rawSongPreview) ? rawSongPreview : '';
-  const rawReleasedPreview = (track.releasedPreviewUrl || '').trim();
-  const releasedPreview =
-    rawReleasedPreview && !/\.wav(\?.*)?$/i.test(rawReleasedPreview) ? rawReleasedPreview : '';
-  const rawPreview = isUnreleased ? songPreview : releasedPreview || songPreview;
-  const directAudioSrc = rawPreview ? rawPreview.replace(/ /g, '%20') : '';
+  const directAudioSrc = songPreview ? songPreview.replace(/ /g, '%20') : '';
 
   const formatDisplayPrice = (price: number) => {
     const rounded = Math.round(price * 100) / 100;
@@ -93,16 +86,9 @@ export const TrackCard: React.FC<TrackCardProps> = ({
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
-            {isUnreleased ? (
-              <span className="rounded-md bg-emerald-500 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
-                UNRELEASED
-              </span>
-            ) : (
-              <span className="rounded-md bg-rose-500 text-white px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1">
-                RELEASED
-              </span>
-            )}
+            <span className="rounded-md bg-emerald-500 text-black px-2 py-0.5 text-[11px] font-black tracking-wide shadow-md flex items-center gap-1">
+              UNRELEASED
+            </span>
             <span className="rounded-md bg-black/75 backdrop-blur-md px-2 py-0.5 text-xs font-mono font-bold text-amber-400 border border-amber-500/30">
               {trackBpm} BPM
             </span>
@@ -169,9 +155,7 @@ export const TrackCard: React.FC<TrackCardProps> = ({
             {CREEM_CONFIG.brandName}
           </p>
           <p className="mt-2 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-1.5 text-[11px] leading-snug font-medium text-neutral-200">
-            {!isUnreleased && cardPrice <= 2
-              ? 'MP3 - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta'
-              : 'WAV - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta'}
+            WAV - Instant Delivery + License PDF - Post on YouTube / TikTok / Insta
           </p>
         </div>
       </div>
@@ -180,31 +164,27 @@ export const TrackCard: React.FC<TrackCardProps> = ({
       <div className="mt-3.5 space-y-2.5 pt-3 border-t border-neutral-800/80">
         {hasAnyBuyButton ? (
           <div className="flex flex-col gap-2">
-            {/* 1. BUY FULL SONG / BUY RELEASED MP3 */}
+            {/* 1. BUY FULL SONG */}
             {chansonBtn && (
               <a
                 href={chansonBtn.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`buy-stem-chanson-${track.id}`}
-                title={`${track.title} — ${!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'BUY Released $2 - MP3' : `BUY Full Song ${formatDisplayPrice(chansonBtn.price || cardPrice)}`}`}
+                title={`${track.title} — BUY Full Song ${formatDisplayPrice(chansonBtn.price || cardPrice)}`}
                 className="group/btn flex flex-col gap-0.5 rounded-xl border border-amber-500/60 bg-[#151722] hover:bg-amber-500 hover:border-amber-400 px-3 py-2.5 shadow-md transition-all active:scale-[0.98] cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-amber-400 group-hover/btn:text-black">
                     <ShoppingCart className="h-3.5 w-3.5 shrink-0" />
-                    <span>
-                      {!isUnreleased && (chansonBtn.price || cardPrice) <= 2
-                        ? 'BUY Released - MP3'
-                        : 'BUY Full Song'}
-                    </span>
+                    <span>BUY Full Song</span>
                   </span>
                   <span className="rounded-md bg-amber-500/15 group-hover/btn:bg-black/15 px-2 py-0.5 text-xs font-mono font-black text-amber-300 group-hover/btn:text-black shrink-0">
                     {formatDisplayPrice(chansonBtn.price || cardPrice)}
                   </span>
                 </div>
                 <span className="text-[10.5px] leading-snug text-neutral-300 group-hover/btn:text-black/85">
-                  {!isUnreleased && (chansonBtn.price || cardPrice) <= 2 ? 'MP3' : 'WAV'} • Instant delivery • License PDF • YouTube / TikTok / Insta
+                  WAV • Instant delivery • License PDF • YouTube / TikTok / Insta
                 </span>
               </a>
             )}

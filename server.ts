@@ -565,7 +565,20 @@ async function startServer() {
     fileStream.pipe(res);
   });
 
-  // Serve official 7-page English licenses PDF for direct Creem Delivery download
+  // Serve official 8-page English licenses PDF for direct Creem Delivery download
+  app.get('/FALLEN75_LICENSES_2026.pdf', (_req, res) => {
+    const publicPdf = path.join(process.cwd(), 'public', 'FALLEN75_LICENSES_2026.pdf');
+    const distPdf = path.join(process.cwd(), 'dist', 'FALLEN75_LICENSES_2026.pdf');
+    const pdfPath = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(pdfPath)) {
+      return res.status(404).send('PDF introuvable');
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="FALLEN75_LICENSES_2026.pdf"');
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.sendFile(pdfPath);
+  });
+
   app.get('/FALLEN75_Official_Licenses_2026.pdf', (_req, res) => {
     const publicPdf = path.join(process.cwd(), 'public', 'FALLEN75_Official_Licenses_2026.pdf');
     const distPdf = path.join(process.cwd(), 'dist', 'FALLEN75_Official_Licenses_2026.pdf');

@@ -14,11 +14,11 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
   onClose,
   onOpenPdf,
 }) => {
-  const [activeTab, setActiveTab] = useState<'comparison' | 'released' | 'unreleased'>('comparison');
+  const [activeTab, setActiveTab] = useState<'comparison' | 'creatorPass' | 'unreleased'>('comparison');
 
   if (!isOpen) return null;
 
-  const { releasedMp3, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
+  const { creatorPass, unreleasedWav, unreleasedPack10, permanentLicense } = CREEM_CONFIG.products;
 
   return (
     <div
@@ -76,17 +76,17 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>All 4 Licenses Comparison</span>
+            <span>Licenses Comparison</span>
           </button>
           <button
-            onClick={() => setActiveTab('released')}
+            onClick={() => setActiveTab('creatorPass')}
             className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-t-xl transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'released'
-                ? 'bg-[#121522] text-rose-400 border-t-2 border-rose-400 shadow-sm'
+              activeTab === 'creatorPass'
+                ? 'bg-[#121522] text-amber-300 border-t-2 border-amber-400 shadow-sm'
                 : 'text-neutral-400 hover:text-white hover:bg-neutral-900/50'
             }`}
           >
-            <span>RELEASED MP3 ({releasedMp3.priceFormatted})</span>
+            <span>CREATOR PASS ({creatorPass.priceFormatted})</span>
           </button>
           <button
             onClick={() => setActiveTab('unreleased')}
@@ -107,15 +107,15 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {CREEM_PRODUCTS_LIST.map((product) => {
-                  const isReleased = product.id === 'releasedMp3';
-                  const isWav = product.id === 'unreleasedWav';
-                  const isPermanent = product.id === 'permanentLicense';
+                  const isCreatorPass = product.id === 'creatorPass';
+                  const isWav = product.id === 'wavUnreleased';
+                  const isPermanent = product.id === 'permanent';
                   return (
                     <div
                       key={product.id}
                       className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 ${
-                        isReleased
-                          ? 'border-rose-500/40 bg-rose-950/20'
+                        isCreatorPass
+                          ? 'border-amber-500/50 bg-amber-950/20'
                           : isWav
                           ? 'border-emerald-500/50 bg-emerald-950/25 shadow-lg shadow-emerald-950/30'
                           : isPermanent
@@ -127,8 +127,8 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold border ${
-                              isReleased
-                                ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                              isCreatorPass
+                                ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                 : isPermanent
                                 ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
                                 : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
@@ -136,7 +136,7 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                           >
                             {product.status}
                           </span>
-                          <span className="font-mono text-base font-black text-white">
+                          <span className="font-mono text-base font-black text-white tabular-nums">
                             {product.priceFormatted}
                           </span>
                         </div>
@@ -156,47 +156,40 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
                   <thead className="bg-[#121522] text-neutral-300 uppercase tracking-wider text-[11px] font-bold border-b border-neutral-800">
                     <tr>
                       <th className="p-3.5">Rights &amp; Features</th>
-                      <th className="p-3.5 text-rose-300">MP3 ({releasedMp3.priceFormatted})</th>
+                      <th className="p-3.5 text-amber-300">Creator Pass ({creatorPass.priceFormatted})</th>
                       <th className="p-3.5 text-emerald-300">WAV ({unreleasedWav.priceFormatted})</th>
                       <th className="p-3.5 text-amber-300">10-Track Pack ({unreleasedPack10.priceFormatted})</th>
-                      <th className="p-3.5 text-purple-300">Permanent ({permanentLicense.priceFormatted})</th>
+                      <th className="p-3.5 text-purple-300">Lifetime ({permanentLicense.priceFormatted})</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-800/80 font-medium">
                     <tr className="hover:bg-neutral-800/30">
                       <td className="p-3.5 font-bold text-white">Track Status</td>
-                      <td className="p-3.5 text-neutral-300">Released (Distributed)</td>
+                      <td className="p-3.5 text-amber-300">1 New Unreleased Instr. / Month</td>
                       <td className="p-3.5 text-emerald-300">Unreleased (Never released)</td>
-                      <td className="p-3.5 text-amber-300">10 Unreleased Beats</td>
-                      <td className="p-3.5 text-purple-300 font-bold">Lifetime / Permanent</td>
+                      <td className="p-3.5 text-amber-300">10 Unreleased Tracks</td>
+                      <td className="p-3.5 text-purple-300 font-bold">Lifetime / No Time Limit</td>
                     </tr>
                     <tr className="hover:bg-neutral-800/30">
                       <td className="p-3.5 font-bold text-white">Audio Format</td>
-                      <td className="p-3.5 text-neutral-300 font-mono">MP3</td>
+                      <td className="p-3.5 text-amber-300 font-mono font-bold">24-bit WAV (1 / mo)</td>
                       <td className="p-3.5 text-emerald-300 font-mono font-bold">24-bit WAV</td>
-                      <td className="p-3.5 text-amber-300 font-mono font-bold">MP3 + 24-bit WAV (x10)</td>
+                      <td className="p-3.5 text-amber-300 font-mono font-bold">24-bit WAV (x10)</td>
                       <td className="p-3.5 text-purple-300 font-mono font-bold">24-bit WAV Master</td>
                     </tr>
                     <tr className="hover:bg-neutral-800/30">
-                      <td className="p-3.5 font-bold text-white">Personal Use &amp; Social Media</td>
-                      <td className="p-3.5 text-emerald-400 font-bold">Allowed</td>
+                      <td className="p-3.5 font-bold text-white">TikTok, YouTube &amp; Instagram</td>
+                      <td className="p-3.5 text-emerald-400 font-bold">Allowed (Cancel anytime)</td>
                       <td className="p-3.5 text-emerald-400 font-bold">Allowed</td>
                       <td className="p-3.5 text-emerald-400 font-bold">Allowed</td>
                       <td className="p-3.5 text-emerald-400 font-bold">Allowed (Unlimited)</td>
                     </tr>
                     <tr className="hover:bg-neutral-800/30">
-                      <td className="p-3.5 font-bold text-white">Streaming &amp; Music Videos</td>
-                      <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
-                      <td className="p-3.5 text-emerald-300 font-bold">1 Release + 1 Video</td>
-                      <td className="p-3.5 text-amber-300 font-bold">Per beat: 1 Release + Video</td>
-                      <td className="p-3.5 text-purple-300 font-bold">Unlimited Streams &amp; Videos</td>
-                    </tr>
-                    <tr className="hover:bg-neutral-800/30 bg-rose-950/10">
-                      <td className="p-3.5 font-bold text-white">Commercial Sync &amp; Radio</td>
+                      <td className="p-3.5 font-bold text-white">Content ID Registration</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                       <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
-                      <td className="p-3.5 text-emerald-400 font-bold">Unlimited (No Removal — Exclusive $500 removes within 24h)</td>
+                      <td className="p-3.5 text-rose-400 font-bold">Not allowed</td>
                     </tr>
                   </tbody>
                 </table>
@@ -208,34 +201,35 @@ export const LicenseModal: React.FC<LicenseModalProps> = ({
             </div>
           )}
 
-          {/* TAB 2: RELEASED MP3 */}
-          {activeTab === 'released' && (
+          {/* TAB 2: CREATOR PASS */}
+          {activeTab === 'creatorPass' && (
             <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
-              <div className="rounded-2xl border border-rose-500/40 bg-gradient-to-r from-rose-950/40 to-neutral-900 p-5">
-                <div className="flex items-center justify-between gap-2 text-rose-300 font-black text-base">
-                  <span>{releasedMp3.licenseName} — {releasedMp3.priceFormatted}</span>
+              <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 to-neutral-900 p-5">
+                <div className="flex items-center justify-between gap-2 text-amber-300 font-black text-base">
+                  <span>CREATOR PASS — $9.99 / MONTH</span>
                 </div>
                 <p className="mt-2 text-neutral-300 text-xs sm:text-sm">
-                  {releasedMp3.description}
+                  Get 1 new unreleased instrumental WAV track every month. Cancel anytime.
                 </p>
               </div>
 
               <div className="space-y-3 rounded-2xl border border-neutral-800 bg-[#0d0f18] p-5">
                 <h4 className="text-sm font-bold text-emerald-400 uppercase tracking-wide flex items-center gap-2">
                   <Check className="h-4 w-4 text-emerald-400" />
-                  <span>Allowed</span>
+                  <span>Included</span>
                 </h4>
                 <ul className="space-y-1.5 text-neutral-300 pl-4 list-disc marker:text-emerald-400">
-                  <li>Personal use</li>
-                  <li>Social media</li>
-                  <li>Parties</li>
-                  <li>Personal videos</li>
+                  <li>1 new unreleased instrumental WAV track every month</li>
+                  <li>For TikTok, YouTube and Instagram creators</li>
+                  <li>No copyright blocks — unreleased instrumental only</li>
+                  <li>Videos published while subscription is active stay licensed</li>
+                  <li>Cancel anytime (after cancellation, no new monthly downloads)</li>
                 </ul>
               </div>
             </div>
           )}
 
-          {/* TAB 3: UNRELEASED WAV & PACKS & PERMANENT */}
+          {/* TAB 3: UNRELEASED WAV & PACKS & LIFETIME */}
           {activeTab === 'unreleased' && (
             <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
               <div className="rounded-2xl border border-emerald-500/50 bg-gradient-to-r from-emerald-950/50 to-neutral-900 p-5 space-y-2">

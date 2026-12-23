@@ -1121,6 +1121,7 @@ export function getTrackCreemLink(track: {
 export const CREEM_CONFIG = {
   products: {
     releasedMp3: { id: 'releasedMp3', licenseName: 'Released - MP3 License', price: 2.00, currency: '$', url: '', link: '', priceFormatted: '$2.00', description: 'Released - MP3 - Personal use & listening', buttonText: 'Buy MP3 - $2.00', status: 'RELEASED' },
+    creatorPass: { id: 'creatorPass', licenseName: 'Creator Pass — Monthly', price: 9.99, currency: '$', url: 'https://www.creem.io/product/prod_5ArTiiXEcwZDQraxTXSO3H', link: 'https://www.creem.io/product/prod_5ArTiiXEcwZDQraxTXSO3H', priceFormatted: '$9.99 / mo', description: 'Get 1 new unreleased instrumental WAV track every month for TikTok, YouTube & Instagram. Cancel anytime.', buttonText: 'Subscribe - $9.99/mo', status: 'CREATOR PASS' },
     acapellaWav: { id: 'acapellaWav', licenseName: 'Acapella - WAV License', price: 5.00, currency: '$', url: '', link: '', priceFormatted: '$5.00', description: 'Vocals only (no instrumental) - WAV - Instant Delivery + License PDF', buttonText: 'Acapella - $5', status: 'UNRELEASED' },
     wavUnreleased: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 15.00, currency: '$', url: '', link: '', priceFormatted: '$15.00', description: 'Unreleased - WAV 24-bit - Complete unreleased song (1 release)', buttonText: 'Buy WAV - $15.00', status: 'UNRELEASED' },
     unreleasedWav: { id: 'wavUnreleased', licenseName: 'Unreleased - WAV License', price: 15.00, currency: '$', url: '', link: '', priceFormatted: '$15.00', description: 'Unreleased - WAV 24-bit - Complete unreleased song (1 release)', buttonText: 'Buy WAV - $15.00', status: 'UNRELEASED' },
@@ -1140,7 +1141,7 @@ export const CREEM_CONFIG = {
 };
 
 export const CREEM_PRODUCTS_LIST = [
-  CREEM_CONFIG.products.releasedMp3,
+  CREEM_CONFIG.products.creatorPass,
   CREEM_CONFIG.products.wavUnreleased,
   CREEM_CONFIG.products.pack,
   CREEM_CONFIG.products.permanent,

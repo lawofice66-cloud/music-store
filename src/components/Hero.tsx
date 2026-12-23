@@ -17,7 +17,6 @@ interface HeroProps {
   availableTags: string[];
   totalTracks: number;
   unreleasedCount?: number;
-  releasedCount?: number;
   instrumentalsCount?: number;
   acapellaCount?: number;
   frenchCount?: number;
@@ -32,18 +31,15 @@ export const Hero: React.FC<HeroProps> = ({
   onSearchChange,
   selectedTag,
   onTagSelect,
-  totalTracks,
-  unreleasedCount = 102,
-  releasedCount = 38,
-  instrumentalsCount = 30,
-  acapellaCount = 18,
+  unreleasedCount = 61,
+  instrumentalsCount = 50,
+  acapellaCount = 47,
   frenchCount = 33,
   englishCount = 59,
   likedCount = 0,
   onOpenContact,
-  onOpenPdf,
 }) => {
-  const { releasedMp3, wavUnreleased } = CREEM_CONFIG.products;
+  const { wavUnreleased } = CREEM_CONFIG.products;
 
   return (
     <section className="relative overflow-hidden border-b border-neutral-800/60 bg-gradient-to-b from-[#0e1017] via-[#090a0f] to-[#090a0f] pt-8 pb-8 px-4 sm:px-6">
@@ -82,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({
               {CREEM_CONFIG.brandName}
             </h1>
             <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Stream 30s studio previews live and get instant WAV, MP3, Instrumental, Acapella &amp; STEMS + MIDI delivery with License PDF via Creem.
+              Stream 30s studio previews live and get instant WAV, Instrumental, Acapella &amp; STEMS + MIDI delivery with License PDF via Creem.
             </p>
             <OfficialLinksBlock />
           </div>
@@ -134,21 +130,6 @@ export const Hero: React.FC<HeroProps> = ({
               <span>Unreleased ({unreleasedCount})</span>
               <span className="text-[10px] bg-emerald-400/20 text-emerald-200 px-1.5 py-0.2 rounded font-mono font-black">
                 {wavUnreleased.priceFormatted}
-              </span>
-            </button>
-
-            <button
-              id="filter-btn-released"
-              onClick={() => onTagSelect('released')}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                selectedTag === 'released'
-                  ? 'bg-rose-500 text-white shadow-md shadow-rose-500/25 ring-2 ring-rose-400'
-                  : 'bg-rose-950/40 text-rose-300 hover:text-white hover:bg-rose-900/60 border border-rose-500/40'
-              }`}
-            >
-              <span>Released ({releasedCount})</span>
-              <span className="text-[10px] bg-rose-400/20 text-rose-200 px-1.5 py-0.2 rounded font-mono font-black">
-                {releasedMp3.priceFormatted}
               </span>
             </button>
 
